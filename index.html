@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1311">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Altın Dakikalar">
+
+<title>Altın Dakikalar · TCCC Eğitimi</title>
+<meta name="claude:search" content="Türkçe bir TCCC (Taktik Muharebe Yaralı Bakımı) eğitim oyunu. Bölüm bölüm dersler, testler ve yaralı senaryolarında turnike, hava yolu, göğüs yarası, şok, sıvı ve ilaç dozlarını öğrenip öğretici veya zamanlı sınav modunda uygularsın. Koyu, askerî yeşil-altın tonlarda, telefonda dikey oynanan bir muharebe ilk yardım simülasyonu.">
+<meta name="description" content="Türkçe TCCC (Taktik Muharebe Yaralı Bakımı) eğitim oyunu: sıfırdan dersler, testler, öğretici ve zamanlı sınav modlu yaralı senaryoları, sıvı ve ilaç kartları.">
+<style>:root{
+  --bg:#0e1311; --panel:#161d1a; --panel2:#1d2622; --line:#2a3530; --line2:#3a4842;
+  --text:#e3e9e5; --dim:#93a39b; --accent:#d9a93a; --accent2:#5fb3d9; --ok:#45c08a; --warn:#e8b23a; --bad:#ef5b5b;
+  --r:12px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line2);background:var(--panel2);border-radius:var(--r);padding:12px 14px;min-height:48px;transition:background .12s,border-color .12s,transform .05s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+button.pri{background:var(--accent);border-color:var(--accent);color:#1a1405;font-weight:700}
+button.ghost{background:transparent}
+button.sm{min-height:38px;padding:6px 12px;font-size:14px}
+input{font:inherit;color:var(--text);background:#0b100e;border:1px solid var(--line2);border-radius:var(--r);padding:12px;width:100%}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:.5em 0}
+ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
+.dim{color:var(--dim)} .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding:12px 14px 120px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h2{font-size:18px;flex:1}
+.back{min-height:40px;padding:6px 12px}
+.hero{text-align:center;padding:22px 8px 10px}
+.hero .cross{width:64px;height:64px;margin:0 auto 10px}
+.hero h1{font-size:30px;letter-spacing:.01em}
+.hero p{color:var(--dim);margin:.3em 0 0}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:#2b2412;color:var(--accent);border:1px solid #5a4a1c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.stack{display:flex;flex-direction:column;gap:10px}
+.stack>button{text-align:left;display:flex;align-items:center;gap:12px}
+.stack>button .ic{font-size:22px;width:30px;text-align:center;flex:none}
+.stack>button .tx{flex:1}
+.stack>button small{display:block;color:var(--dim);font-size:13px}
+.row{display:flex;gap:10px;align-items:center}
+.row.end{justify-content:flex-end}
+.row>button{flex:1}
+.toggle{display:flex;align-items:center;gap:12px}
+.toggle .sw{width:54px;height:32px;border-radius:99px;background:#33403a;position:relative;flex:none;border:none;min-height:0;padding:0}
+.toggle .sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#cfd8d3;transition:left .15s}
+.toggle .sw[aria-checked=true]{background:var(--ok)}
+.toggle .sw[aria-checked=true]::after{left:26px}
+.chap{display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.chap .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#24302b;font-weight:700;flex:none}
+.chap.done .num{background:var(--ok);color:#06210f}
+.chap .tx{flex:1}
+.chap small{display:block;color:var(--dim);font-size:13px}
+.prog{height:6px;background:#26312c;border-radius:99px;overflow:hidden;margin:8px 0}
+.prog>i{display:block;height:100%;background:var(--accent)}
+.lesson h3{font-size:21px;margin-bottom:8px}
+.lesson .body{font-size:17px}
+.lesson.info{border-color:#2d5a73;background:#132029}
+.lesson.info h3::before{content:"💡 Ne işe yarar? ";color:var(--accent2);font-size:15px;display:block;margin-bottom:4px}
+.lesson.warn{border-color:#6b5520;background:#1f1a0d}
+.step-dots{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.step-dots i{width:8px;height:8px;border-radius:50%;background:#33403a}
+.step-dots i.on{background:var(--accent)}
+.q{font-size:18px;font-weight:600;margin:4px 0 12px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font-size:16px;position:relative}
+.opt.right{border-color:var(--ok);background:#12301f}
+.opt.wrong{border-color:var(--bad);background:#341616;opacity:.75}
+.opt.hint{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,169,58,.35);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(217,169,58,.12)}}
+@media (prefers-reduced-motion:reduce){.opt.hint{animation:none}}
+.guide{border:1px solid #6b5520;background:#1f1a0d;border-radius:var(--r);padding:12px 14px;margin:10px 0}
+.guide b.t{color:var(--accent);display:block;margin-bottom:4px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:560px;background:var(--panel);border-top:4px solid var(--ok);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+.sheet.s-bad{border-top-color:var(--bad)}
+.sheet.s-warn{border-top-color:var(--warn)}
+.sheet h3{font-size:20px;margin-bottom:6px}
+.sheet .body{font-size:16.5px;margin-bottom:14px}
+.scbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.phase{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:#3a1d1d;color:#ffb3b3}
+.phase.tfc{background:#2b2412;color:var(--accent)}
+.phase.tac{background:#15283a;color:#9fd3ef}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--dim)}
+.life{flex:1;min-width:120px}
+.life .lbl{font-size:12px;color:var(--dim);display:flex;justify-content:space-between}
+.life .bar{height:10px;border-radius:99px;background:#2a1717;overflow:hidden}
+.life .bar i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.tbar{height:6px;border-radius:99px;background:#26312c;overflow:hidden;margin:-4px 0 12px}
+.tbar i{display:block;height:100%;background:var(--accent2)}
+.pt{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.pt svg{width:96px;height:auto}
+.vit{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vit div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:13px;line-height:1.25}
+.vit div b{display:block;font-size:15px}
+.vit .g b{color:var(--ok)} .vit .y b{color:var(--warn)} .vit .r b{color:var(--bad)}
+.ctx{font-size:16px;margin:10px 0}
+.who{font-weight:700}
+.stars{font-size:34px;letter-spacing:4px;text-align:center}
+.cert{border:2px solid var(--accent);border-radius:var(--r);padding:20px;text-align:center;background:#1a170c}
+.cert h2{color:var(--accent);margin-bottom:6px}
+.drug{cursor:pointer}
+.drug h3{font-size:17px}
+.drug .more{display:none;margin-top:8px;font-size:15px}
+.drug.open .more{display:block}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:15px}
+.kv dt{color:var(--dim)} .kv dd{margin:0}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin-top:20px}
+.stagebar{display:flex;gap:6px;margin-bottom:8px}
+.stagebar span{flex:1;text-align:center;font-size:12.5px;padding:4px;border-radius:8px;background:#222c28;color:var(--dim)}
+.stagebar span.on{background:#2b2412;color:var(--accent);font-weight:700}
+.stagebar span.done{background:#12301f;color:var(--ok)}
+
+.term{border-bottom:2px dotted var(--accent2);cursor:help}
+.tip{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:#132029;border:1px solid #2d5a73;border-radius:14px;padding:14px;z-index:40;font-size:15.5px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tip b{color:var(--accent2);display:block;margin-bottom:4px;font-size:16.5px}
+.maker{margin:6px 0 0;color:var(--accent);font-weight:600;letter-spacing:.3px}
+</style></head>
+<body><main id="app"></main>
+<noscript>Bu oyun için JavaScript gereklidir.</noscript>
+<script>"use strict";
+/* ================= İçerik yardımcıları ================= */
+const Y = (l, w) => ({l, ok:1, w});           // doğru seçenek
+const N = (l, w) => ({l, ok:0, w});           // yanlış seçenek
+const L = (h, b, k) => ({h, b, k});           // ders ekranı (k: 'info' | 'warn')
+const S = (q, opts, o) => Object.assign({q, opts}, o || {});              // seçim adımı
+const D = (q, stages, o) => Object.assign({t:'drug', q, stages}, o || {}); // ilaç adımı
+const I = (text, o) => Object.assign({t:'info', text}, o || {});           // bilgi adımı
+const G = (n, learn, opts, q) => ({n, learn, opts, q});                    // ilaç adımı aşaması
+const V = (kan, nab, bil, sol, spo, isi) => ({kan, nab, bil, sol, spo, isi});
+const A = 'A – Uyanık', Vs = 'V – Sese yanıt', Pa = 'P – Ağrıya yanıt', U = 'U – Yanıtsız';
+
+/* ================= Sözlük ================= */
+const GLOSS = {
+  'TCCC': 'Tactical Combat Casualty Care, Türkçesi Taktik Muharebe Yaralı Bakımı. Muharebede önlenebilir ölümleri azaltmak için hazırlanmış, hastane öncesi travma bakımı kılavuzu.',
+  'CoTCCC': 'TCCC Komitesi. Kılavuzu saha verileri ve araştırmalara göre güncelleyen, cerrah, hekim, sıhhiye ve eğitmenlerden oluşan kurul.',
+  'MARCH': 'Taktik Saha Bakımında müdahale sırası: Masif kanama, Airway (hava yolu), Respirasyon (solunum), Circulation (dolaşım), Head/Hipotermi (beyin hasarı ve ısı kaybı).',
+  'PAWS': 'MARCH sonrası adımlar: Pain (ağrı), Antibiyotik, Wounds (yaraları inceleme ve sarma), Splint (atel).',
+  'CUF': 'Care Under Fire: Ateş/Tehdit Altında Bakım. Düşman ateşi sürerken yapılan, kısa ve hayat kurtarıcı müdahaleler.',
+  'TFC': 'Tactical Field Care: Taktik Saha Bakımı. Ateş baskılandıktan sonra, görece güvenli alanda yapılan bakım.',
+  'TACEVAC': 'Tactical Evacuation Care: Taktik Tahliye Bakımı. Yaralı tahliye aracına devredildiğinde başlayan bakım.',
+  'Turnike': 'Kol veya bacağa sarılıp sıkılarak atardamar kanamasını durduran şerit. Kanamanın üstüne (kalbe yakın tarafa) takılır.',
+  'Pnömatik turnike': 'Havayla şişirilerek basınç uygulayan turnike. Hava basıncı değiştiğinde (uçuş, rakım farkı) içindeki basınç da değişir.',
+  'Kavşak': 'Gövdeyle kol veya bacağın birleştiği bölgeler: kasık, koltuk altı, boyun. Buraya klasik turnike takılamaz.',
+  'Hemostatik gazlı bez': 'Kanın pıhtılaşmasını hızlandıran maddeyle kaplı gazlı bez. Yaranın içine doldurulup en az 3 dakika bastırılır.',
+  'Combat Gauze': 'CoTCCC tarafından tercih edilen hemostatik gazlı bez.',
+  'XStat': 'Derin ve dar yaralara enjektörle sıkıştırılan küçük hemostatik süngerler. Sahada çıkarılmaz.',
+  'iTClamp': 'Yara kenarlarını birbirine kapatarak kanamayı durduran kıskaç. Baş ve boyunda kullanılabilir; göze 1 cm’den yakın takılmaz.',
+  'Proksimal': 'Gövdeye/kalbe daha yakın taraf. Turnike yaranın proksimaline, yani üstüne takılır.',
+  'Distal nabız': 'Turnikenin veya yaranın aşağısında (uca yakın tarafta) alınan nabız. Turnike doğru sıkıldıysa kaybolur.',
+  'Radyal nabız': 'Bileğin başparmak tarafında hissedilen nabız. Zayıf veya yoksa yaralı şokta olabilir.',
+  'Hemorajik şok': 'Kan kaybı nedeniyle dokulara yeterli oksijen gitmemesi. Belirtileri: beyin hasarı yokken bilinç değişikliği ve zayıf ya da alınamayan radyal nabız.',
+  'Şok': 'Dolaşımın dokuları beslemeye yetmemesi. Muharebede en sık nedeni kan kaybıdır (hemorajik şok).',
+  'AVPU': 'Bilinç ölçeği: A uyanık, V sese yanıt veriyor, P ağrıya yanıt veriyor, U yanıtsız.',
+  'SpO₂': 'Parmağa takılan nabız oksimetresiyle ölçülen kandaki oksijen doygunluğu (%). Şok ve soğukta yanıltıcı olabilir.',
+  'EtCO₂': 'Soluk sonu karbondioksit ölçümü (kapnografi). Hava yolu tüpünün doğru yerde olduğunu ve solunumu gösterir.',
+  'NPA': 'Nazofaringeal airway: burundan yerleştirilen yumuşak hava yolu tüpü.',
+  'Krikotiroidotomi': 'Boyundaki krikotiroid zardan açılan cerrahi hava yolu. Diğer yöntemler başarısızsa, eğitimli personel tarafından yapılır.',
+  'Derlenme pozisyonu': 'Bilinci kapalı yaralının yan yatırıldığı, başın geride ve çenenin göğüsten uzak tutulduğu pozisyon (koma/iyileştirme pozisyonu). Kusmuk ve kan ağızdan akar, hava yolu açık kalır.',
+  'Tansiyon pnömotoraks': 'Göğüs boşluğunda biriken havanın akciğeri çökertip kalbi ve büyük damarları sıkıştırması. Hızla öldürebilir.',
+  'Göğüs bandı': 'Açık (emici) göğüs yarasını kapatan yapışkan örtü. Valfli olanı içerdeki havanın çıkmasına izin verir.',
+  'İğne dekompresyonu': 'Tansiyon pnömotoraksta göğse uzun bir iğne/kateter sokarak sıkışan havayı boşaltma işlemi.',
+  'IV': 'İntravenöz: damar içine. Kılavuzda 18 gauge (yeşil) kateter tercih edilir.',
+  'IO': 'İntraosseöz: kemik içine. Damar yolu hızla açılamadığında kullanılır; ilaç ve sıvı kemik iliğinden dolaşıma geçer.',
+  'IM': 'İntramüsküler: kas içine enjeksiyon (genelde uyluk veya omuz).',
+  'IN': 'İntranazal: buruna püskürtülerek verilen ilaç.',
+  'TXA': 'Traneksamik asit. Vücudun pıhtıyı erken çözmesini engelleyen ilaç. 2 g, en geç yaralanmadan 3 saat içinde.',
+  'Tam kan': 'Ayrıştırılmamış kan: alyuvarlar, plazma ve trombositler bir arada. Hemorajik şokta ilk tercih.',
+  'Plazma': 'Kanın sıvı kısmı; pıhtılaşma proteinlerini taşır ve damarda hacim sağlar.',
+  'Eritrosit': 'Alyuvar; kanda oksijeni taşıyan hücre.',
+  'Trombosit': 'Kan pulcuğu; kanayan damarda ilk tıkacı oluşturan hücre parçası.',
+  'Hipotermi': 'Vücut ısısının düşmesi. Kan kaybeden yaralıda pıhtılaşmayı bozar ve kanamayı artırır.',
+  'TBH': 'Travmatik beyin hasarı. Kafa travmasına bağlı beyin yaralanması.',
+  'Herniasyon': 'Şişen beynin kafatası içinde yer değiştirip sıkışması. Belirtisi: asimetrik, sabit/geniş göz bebeği veya anormal duruş.',
+  'Hipertonik salin': 'Yüksek tuzlu serum. Beyin dokusundaki suyu çekerek kafa içi basıncı düşürür. Kan kaybını yerine koymaz.',
+  'CWMP': 'Combat Wound Medication Pack: Muharebe Yarası İlaç Paketi. Görevine devam edebilen yaralının kendisinin aldığı ağızdan ilaçlar (parasetamol, meloksikam, suzetrigin).',
+  'Ketamin': 'Güçlü ağrı kesici. Solunumu ve tansiyonu az baskıladığı için şoktaki yaralıda da kullanılabilir.',
+  'Nistagmus': 'Gözlerde istemsiz, ritmik titreme. Ketaminde yeterli doza ulaşıldığını gösterir.',
+  'Eviserasyon': 'Karın yarasından iç organların (bağırsakların) dışarı çıkması.',
+  'TBSA': 'Total Body Surface Area: yanığın kapladığı vücut yüzeyinin yüzdesi.',
+  'Dokuzlar kuralı': 'Yanık yüzdesi hesabı: baş %9, her kol %9, gövde önü %18, gövde arkası %18, her bacak %18, genital bölge %1.',
+  'DD 1380': 'TCCC Yaralı Kartı. Yaralanmalar, turnike saatleri, yaşam bulguları ve verilen ilaçlar yazılır, yaralının üzerine takılır.',
+  'MIST': 'Devir raporu: Mekanizma (nasıl yaralandı), Injuries (yaralanmalar), Signs/Symptoms (bulgular), Treatment (yapılan tedaviler).',
+  '9 satır': 'Dokuz satırlık tıbbi tahliye isteği (9-Line MEDEVAC). Tahliye aracını çağırmak için telsizle verilen standart bilgi listesi.',
+  'Triyaj': 'Birden çok yaralı olduğunda kimin önce tedavi ve tahliye edileceğine karar verme.',
+  'Ampütasyon': 'Kol veya bacağın kopması (travmatik ampütasyon).',
+  'Pelvis kemeri': 'Leğen kemiği kırığında kalçaya sarılıp kemiği sabitleyerek iç kanamayı azaltan kemer.',
+  'Ekstremite': 'Kol veya bacak.',
+  'JFAK': 'Kişisel ilk yardım çantası (Joint First Aid Kit). Her askerin üzerinde taşıdığı turnike, gazlı bez, bandaj gibi malzemeler.'
+};
+
+/* ================= Sıvı ve ilaç kartları ================= */
+const DRUGS = [
+  {g:'Kan ve sıvılar', n:'Tam kan (düşük titreli O grubu)', kisa:'Hemorajik şokta ilk tercih',
+   ne:'Kaybedilen kanın tüm parçalarını birlikte geri verir: oksijen taşıyan alyuvarlar, pıhtılaşma proteinlerini taşıyan plazma ve pıhtı tıkacını yapan trombositler.',
+   ne_zaman:'Hemorajik şokta (beyin hasarı yokken bilinç değişikliği ve/veya zayıf ya da alınamayan radyal nabız).',
+   doz:'IV/IO, ünite ünite. Her üniteden sonra yeniden değerlendir.',
+   dikkat:'Radyal nabız gelince, bilinç düzelince veya sistolik tansiyon 100 mmHg olunca dur. Tercih sırası: soğukta saklanmış tam kan → taranmış taze tam kan → 1:1:1 plazma:eritrosit:trombosit → 1:1 plazma:eritrosit → tek başına plazma veya eritrosit. Rh negatif yoksa Rh pozitif kullanılır.',
+   qs:[{q:'Hemorajik şoktaki yaralı için en çok tercih edilen resüsitasyon sıvısı hangisi?', o:[
+      Y('Soğukta saklanmış düşük titreli O grubu tam kan','Tam kan, kaybedilenin tüm parçalarını (alyuvar, plazma, trombosit) birlikte verir.'),
+      N('Serum fizyolojik','Kılavuzun hemorajik şok listesinde yer almaz: oksijen taşımaz, pıhtılaşma proteini içermez, kanı sulandırır.'),
+      N('Hipertonik salin','Beyin şişmesi içindir; resüsitasyon sıvısı değildir.'),
+      N('Tek başına eritrosit','Listenin en sonunda; tam kan varken tercih edilmez.')]},
+     {q:'Kan ürünü verirken ne zaman durursun?', o:[
+      Y('Radyal nabız gelince, bilinç düzelince veya sistolik tansiyon 100 olunca','Amaç organları besleyecek kadar dolaşım; fazlası kanamayı artırabilir ve pıhtıyı yerinden oynatabilir.'),
+      N('Tansiyon 140 olana kadar','Fazla basınç kanamayı artırabilir; hedef sistolik 100 mmHg.'),
+      N('4 ünite bitince her durumda','Her üniteden sonra değerlendirilir; sabit bir ünite sayısı yoktur.'),
+      N('Yaralı tamamen ağrısız olunca','Ağrı, sıvı tedavisinin bitiş ölçütü değildir.')]}]},
+  {g:'Kan ve sıvılar', n:'Plazma', kisa:'Pıhtılaşma proteinleri ve hacim',
+   ne:'Kanın sıvı kısmıdır; pıhtılaşma proteinlerini taşır ve damar içinde hacim sağlar.',
+   ne_zaman:'Tam kan yoksa kan ürünü kombinasyonlarının parçası olarak; ayrıca kanaması olmayan orta/şiddetli beyin hasarında.',
+   doz:'IV/IO. Kanaması olmayan orta/şiddetli TBH’de 1–2 ünite.',
+   dikkat:'Hafif beyin hasarında (beyin sarsıntısı) plazma endike değildir.',
+   qs:[{q:'Kanaması olmayan, orta/şiddetli beyin hasarlı ve tansiyonu düşük yaralıya ne verilir?', o:[
+      Y('1–2 ünite plazma','Kılavuz: kanama bulgusu yoksa 1–2 ünite plazma; hedef sistolik 100 mmHg üzeri.'),
+      N('4 ünite tam kan','Kanama yokken öncelik plazmadır.'),
+      N('Hipertonik salin, önlem olarak','Hipertonik salin önleyici verilmez; sadece herniasyon belirtilerinde.'),
+      N('Hiçbir şey, beyin hasarında sıvı verilmez','Düşük tansiyon beyne giden kanı azaltır; hedef sistolik ≥100.')]}]},
+  {g:'Kan ve sıvılar', n:'Kalsiyum', kisa:'İlk kan ürününden sonra 1 g',
+   ne:'Kan torbalarındaki koruyucu madde (sitrat) vücuttaki kalsiyumu bağlar. Kalsiyum hem pıhtılaşma hem de kalbin kasılması için gereklidir.',
+   ne_zaman:'Kan ürünü verilmeye başlandığında, ilk üründen sonra.',
+   doz:'1 g IV/IO: 30 mL %10 kalsiyum glukonat VEYA 10 mL %10 kalsiyum klorür.',
+   dikkat:'Seftriakson ile aynı hattan/aynı anda verilmez.',
+   qs:[{q:'İlk ünite kan ürünü verildi. Şimdi ne eklenmeli?', o:[
+      Y('1 g kalsiyum (30 mL %10 kalsiyum glukonat veya 10 mL %10 kalsiyum klorür)','Kan torbalarındaki koruyucu kalsiyumu bağlar; kalsiyum pıhtılaşma ve kalp için gerekli.'),
+      N('2 g TXA, ikinci kez','TXA tek doz 2 g’dır; kalsiyumla karıştırma.'),
+      N('1000 mL serum fizyolojik','Kanı sulandırır; hemorajik şok listesinde yok.'),
+      N('Hiçbir şey','İlk üründen sonra kalsiyum kılavuzda açıkça yazar.')]}]},
+  {g:'Kan ve sıvılar', n:'TXA (Traneksamik asit)', kisa:'2 g, en geç 3 saat içinde',
+   ne:'Vücudun oluşan pıhtıyı erken çözmesini engeller; pıhtı yerinde kalır ve kanama azalır.',
+   ne_zaman:'Kan transfüzyonuna muhtemelen ihtiyaç duyacak yaralı (hemorajik şok, büyük ampütasyon, penetran gövde travması, ciddi kanama) VEYA belirgin beyin hasarı ya da patlama/künt travmaya bağlı bilinç değişikliği.',
+   doz:'2 g, yavaş IV veya IO puşe.',
+   dikkat:'Mümkün olan en kısa sürede; yaralanmadan sonra 3 saati geçtiyse verilmez.',
+   qs:[{q:'TXA’nın dozu ve zaman sınırı nedir?', o:[
+      Y('2 g yavaş IV/IO, en geç yaralanmadan 3 saat sonra','Erken verildiğinde fayda sağlar; 3 saatten sonra faydası kaybolur.'),
+      N('1 g IM, 6 saat içinde','Kılavuzdaki doz 2 g IV/IO, sınır 3 saattir.'),
+      N('2 g ağızdan, her 8 saatte','TXA tek doz, damar veya kemik içinden verilir.'),
+      N('Zaman sınırı yoktur','Sınır 3 saattir; sonrasında verilmez.')]},
+     {q:'Yaralanmanın üzerinden 3 saat 20 dakika geçti, yaralı kanıyor. TXA?', o:[
+      Y('Verilmez; 3 saat sınırı geçti','Kılavuz: en geç yaralanmadan sonra 3 saat içinde.'),
+      N('Verilir, yarım doz','Sınır geçtiyse hiç verilmez.'),
+      N('Verilir, çift doz','Doz artırılmaz; sınır geçtiyse verilmez.'),
+      N('Ağızdan verilir','TXA ağızdan verilmez ve süre sınırı geçmiş.')]}]},
+  {g:'Kan ve sıvılar', n:'Hipertonik salin', kisa:'Sadece beyin herniasyonunda',
+   ne:'Çok tuzlu bir serumdur. Beyin dokusundaki suyu damara çekerek kafa içi basıncını düşürür.',
+   ne_zaman:'Herniasyon belirtileri: asimetrik, sabit veya geniş göz bebeği ya da anormal (patolojik) duruş.',
+   doz:'250 mL %3 veya %5 VEYA 30 mL %23,4; en az 10 dakikada IV/IO, ardından serum fizyolojikle yıkama. Yanıt yoksa 20 dakika sonra tekrar (en fazla 2 doz).',
+   dikkat:'Önleyici olarak verilmez. Resüsitasyon (kan kaybını yerine koyma) sıvısı DEĞİLDİR. Damar dışına sızarsa dur.',
+   qs:[{q:'Hipertonik salin ne zaman verilir?', o:[
+      Y('Herniasyon belirtisi varsa (asimetrik sabit/geniş göz bebeği veya anormal duruş)','Beyin şişmesini azaltmak için; önleyici verilmez.'),
+      N('Her kafa travmasında önlem olarak','Kılavuz profilaktik kullanımı açıkça yasaklar.'),
+      N('Hemorajik şokta kan yerine','Resüsitasyon sıvısı değildir.'),
+      N('Yanıkta','Yanık sıvısı ringer laktat veya serum fizyolojiktir.')]},
+     {q:'250 mL %3 hipertonik salin hangi hızla verilir?', o:[
+      Y('En az 10 dakikada, IV/IO','Kılavuz: en az 10 dakikada, ardından serum fizyolojikle yıkama.'),
+      N('Hızlı puşe, 30 saniyede','Yavaş verilmelidir.'),
+      N('IM, tek enjeksiyon','250 mL kas içine verilemez; IV/IO.'),
+      N('Ağızdan','Ağızdan verilmez.')]}]},
+  {g:'Kan ve sıvılar', n:'Yanık sıvısı (ringer laktat / serum fizyolojik)', kisa:'%20 TBSA üstü yanıklarda',
+   ne:'Geniş yanıkta damarlardan dokulara sıvı sızar ve yanık şoku gelişir. Bu sıvılar kaybı yerine koyar.',
+   ne_zaman:'Yanık vücut yüzeyinin %20’sinden büyükse, IV/IO yol açılır açılmaz.',
+   doz:'Başlangıç hızı: %TBSA × 10 mL/saat (40–80 kg). 80 kg üstündeki her 10 kg için +100 mL/saat. Hextend kullanılırsa en fazla 1000 mL.',
+   dikkat:'Hemorajik şok da varsa önce hemorajik şok tedavi edilir. Bilinci açık ve yutabilen yaralıda %30’a kadar ağızdan sıvı düşünülebilir.',
+   qs:[{q:'75 kg yaralı, yanık %30 TBSA. Başlangıç sıvı hızı?', o:[
+      Y('300 mL/saat','30 × 10 = 300 mL/saat (40–80 kg arası).'),
+      N('30 mL/saat','Formül %TBSA × 10 mL/saattir.'),
+      N('750 mL/saat','Kilo formüle bu şekilde girmez; 80 kg altında sadece %TBSA × 10.'),
+      N('3000 mL/saat','Çok fazla; aşırı sıvı da zararlıdır.')]},
+     {q:'100 kg yaralı, yanık %40 TBSA. Başlangıç sıvı hızı?', o:[
+      Y('600 mL/saat','40 × 10 = 400; 80 kg üstü 20 kg için +200 → 600 mL/saat.'),
+      N('400 mL/saat','80 kg üstündeki her 10 kg için +100 mL/saat eklenmeli.'),
+      N('1000 mL/saat','Hesap: 400 + 200 = 600.'),
+      N('4000 mL/saat','Çok fazla.')]}]},
+  {g:'Antibiyotikler', n:'Sefadroksil', kisa:'Ağızdan alabilen yaralıda tercih',
+   ne:'Antibiyotik: savaş yaralarına giren mikropların enfeksiyon yapmasını önler.',
+   ne_zaman:'Tüm açık muharebe yaralarında ve invaziv girişimlerde, yaralı ağızdan ilaç alabiliyorsa. Delici göz yaralanmasında da seçenek.',
+   doz:'1 g ağızdan, günde bir.',
+   dikkat:'Alternatif: sefaleksin 500 mg ağızdan, 6 saatte bir.',
+   qs:[{q:'Bilinci açık, yutabilen, bacağında açık şarapnel yarası olan yaralıya hangi antibiyotik?', o:[
+      Y('Sefadroksil 1 g ağızdan, günde bir','Ağızdan alabilen yaralıda tercih edilen antibiyotik.'),
+      N('Seftriakson 2 g IV','Ağızdan alamayan (şok, bilinç kaybı) yaralı içindir.'),
+      N('Moksifloksasin 400 mg','2026 kılavuzunda yerini sefadroksile bıraktı.'),
+      N('Antibiyotik gerekmez','Tüm açık muharebe yaralarında antibiyotik önerilir.')]}]},
+  {g:'Antibiyotikler', n:'Sefaleksin', kisa:'Ağızdan alternatif',
+   ne:'Sefadroksil ile aynı aileden antibiyotik.',
+   ne_zaman:'Sefadroksil yoksa, ağızdan alabilen yaralıda.',
+   doz:'500 mg ağızdan, 6 saatte bir (günde dört kez).', dikkat:'',
+   qs:[{q:'Sefadroksil yok. Ağızdan alternatif ve dozu?', o:[
+      Y('Sefaleksin 500 mg, 6 saatte bir','Kılavuzdaki alternatif.'),
+      N('Sefaleksin 1 g, günde bir','Bu sefadroksilin dozudur.'),
+      N('Seftriakson 2 g ağızdan','Seftriakson ağızdan verilmez.'),
+      N('Meloksikam 15 mg','Meloksikam ağrı kesicidir, antibiyotik değil.')]}]},
+  {g:'Antibiyotikler', n:'Seftriakson', kisa:'Ağızdan alamayan yaralıda',
+   ne:'Damar, kemik veya kas içine verilen antibiyotik. Yaralı yutamıyorsa veya şokta mideden emilim zayıfsa kullanılır.',
+   ne_zaman:'Ağızdan ilaç alamayan yaralı (şok, bilinç kaybı) ve delici göz yaralanması.',
+   doz:'2 g IV/IO/IM, günde bir.',
+   dikkat:'Kalsiyum içeren solüsyonlarla karıştırılmaz veya aynı anda verilmez.',
+   qs:[{q:'Şoktaki, yutamayan yaralıya hangi antibiyotik?', o:[
+      Y('Seftriakson 2 g IV/IO/IM, günde bir','Ağızdan alamayan yaralıda kılavuzun önerisi.'),
+      N('Sefadroksil 1 g ağızdan','Şoktaki yaralı yutamaz ve mideden emilim zayıftır.'),
+      N('Ertapenem 1 g','2026 kılavuzunda yerini seftriaksona bıraktı.'),
+      N('Antibiyotik şokta verilmez','Açık yarası varsa verilir; yol IV/IO/IM olur.')]}]},
+  {g:'Ağrı ve bulantı', n:'Parasetamol (asetaminofen)', kisa:'CWMP · hafif-orta ağrı',
+   ne:'Ağrıyı ve ateşi azaltır; bilinci bulandırmaz, kanamayı artırmaz.',
+   ne_zaman:'Görevine devam edebilen yaralı (CWMP).',
+   doz:'1000–1300 mg ağızdan (örn. iki adet 650 mg uzatılmış salımlı tablet), 8 saatte bir.', dikkat:'',
+   qs:[{q:'CWMP’deki parasetamol dozu?', o:[
+      Y('1000–1300 mg ağızdan, 8 saatte bir','Örneğin iki adet 650 mg uzatılmış salımlı tablet.'),
+      N('500 mg, günde bir','Kılavuz dozu 1000–1300 mg’dır.'),
+      N('100 mg IM','Parasetamol CWMP’de ağızdan alınır.'),
+      N('15 mg, günde bir','Bu meloksikamın dozudur.')]}]},
+  {g:'Ağrı ve bulantı', n:'Meloksikam', kisa:'CWMP · ağrı ve iltihap',
+   ne:'Ağrıyı ve iltihabı azaltan ilaç.',
+   ne_zaman:'Görevine devam edebilen yaralı (CWMP).',
+   doz:'15 mg ağızdan, günde bir.', dikkat:'',
+   qs:[{q:'Meloksikam dozu?', o:[
+      Y('15 mg ağızdan, günde bir','CWMP içinde.'),
+      N('100 mg ağızdan, 12 saatte bir','Bu suzetriginin başlangıç dozuna benziyor.'),
+      N('1 g ağızdan','Bu sefadroksilin dozudur.'),
+      N('50 mg IN','IN ketamin dozudur.')]}]},
+  {g:'Ağrı ve bulantı', n:'Suzetrigin', kisa:'CWMP · 2026’da eklendi',
+   ne:'Sinirlerde ağrı sinyalini taşıyan bir kanalı engelleyerek ağrıyı keser. Opioid değildir, bilinci bulandırmaz.',
+   ne_zaman:'Görevine devam edebilen yaralı (CWMP).',
+   doz:'Başlangıçta 100 mg ağızdan (2 × 50 mg), ardından 12 saatte bir 50 mg.', dikkat:'',
+   qs:[{q:'2026 kılavuzunda CWMP’ye eklenen ilaç ve başlangıç dozu?', o:[
+      Y('Suzetrigin, 100 mg ağızdan; sonra 12 saatte bir 50 mg','Görevine devam edebilen yaralı için.'),
+      N('Fentanil pastil','2026’da ana algoritmadan çıkarıldı.'),
+      N('Ketamin 100 mg IM','Ketamin görev yapamayan yaralı için sağlık personelince verilir.'),
+      N('Morfin 10 mg','CWMP’de yer almaz.')]}]},
+  {g:'Ağrı ve bulantı', n:'Ketamin', kisa:'Şiddetli ağrı · görev yapamayan yaralı',
+   ne:'Güçlü ağrı kesicidir. Solunumu ve tansiyonu çok az baskıladığı için şoktaki yaralıda da güvenlidir.',
+   ne_zaman:'Muharebeye devam edemeyen, şiddetli ağrısı olan yaralı (sağlık personeli uygular).',
+   doz:'100 mg IM VEYA 50 mg IN VEYA 25 mg IV/IO (1 dakikada yavaş). Gerekirse 30 dakikada bir tekrar.',
+   dikkat:'Önce AVPU’yu yaralı kartına yaz. Yaralının silahını al, telsizini devre dışı bırakmayı düşün. Bitiş noktası: ağrının azalması veya nistagmus. Benzodiazepinle birlikte verilmez. TBH ve göz yaralanması ketamine engel değildir.',
+   qs:[{q:'Ketamin dozları (ağrı için) hangisinde doğru verilmiş?', o:[
+      Y('100 mg IM / 50 mg IN / 25 mg IV-IO','Gerekirse 30 dakikada bir tekrar.'),
+      N('300 mg IM','Bu sedasyon (bayıltma) dozudur, ağrı dozu değil.'),
+      N('25 mg IM / 100 mg IV','Yollar ve dozlar karışmış.'),
+      N('50 mg ağızdan','Ketamin ağrıda ağızdan verilmez.')]},
+     {q:'Ketamin verilen yaralıda ketamin vermeden ÖNCE ne yapılır?', o:[
+      Y('AVPU ile bilinç durumu yaralı kartına yazılır','Sonradan kötüleşme olup olmadığını anlamak için.'),
+      N('Midazolam verilir','Benzodiazepinler ketaminle birlikte önerilmez.'),
+      N('Turnike gevşetilir','İlgisi yok; turnike kurallarla değerlendirilir.'),
+      N('Yaralıya su içirilir','Gerek yok.')]},
+     {q:'Ketamin yeterli doza ulaştığında gözlerde ne görülür?', o:[
+      Y('Nistagmus (ritmik göz titremesi)','Bitiş noktalarından biri: ağrının azalması veya nistagmus.'),
+      N('Göz bebeklerinde tek taraflı genişleme','Bu herniasyon belirtisi olabilir; acil durumdur.'),
+      N('Gözlerin kızarması','Bitiş noktası değil.'),
+      N('Hiçbir değişiklik','Nistagmus bitiş noktalarındandır.')]}]},
+  {g:'Ağrı ve bulantı', n:'Esketamin', kisa:'Burundan, 2026’da eklendi',
+   ne:'Ketaminin burundan verilen, iğnesiz seçeneği.',
+   ne_zaman:'Muharebeye devam edemeyen, şiddetli ağrısı olan yaralı.',
+   doz:'14 veya 28 mg IN, tek doz.', dikkat:'Benzodiazepinle birlikte verilmez.',
+   qs:[{q:'Esketamin dozu ve yolu?', o:[
+      Y('14 veya 28 mg, burundan (IN)','2026 kılavuzunda eklenen iğnesiz seçenek.'),
+      N('100 mg IM','Bu ketamin IM dozudur.'),
+      N('250 mL IV','Bu hipertonik salin hacmi.'),
+      N('15 mg ağızdan','Meloksikam dozu.')]}]},
+  {g:'Ağrı ve bulantı', n:'Ondansetron', kisa:'Bulantı ve kusma',
+   ne:'Bulantı ve kusmayı keser. Kusma yaralının hava yolunu tıkayabilir.',
+   ne_zaman:'Ağrı kesici sonrası veya travmaya bağlı bulantı/kusma.',
+   doz:'4 mg ağızda dağılan tablet / IV / IO / IM, gerekirse 8 saatte bir.', dikkat:'',
+   qs:[{q:'Ketamin sonrası kusan yaralıya ne verilir?', o:[
+      Y('Ondansetron 4 mg (ağızda dağılan tablet, IV, IO veya IM)','Gerekirse 8 saatte bir.'),
+      N('Midazolam','Benzodiazepin; ketaminle önerilmez ve bulantı ilacı değildir.'),
+      N('Ek ketamin','Bulantıyı tedavi etmez.'),
+      N('Hiçbir şey, kusma önemsizdir','Kusma hava yolunu tıkayabilir.')]}]},
+  {g:'İleri seviye (paramedik)', n:'Sedasyon: ketamin ve midazolam', kisa:'İnvaziv girişim veya ağır yaralanma',
+   ne:'Yaralının güvenliği veya invaziv bir girişim için bilinçten ayrıştırma (dissosiyasyon) sağlar.',
+   ne_zaman:'Sadece TCCC muharip paramedik/sağlık sağlayıcı seviyesi; hava yolunu güvenceye almaya hazırlıklı olunmalı.',
+   doz:'Ketamin 1–2 mg/kg IV/IO yavaş VEYA 300 mg (2–3 mg/kg) IM. Uyanma fenomeninde midazolam 0,5–2 mg IV/IO düşünülebilir.',
+   dikkat:'Ağrı dozuyla karıştırma: 300 mg IM sedasyon dozudur.',
+   qs:[{q:'300 mg IM ketamin hangi amaçla kullanılır?', o:[
+      Y('Sedasyon (invaziv girişim için), paramedik seviyesinde','Ağrı dozu 100 mg IM’dir.'),
+      N('Hafif ağrı için','Hafif ağrıda CWMP kullanılır.'),
+      N('Bulantı için','Bulantıda ondansetron.'),
+      N('Antibiyotik olarak','Ketamin antibiyotik değildir.')]}]}
+];
+
+"use strict";
+/* ================= Bölümler 1–6 ================= */
+const CH = [];
+
+/* ---------- 1. TCCC nedir ---------- */
+CH.push({id:'tccc', title:'TCCC nedir?', sub:'Önlenebilir ölümler, üç aşama, MARCH',
+lessons:[
+  L('Hoş geldin','Bu eğitim sana <b>TCCC</b>’yi (Taktik Muharebe Yaralı Bakımı) hiç bilmediğini varsayarak sıfırdan öğretecek. Amaç tek: muharebede <b>önlenebilir ölümleri</b> azaltmak.<br><br>İçerik, CoTCCC’nin <b>1 Mayıs 2026</b> tarihli güncel kılavuzuna dayanır.'),
+  L('Ölümler nerede olur?','Muharebe ölümlerinin yaklaşık <b>%90’ı</b> yaralı bir sağlık tesisine ulaşmadan önce olur.<br><br>Yani hayatı kurtaracak olan çoğu zaman cerrah değil, yaralının yanındaki arkadaşıdır. İlk dakikalarda doğru yapılan basit müdahaleler belirleyicidir.'),
+  L('Önlenebilir ölümlerin nedenleri','<ul><li><b>%60</b> kol ve bacaklarda ağır kanama → turnike, hemostatik gazlı bez</li><li><b>%33</b> pnömotoraks (göğüste hava) → göğüs bandı, iğne dekompresyonu</li><li><b>%6</b> hava yolu tıkanıklığı → pozisyon, NPA, krikotiroidotomi</li></ul>Bu yüzden eğitimin en büyük kısmı <b>kanama kontrolü</b>dür.'),
+  L('Üç yaralı grubu','Muharebede yaralılar üç gruba ayrılır:<ul><li>Ne yapılırsa yapılsın ölecek olanlar</li><li>Yardım almasa da yaşayacak olanlar</li><li><b>Zamanında yardım alırsa yaşayacak olanlar</b></li></ul>TCCC’nin hedefi üçüncü gruptur. Senin müdahalen tam olarak bu insanlar için önemlidir.'),
+  L('Üç bakım aşaması','<b>1. Ateş/Tehdit Altında Bakım (CUF):</b> Düşman ateşi sürüyor. Müdahale kısa ve sadece hayat kurtarıcı.<br><br><b>2. Taktik Saha Bakımı (TFC):</b> Ateş baskılandı, yaralı görece güvenli yerde. Ayrıntılı değerlendirme ve tedavi burada yapılır.<br><br><b>3. Taktik Tahliye Bakımı (TACEVAC):</b> Yaralı kara, deniz veya hava aracıyla taşınırken verilen bakım.'),
+  L('İyi taktik, iyi tıp','Ateş altında en iyi ilaç <b>ateş üstünlüğüdür</b>. Kurtarmaya koşan kişi de vurulursa bir yerine iki yaralı olur.<br><br>Bu yüzden ateş altındayken önce karşılık verilir ve siper alınır; yaralıya ancak taktik olarak mümkün olduğunda yaklaşılır.', 'warn'),
+  L('MARCH ve PAWS','Taktik Saha Bakımında yaralıya hep aynı sırayla bakılır:<ul><li><b>M</b> – Masif kanama</li><li><b>A</b> – Airway, hava yolu</li><li><b>R</b> – Respirasyon, solunum</li><li><b>C</b> – Circulation, dolaşım ve şok</li><li><b>H</b> – Head (beyin hasarı) ve Hipotermi</li></ul>Ardından <b>PAWS</b>: ağrı (Pain), antibiyotik, yaralar (Wounds), atel (Splint). Bu oyunun bölümleri de bu sırayı izler.')
+],
+quiz:[
+  {q:'Muharebede önlenebilir ölümlerin en sık nedeni nedir?', o:[
+    Y('Kol ve bacaklardaki ağır kanama','Önlenebilir ölümlerin yaklaşık %60’ı; turnike ve hemostatik gazlı bezle önlenebilir.'),
+    N('Hava yolu tıkanıklığı','Yaklaşık %6; önemli ama en sık neden değil.'),
+    N('Enfeksiyon','Enfeksiyon günler sonra sorun olur; ilk dakikalarda öldüren kanamadır.'),
+    N('Kırıklar','Kırıklar acı verir ama tek başına nadiren öldürür.')]},
+  {q:'Düşman ateşi sürerken ilk yapılacak iş nedir?', o:[
+    Y('Ateşe karşılık vermek ve siper almak','İyi taktik, iyi tıptır. Kurtarıcı vurulursa iki yaralı olur.'),
+    N('Hemen yaralının yanına koşmak','Ateş altında koşmak seni de yaralı yapabilir.'),
+    N('Yaralının hava yolunu açmak','Hava yolu müdahalesi Taktik Saha Bakımına kadar ertelenir.'),
+    N('Yaralı kartını doldurmak','Kart güvenli alanda doldurulur.')]},
+  {q:'MARCH’taki "M" neyi ifade eder?', o:[
+    Y('Masif (ağır) kanama','İlk kontrol edilen ve en sık öldüren sorun.'),
+    N('Muayene','MARCH’ta M, masif kanamadır.'),
+    N('Morfin','Ağrı tedavisi PAWS’ta, en sonlarda ele alınır.'),
+    N('Mekanizma','Mekanizma MIST raporunun M’sidir.')]},
+  {q:'TCCC hangi yaralı grubunu hedefler?', o:[
+    Y('Zamanında yardım alırsa yaşayacak olanları','Müdahalenin farkı yarattığı grup budur.'),
+    N('Yardımsız da yaşayacak olanları','Onlar da bakım alır ama hayat kurtaran asıl grup değildir.'),
+    N('Sadece subayları','TCCC her yaralı içindir.'),
+    N('Ne yapılsa ölecek olanları','Bu yaralılarda müdahale sonucu değiştirmez.')]},
+  {q:'Yaralının tahliye aracına devredilmesiyle başlayan aşama hangisi?', o:[
+    Y('Taktik Tahliye Bakımı (TACEVAC)','Devirle başlar, bir sonraki bakım seviyesine teslime kadar sürer.'),
+    N('Ateş Altında Bakım','Bu, yaralanma anında ve ateş altında yapılan bakımdır.'),
+    N('Taktik Saha Bakımı','Bu, ateş baskılandıktan sonra sahada yapılan bakımdır.'),
+    N('Uzamış Yaralı Bakımı','Tahliye çok geciktiğinde uygulanan ayrı bir kılavuzdur.')]}
+],
+scen:[{title:'İlk temas', phase:'cuf', drain:1.2,
+  story:'Devriyedesiniz. Aniden ateş açıldı. Yanındaki arkadaşın <b>Er Murat</b> sağ uyluğundan vuruldu ve yere düştü. Bilinci açık, bağırıyor.',
+  vit:V('Şiddetli','Güçlü',A,'Hızlı','-','Normal'), marks:[{at:'sag-uyluk',k:'kan'}],
+  steps:[
+    S('İlk ne yaparsın?', [
+      Y('Ateşe karşılık ver ve siper al','Doğru. Önce tehdidi bastır, kendini koru.'),
+      N('Hemen Murat’a koş','Ateş altında koşarsan sen de vurulabilirsin; bir yerine iki yaralı olur.'),
+      N('Murat’ın hava yolunu kontrol et','Konuşuyor, hava yolu açık. Ayrıca ateş altında hava yolu ertelenir.'),
+      N('Telsizle tahliye iste','Tahliye ateş altında gelemez. Önce ateş üstünlüğü.')],
+      {learn:'Ateş altında en iyi ilaç ateş üstünlüğüdür. Kurtarıcının güvenliği önce gelir.', lim:15}),
+    S('Murat bilinçli ve kollarını kullanabiliyor. Ona ne söylersin?', [
+      Y('"Sipere sürün ve kendi turnikeni bacağına tak!"','Doğru. Yaralı yapabiliyorsa kendi kendine ilk yardım uygular; böylece kimse ateşe maruz kalmaz.'),
+      N('"Kıpırdama, ben gelene kadar bekle."','Beklerken kan kaybeder. Yapabiliyorsa kendisi siper almalı ve turnikesini takmalı.'),
+      N('"Silahını bırak."','Yaralı uygunsa muharebeye devam etmesi beklenir; silah bırakılmaz.'),
+      N('Hiçbir şey, ateşe devam et','Yaralıyı yönlendirmek onun hayatını kurtarabilir.')],
+      {learn:'Yaralı bilinçliyse ve elleri çalışıyorsa, ona siper almasını ve kendi turnikesini takmasını söyle.', fx:{v:{kan:'Kontrol altında'}, add:[{at:'sag-uyluk',k:'tq'}], drain:0.2}, lim:15}),
+    S('Ateş baskılandı, Murat siperde ve turnikesi takılı. Artık hangi aşamadasınız?', [
+      Y('Taktik Saha Bakımı','Doğru. Ateş baskılandı ve yaralı görece güvenli alanda.'),
+      N('Ateş Altında Bakım','Ateş baskılandı; bu aşama bitti.'),
+      N('Taktik Tahliye Bakımı','Henüz tahliye aracı yok.'),
+      N('Hastane bakımı','Hâlâ sahadasınız.')],
+      {learn:'Ateş baskılanınca ve yaralı güvenli yere alınınca Taktik Saha Bakımı başlar.', phase:'tfc'}),
+    S('Taktik Saha Bakımında ilk iş nedir?', [
+      Y('Güvenlik çemberi oluşturmak ve çevreyi izlemeye devam etmek','Doğru. Tehdit tekrar ortaya çıkabilir.'),
+      N('Hemen yaralı kartını doldurmak','Kart önemlidir ama önce güvenlik ve hayat kurtarıcı adımlar.'),
+      N('Ağrı kesici vermek','Ağrı tedavisi MARCH’tan sonra gelir.'),
+      N('Tüm ekip yaralının başına toplanmak','Herkes yaralıyla ilgilenirse güvenlik çöker.')],
+      {learn:'Taktik Saha Bakımının birinci adımı: birlik prosedürüne göre güvenlik çemberi ve durum farkındalığı.'}),
+    S('Şimdi MARCH’a başlıyorsun. İlk neyi kontrol edersin?', [
+      Y('Fark edilmemiş başka bir kanama var mı','Doğru. M: masif kanama. Turnikenin işe yaradığını da kontrol et.'),
+      N('Hava yolunu','Hava yolu ikinci sırada (A).'),
+      N('Vücut ısısını','Hipotermi H’de, sonda.'),
+      N('Ağrı düzeyini','Ağrı PAWS’ta.')],
+      {learn:'MARCH sırası: önce masif kanama. Yaralının tüm vücudunu ellerinle tarayarak başka kanama ara.', fx:{v:{kan:'Kontrol altında'}, drain:0}})
+  ], end:'Ateş altında önce taktik, sonra hayat kurtaran en basit adım. Güvenli alanda MARCH sırası.'}]
+});
+
+/* ---------- 2. Vücudu tanı ---------- */
+CH.push({id:'vucut', title:'Vücudu tanı', sub:'Kan, şok, nabız, bilinç, solunum, uygulama yolları',
+lessons:[
+  L('Kan ne yapar?','Kan iki hayati iş yapar:<ul><li><b>Oksijen taşır:</b> alyuvarlar akciğerden aldığı oksijeni beyne, kalbe ve tüm dokulara götürür.</li><li><b>Kanamayı durdurur:</b> trombositler ve pıhtılaşma proteinleri yaralanan damarı tıkar.</li></ul>Yetişkin bir insanda yaklaşık 5 litre kan vardır.'),
+  L('Atardamar kanaması','Atardamardan gelen kan parlak kırmızıdır, fışkırır ve hızla akar. Uyluktaki büyük atardamar gibi bir damardan kanayan kişi <b>birkaç dakika içinde</b> ölebilir.<br><br>Bu yüzden kanama kontrolü dakikalarla değil saniyelerle yarışır.', 'warn'),
+  L('Şok nedir?','Kan kaybı arttıkça dokulara yeterli oksijen gitmez. Buna <b>hemorajik şok</b> denir.<br><br>TCCC’de şokun iki pratik belirtisi:<ul><li>Beyin hasarı yokken <b>bilinç değişikliği</b> (sersemlik, saçma konuşma, uyku hâli)</li><li><b>Radyal nabzın zayıf olması veya alınamaması</b></li></ul>'),
+  L('Radyal nabız','Bileğin iç yüzünde, <b>başparmak tarafında</b> iki parmağınla hafifçe bastırarak hissedilir.<br><br><b>Güçlü</b> → dolaşım yeterli.<br><b>Zayıf veya yok</b> → yaralı şokta olabilir, tedavi gerekir.<br><br>Bu oyunda yaralının yanındaki panelde "Radyal nabız" kutusunu izle.'),
+  L('AVPU bilinç ölçeği','<ul><li><b>A</b> – Uyanık (Alert): gözleri açık, konuşuyor</li><li><b>V</b> – Sese yanıt (Voice): seslenince tepki veriyor</li><li><b>P</b> – Ağrıya yanıt (Pain): sadece ağrılı uyaranla tepki veriyor</li><li><b>U</b> – Yanıtsız (Unresponsive)</li></ul>AVPU yaralı kartına yazılır; örneğin ketamin vermeden önce zorunludur.'),
+  L('Solunum ve SpO₂','Parmağa takılan nabız oksimetresi kandaki oksijen doygunluğunu (SpO₂) gösterir.<ul><li><b>%90’ın altı</b> tehlikelidir.</li><li>Orta/şiddetli beyin hasarında hedef <b>%92 veya üstü</b>dür.</li></ul>Şokta ve soğukta ölçüm yanıltıcı olabilir; yaralının kendisine de bak: nefesi zor mu, hızlı mı?'),
+  L('Hipotermi neden önemli?','Kan kaybeden yaralı çok hızlı üşür, sıcak bir günde bile. Vücut soğuyunca pıhtılaşma bozulur ve <b>kanama artar</b>.<br><br>Bu yüzden kılavuz, ısı kaybını önlemek için <b>erken ve agresif</b> adımlar ister.'),
+  L('İlaç nasıl verilir? (yollar)','<ul><li><b>Ağızdan (oral):</b> bilinci açık ve yutabilen yaralıda</li><li><b>IM, kas içi:</b> uyluk veya omuza iğne</li><li><b>IN, burundan:</b> burna püskürtme</li><li><b>IV, damar içi:</b> kılavuzda 18 gauge (yeşil) kateter tercih edilir</li><li><b>IO, kemik içi:</b> damar yolu hızlı açılamazsa; sıvı kemik iliğinden dolaşıma geçer</li></ul>Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır; bu yüzden ilaçlar IV, IO veya IM verilir.')
+],
+quiz:[
+  {q:'TCCC’de hemorajik şokun iki pratik belirtisi hangileridir?', o:[
+    Y('Beyin hasarı yokken bilinç değişikliği ve zayıf/alınamayan radyal nabız','Kılavuzdaki şok değerlendirmesi tam olarak budur.'),
+    N('Yüksek ateş ve titreme','Şokun belirtisi değildir.'),
+    N('Kırmızı yüz ve güçlü nabız','Şokta nabız zayıflar.'),
+    N('Sadece ağrı','Ağrı şokun ölçütü değildir.')]},
+  {q:'Radyal nabız nereden alınır?', o:[
+    Y('Bileğin başparmak tarafından','Radyal arter bileğin başparmak tarafındadır.'),
+    N('Boynun yanından','Bu karotis nabzıdır.'),
+    N('Kasıktan','Bu femoral nabızdır.'),
+    N('Ayak bileğinden','Bu bacaktaki distal nabızdır.')]},
+  {q:'Yaralı sadece ağrılı uyarana tepki veriyor. AVPU’da hangisi?', o:[
+    Y('P – Ağrıya yanıt','Sese değil, sadece ağrıya tepki veriyorsa P.'),
+    N('A – Uyanık','Uyanık yaralı gözleri açık ve konuşur.'),
+    N('V – Sese yanıt','Seslenince tepki verseydi V olurdu.'),
+    N('U – Yanıtsız','Ağrıya tepki veriyorsa yanıtsız değildir.')]},
+  {q:'Damar yolu (IV) hızla açılamıyorsa hangi yol kullanılır?', o:[
+    Y('IO, kemik içi','Kılavuz: IV hızlı sağlanamazsa IO kullanılır.'),
+    N('Ağızdan','Şoktaki yaralı yutamayabilir ve kan ürünleri ağızdan verilemez.'),
+    N('Hiçbir şey, beklenir','Şoktaki yaralı beklemeye dayanamaz.'),
+    N('Deri altı','Sıvı resüsitasyonu için kullanılmaz.')]},
+  {q:'Kan kaybeden yaralının üşümesi neden tehlikelidir?', o:[
+    Y('Soğuk pıhtılaşmayı bozar ve kanamayı artırır','Bu yüzden hipotermi önleme erken başlar.'),
+    N('Sadece rahatsızlık verir','Hipotermi ölümcül bir döngünün parçasıdır.'),
+    N('Ağrıyı artırır','Asıl tehlike pıhtılaşmanın bozulmasıdır.'),
+    N('Tehlikeli değildir, yaralıyı sakinleştirir','Yanlış; ısı kaybı önlenmelidir.')]}
+],
+scen:[{title:'Değerlendirme turu', phase:'tfc', drain:0.3,
+  story:'Siperdesiniz, ateş baskılandı. <b>Er Kemal</b> sol kolundan şarapnel yarası almış; turnike arkadaşı tarafından takılmış. Senden yaralının durumunu değerlendirmen isteniyor. Paneldeki bulgulara bak.',
+  vit:V('Kontrol altında','?','?','Hızlı','-','Normal'), marks:[{at:'sol-kol',k:'kan'},{at:'sol-kol',k:'tq'}],
+  steps:[
+    S('Şok var mı diye anlamak için nabzı nereden alırsın?', [
+      Y('Sağlam olan sağ bileğinden (radyal nabız)','Doğru. Turnikeli koldan değil, sağlam bilekten bakılır.'),
+      N('Turnikeli sol bileğinden','Turnike doğru takıldıysa o kolda nabız alınmaz; bu şoku göstermez.'),
+      N('Alnından','Alında nabız alınmaz.'),
+      N('Nabız almaya gerek yok','Nabız şokun en pratik belirtisidir.')],
+      {learn:'Şok değerlendirmesi için sağlam koldaki radyal nabza bakılır. Turnikeli kolda nabız zaten olmamalıdır.', fx:{v:{nab:'Zayıf'}}}),
+    S('Kemal’e "Adın ne?" diye sordun. Gözlerini açıp ağır ağır cevap veriyor, sonra gözleri kapanıyor. Seslenince tekrar açıyor. AVPU?', [
+      Y('V – Sese yanıt','Kendiliğinden uyanık kalamıyor, seslenince yanıt veriyor.'),
+      N('A – Uyanık','Uyanık yaralı gözleri açık, kendiliğinden konuşur.'),
+      N('P – Ağrıya yanıt','Sese yanıt verdiği için P değil.'),
+      N('U – Yanıtsız','Yanıt veriyor.')],
+      {learn:'Kendiliğinden uyanık değil ama seslenince tepki veriyorsa V.', fx:{v:{bil:Vs}}}),
+    S('Radyal nabız zayıf, bilinç bulanık, kafa travması yok. Bu ne anlama gelir?', [
+      Y('Hemorajik şok olabilir; acil tedavi gerekir','Doğru. Beyin hasarı yokken bilinç değişikliği + zayıf radyal nabız = şok.'),
+      N('Yorgunluk, dinlenmesi yeter','Bu bulgular şoku düşündürür.'),
+      N('Korkudan, endişe etme','Korku nabzı zayıflatıp bilinci bulandırmaz.'),
+      N('Normaldir','Değildir; dolaşım yetersiz.')],
+      {learn:'TCCC’nin şok tanımı: beyin hasarı yokken bilinç değişikliği ve/veya zayıf ya da alınamayan radyal nabız.'}),
+    S('Kemal’in yutması zor ve şokta. İlaç ve sıvı için hangi yol uygun?', [
+      Y('IV (damar içi); açılamazsa IO (kemik içi)','Doğru. Şokta damar yolu endikedir; IV hızlı açılamazsa IO.'),
+      N('Ağızdan','Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır.'),
+      N('Burundan sıvı','Sıvı resüsitasyonu burundan yapılamaz.'),
+      N('Hiçbir yol, bekle','Şok beklemeye dayanamaz.')],
+      {learn:'Şokta, şok riski varsa veya ağızdan ilaç alamıyorsa IV/IO yol açılır. 18G IV tercih edilir; olmazsa IO.', fx:{life:5}}),
+    S('Yerde soğuk taş var, rüzgâr esiyor. Kemal titremeye başladı. Ne yaparsın?', [
+      Y('Altına yalıtım koy, ıslak giysileri değiştir, üstünü ört','Doğru. Isı kaybı pıhtılaşmayı bozar; erken önlem şart.'),
+      N('Gömleğini çıkarıp serinlemesini sağla','Isı kaybını artırır.'),
+      N('Sonra bakarım, önemli değil','Hipotermi kanamayı artırır; erken başlanır.'),
+      N('Kolunu kalbinden yukarı kaldır','Isı kaybıyla ilgisi yok.')],
+      {learn:'Yaralı ile soğuk zemin arasına yalıtım koy, rüzgârdan koru, ıslak giysiyi değiştir, ört.', fx:{v:{isi:'Korunuyor'}}})
+  ], end:'Panel bulgularını okumak her kararın temelidir: kanama, nabız, bilinç, solunum, ısı.'}]
+});
+
+/* ---------- 3. Ateş altında bakım ---------- */
+CH.push({id:'cuf', title:'Ateş altında bakım', sub:'Siper, kendine ve arkadaşına yardım, "yüksek ve sıkı" turnike',
+lessons:[
+  L('Ateş altında bakım kuralları','Kılavuzun ateş altındaki temel planı:<ul><li>Ateşe karşılık ver ve siper al.</li><li>Yaralı uygunsa muharebeye devam etsin.</li><li>Yaralıyı sipere yönlendir; yapabiliyorsa kendi ilk yardımını yapsın. Mümkünse onu sipere taşı veya sürükle.</li><li>Yaralının yeni yaralar almasını önle.</li><li>Yanan araç veya binadan çıkar, yanmayı durdur.</li><li>Taktik olarak mümkünse hayatı tehdit eden dış kanamayı durdur.</li><li>Hava yolu genellikle Taktik Saha Bakımına ertelenir.</li></ul>'),
+  L('Kendine yardım','Vurulan kişi bilinçliyse kendi kurtarıcısıdır. Kılavuz önce yaralıyı <b>kendi kanamasını kontrol etmeye</b> yönlendirmeyi söyler.<br><br>Bu yüzden turnikeni her zaman <b>iki elinle de ulaşabileceğin</b>, aynı yerde, kullanıma hazır taşı (örneğin vücut zırhının önünde).'),
+  L('Tek elle kendine turnike (kol)','Kolundan vurulduysan ve sadece bir elin çalışıyorsa:<ul><li>Turnikenin ilmeğini yaralı kolundan geçir, kolun en üstüne (koltuk altına yakın) kaydır.</li><li>Kayışı serbest elinle sıkıca çek ve kendi üzerine yapıştır.</li><li>Çubuğu (windlass) kanama durana kadar çevir.</li><li>Çubuğu klipsine kilitle, kayışı sabitle.</li></ul>Bunu gerçek bir turnikeyle, eğitmen gözetiminde mutlaka pratik et.'),
+  L('Arkadaşına yardım','Yaralı yapamıyorsa ve ateş durumu izin veriyorsa ona sen yardım edersin. Önce yaralıyı sipere çekmek mi yoksa turnikeyi takmak mı?<br><br>Kılavuz: kanamanın yeri belli değilse turnikeyi <b>yüksek ve sıkı</b> tak ve yaralıyı <b>sipere çek</b>. Ateş altında yaranın yerini aramaya zaman harcanmaz.'),
+  L('Ateş altında turnike nereye?','<ul><li>Sadece turnike takılabilecek kanamalarda (kol ve bacak) CoTCCC onaylı turnike kullanılır.</li><li><b>Üniforma üzerinden</b>, kanamanın <b>proksimaline</b> (gövdeye yakın tarafına) takılır.</li><li>Yer net değilse: uzvun mümkün olan en üstüne, <b>"yüksek ve sıkı"</b>.</li></ul>Güvenli alana geçince turnike yeniden değerlendirilir (4. bölüm).'),
+  L('Zaman: 1 dakika kuralı','Beceri standartlarında turnike, kanamayı <b>1 dakika içinde</b> durdurmalıdır; zaman yazmak dahil tüm işlem <b>3 dakika</b> içinde biter.<br><br>Kragh ve arkadaşlarının 2009 çalışmasında turnike <b>şok başlamadan</b> takılan yaralıların <b>%90’ı</b> hayatta kaldı; şok varken takılanlarda bu oran <b>%10</b>’du.', 'warn'),
+  L('Yanan araç','Yaralılar yanan araçlardan veya binalardan çıkarılır ve görece güvenli bir alana taşınır. Yanma sürecini durdurmak için ne gerekiyorsa yapılır (yere yuvarlamak, örtmek, söndürmek).')
+],
+quiz:[
+  {q:'Ateş altında hava yolu müdahalesi ne zaman yapılır?', o:[
+    Y('Genellikle Taktik Saha Bakımına ertelenir','Ateş altında sadece kanama gibi hemen öldüren sorunlara bakılır.'),
+    N('Hemen, ilk iş olarak','Ateş altında ilk iş ateş üstünlüğü ve siperdir.'),
+    N('Turnikeden önce','Kanama hava yolundan önce gelir.'),
+    N('Hiçbir zaman','Hava yolu güvenli alanda değerlendirilir.')]},
+  {q:'Ateş altında kanamanın yeri net değil. Turnikeyi nereye takarsın?', o:[
+    Y('Üniforma üzerinden, uzvun mümkün olan en üstüne: "yüksek ve sıkı"','Sonra yaralıyı sipere çekersin.'),
+    N('Üniformayı kesip yarayı bulduktan sonra','Ateş altında yara aramaya zaman yoktur.'),
+    N('Dizin hemen altına','Kanama daha yukarıdaysa durmaz.'),
+    N('Turnike takmadan sipere çek','Atardamar kanaması dakikalar içinde öldürebilir.')]},
+  {q:'Vurulan arkadaşın bilinçli ve elleri çalışıyor. Ne yaparsın?', o:[
+    Y('Siper almasını ve kendi turnikesini takmasını söylersin','Kılavuz: yaralıyı kendi kendine ilk yardıma yönlendir.'),
+    N('Ateşi bırakıp yanına koşarsın','Ateş üstünlüğü kaybolur, sen de vurulabilirsin.'),
+    N('Hiçbir şey söylemezsin','Yönlendirme hayat kurtarır.'),
+    N('Gözlerini kapatıp yatmasını söylersin','Hareketsiz kalırsa kanar ve siperde değildir.')]},
+  {q:'Beceri standardına göre turnike kanamayı ne kadar sürede durdurmalı?', o:[
+    Y('1 dakika içinde','Tüm işlem (zaman yazmak dahil) 3 dakika içinde.'),
+    N('5 dakika içinde','Çok uzun; büyük atardamar kanamasında dakikalar hayati.'),
+    N('10 saniye içinde','Gerçekçi değil; standart 1 dakikadır.'),
+    N('Süre önemli değil','Zaman en kritik faktördür.')]},
+  {q:'Turnikeni nerede taşımalısın?', o:[
+    Y('İki elinle de ulaşabileceğin, hep aynı yerde, kullanıma hazır','Tek elin çalışmasa bile kendine takabilmelisin.'),
+    N('Sırt çantasının en dibinde','Ateş altında ulaşamazsın.'),
+    N('Araçta','Yaralandığında yanında olmayabilir.'),
+    N('Ambalajı açılmamış hâlde cepte','Ambalaj açmak zaman kaybettirir; hazır hâlde taşınır.')]}
+],
+scen:[
+ {title:'Tek başına', phase:'cuf', drain:2.2,
+  story:'Mevzinde tek başınasın. Bir kurşun <b>sol koluna</b> isabet etti; kol üstünden kan fışkırıyor. Sağ elin sağlam. Ateş sürüyor.',
+  vit:V('Şiddetli','Güçlü',A,'Hızlı','-','Normal'), marks:[{at:'sol-kol',k:'kan'}],
+  steps:[
+    S('İlk ne yaparsın?', [
+      Y('Siperin arkasına geç, kendini ateşten koru','Doğru. Önce yeni yaralanmayı önle.'),
+      N('Ayağa kalkıp yardım çağır','Daha çok hedef olursun.'),
+      N('Kanamayı görmezden gelip ateşe devam et','Atardamar kanaması dakikalar içinde bilincini kaybettirir.'),
+      N('Yarayı incelemek için kolunu soy','Ateş altında zaman kaybı.')], {learn:'Ateş altındasın: önce siper. Ama kanama çok hızlı, saniyeler önemli.', lim:10}),
+    S('Siperdesin. Kanamayı nasıl durdurursun?', [
+      Y('Tek elle turnikeyi sol kolunun en üstüne takarım','Doğru. Kendine yardım: üniforma üzerinden, yüksek ve sıkı.'),
+      N('Elimle bastırıp beklerim','Tek elle bastırırken hiçbir şey yapamazsın ve atardamar kanaması devam eder.'),
+      N('Arkadaşlarımın gelmesini beklerim','Gelene kadar çok kan kaybedersin.'),
+      N('Gazlı bezle sararım','Kol kanamasına ateş altında ilk tercih turnikedir.')], {learn:'Kol ve bacak kanamasında ateş altındaki çözüm turnikedir. Kendi kendine, tek elle takabilirsin.', lim:12}),
+    S('Turnikeyi tek elle takma sırası hangisi?', [
+      Y('İlmeği koldan geçir, en üste kaydır → kayışı çek ve yapıştır → çubuğu kanama durana kadar çevir → kilitle','Doğru sıra.'),
+      N('Önce çubuğu çevir, sonra kayışı çek','Kayış gevşekken çubuk yeterli basınç oluşturamaz.'),
+      N('Kayışı gevşek bırak, çubuğu 1 tur çevir','Gevşek turnike kanamayı durdurmaz, hatta artırabilir.'),
+      N('Çubuğu kilitlemeden bırak','Çubuk geri döner ve kanama başlar.')], {learn:'Sıra: ilmek → yüksekte konumlandır → kayışı sıkıca çek ve yapıştır → çubuğu kanama durana kadar çevir → klipse kilitle → güvenlik kayışı.',
+      fx:{v:{kan:'Kontrol altında'}, add:[{at:'sol-kol',k:'tq'}], drain:0.2}, lim:15}),
+    S('Kanama durdu. Şimdi?', [
+      Y('Ateşe devam et (yapabiliyorsan) ve ekibe yaralandığını bildir','Doğru. Yaralı uygunsa muharebeye devam eder.'),
+      N('Turnikeyi biraz gevşet, kolun uyuşmasın','Gevşetirsen kanama yeniden başlar.'),
+      N('Turnikeyi çıkar, kanama durdu','Çıkarırsan atardamar yeniden kanar.'),
+      N('Uyumaya çalış','Şok belirtisi olabilir; uyanık kal ve bildir.')], {learn:'Kanama durduysa turnikeye dokunma. Yapabiliyorsan muharebeye devam et ve yaralandığını bildir.', fx:{drain:0}})
+  ], end:'Kendi turnikeni tek elle takabilmek hayatını kurtarabilir. Bunu gerçek turnikeyle pratik et.'},
+ {title:'Yanan araç', phase:'cuf', drain:1.6,
+  story:'Konvoyunuz pusuya düştü. Önündeki araç yanıyor. İçinde <b>Çavuş Elif</b> var, bilinci bulanık, bacağından kanıyor ama karanlıkta yaranın yeri tam görünmüyor. Ateş seyrekleşti ama sürüyor.',
+  vit:V('Şiddetli','Güçlü',Vs,'Hızlı','-','Normal'), marks:[{at:'sol-uyluk',k:'kan'},{at:'sol-baldir',k:'kan'}],
+  steps:[
+    S('Ekip ateşe karşılık veriyor. Elif’e ne yaparsın?', [
+      Y('Onu yanan araçtan çıkarıp güvenli yere çekerim','Doğru. Yaralılar yanan araçlardan çıkarılır.'),
+      N('Araçta bırakıp turnikeyi orada takarım','Araç yanıyor; önce oradan çıkar.'),
+      N('Tahliye gelene kadar beklerim','Yanan araçta bekleyemez.'),
+      N('Hava yolunu açarım','Ateş altında hava yolu ertelenir; araç yanıyor.')], {learn:'Yanan araç veya binadaki yaralı hemen çıkarılır, görece güvenli bir alana taşınır.', lim:12}),
+    S('Elif’in pantolonunun bir kısmı tutuşmuş. Ne yaparsın?', [
+      Y('Yere yuvarlayıp örterek alevi söndürürüm','Doğru. Yanma sürecini durdurmak için ne gerekiyorsa.'),
+      N('Üzerine su dökmek için su ararım','Zaman kaybı; en hızlı yöntemi kullan.'),
+      N('Önemsemem, kanama daha önemli','Yanma devam ederse yeni ve derin yanıklar oluşur.'),
+      N('Koşmasını söylerim','Koşmak alevi büyütür; bilinci de bulanık.')], {learn:'Yanmayı durdur: yuvarla, ört, söndür.', fx:{add:[{at:'sol-baldir',k:'yanik'}]}, lim:10}),
+    S('Bilinci bulanık, kendi turnikesini takamaz. Kanama sol bacakta ama yeri belli değil. Ne yaparsın?', [
+      Y('Turnikeyi üniforma üzerinden sol uyluğun en üstüne, yüksek ve sıkı takarım','Doğru. Yer belli değilse yüksek ve sıkı.'),
+      N('Üniformayı kesip yarayı ararım','Hâlâ ateş altındasınız; yara aramaya zaman yok.'),
+      N('Turnikeyi diz altına takarım','Yara uylukta ise kanama durmaz.'),
+      N('Bastırıp tahliyeyi beklerim','Bastırmak seni ve onu ateşe açık bırakır.')], {learn:'Ateş altında kanamanın yeri net değilse turnike uzvun en üstüne, üniforma üzerinden, yüksek ve sıkı takılır.',
+      fx:{v:{kan:'Kontrol altında'}, add:[{at:'sol-uyluk',k:'tq'}], drain:0.3}, lim:15}),
+    S('Kanama durdu. Elif’in nefesi hırıltılı. Ne yaparsın?', [
+      Y('Onu sipere çekerim; hava yolunu güvenli alanda değerlendiririm','Doğru. Ateş altında hava yolu ertelenir.'),
+      N('Hemen ağız içini temizlemek için durup uğraşırım','Ateş altında değil; önce siper.'),
+      N('Krikotiroidotomi açarım','Ateş altında ve ilk adım olarak asla.'),
+      N('Turnikeyi gevşetip nefesine bakarım','Turnike ile nefesin ilgisi yok, kanama yeniden başlar.')], {learn:'Ateş altında hava yolu genellikle ertelenir. Sipere çek, güvenli alanda MARCH’a başla.', fx:{drain:0}})
+  ], end:'Ateş altında: siper, yanan araçtan çıkar, yanmayı durdur, yüksek ve sıkı turnike, sipere çek.'}
+]});
+
+/* ---------- 4. M – Masif kanama ---------- */
+CH.push({id:'kanama', title:'M – Masif kanama', sub:'Turnike, yara doldurma, kavşak kanaması, yeniden konumlandırma',
+lessons:[
+  L('Taktik Saha Bakımına geçiş','Ateş baskılandı. Sıra:<ol><li>Güvenlik çemberi, durum farkındalığı</li><li>Gerekirse triyaj</li><li><b>MARCH</b>, önce masif kanama</li></ol>'),
+  L('Fark edilmemiş kanama','Yaralının tüm vücudunu (koltuk altları, kasık, sırt, kalça) eldivenli ellerinle tara ve ellerine bak: kan var mı? Buna <b>kan taraması</b> denir.<br><br>Kılavuz: <i>"Fark edilmemiş herhangi bir kanama olup olmadığını değerlendirin ve tüm kanama kaynaklarını kontrol altına alın."</i>'),
+  L('Turnike: Taktik Saha Bakımında','Turnikeye uygun, hayatı tehdit eden kanamada veya travmatik ampütasyonda:<ul><li>Kanama bölgesinin <b>5–7 cm üstüne</b></li><li><b>Doğrudan cilde</b> (üniforma üzerine değil)</li><li>İlk turnike kanamayı durdurmazsa, ilkinin <b>hemen yanına ikinci turnike</b>.</li></ul>'),
+  L('Turnike adımları','<ol><li>Yarayı aç ve değerlendir.</li><li>Uzvu ilmekten geçir, yaranın 5–7 cm üstüne, cilde yerleştir.</li><li>Kayışı olabildiğince sıkı çek, kendi üzerine yapıştır.</li><li>Çubuğu kanama durana kadar çevir.</li><li>Çubuğu klipse kilitle, güvenlik kayışını tak.</li><li>Uygulama saatini yaz.</li></ol>Kanama durmalı ve turnikenin altında <b>distal nabız</b> alınmamalıdır.'),
+  L('Turnike takılamayan yerler','Kasık, koltuk altı ve boyun <b>kavşak bölgeleridir</b>; buralara klasik turnike takılamaz.<br><br>Çözüm: <b>hemostatik gazlı bez</b>. CoTCCC’nin tercihi <b>Combat Gauze</b>; alternatifler Celox Gauze, ChitoGauze, derin ve dar yaralar için <b>XStat</b>.'),
+  L('Yara doldurma','<ol><li>En aktif kanayan noktayı bul, hemen bastır.</li><li>Hemostatik gazlı bezi kanayan noktanın üstüne, yaranın içine sıkıca doldur.</li><li><b>En az 3 dakika</b> kesintisiz bastır.</li><li>Kanama durmazsa bezi çıkarıp yenisini (aynı veya farklı tür) uygula.</li><li>Basınçlı bandajla sabitle, altında nabız kontrol et.</li></ol>XStat sahada <b>çıkarılmaz</b>.'),
+  L('Kavşak turnike ve iTClamp','Kanama bölgesi kavşak turnikeye uygunsa, cihaz hazır olur olmaz <b>hemen</b> uygula. Hazırlanırken gazlı bezle bastırmaya devam et.<br><br>Baş ve boyunda yara kenarları kolayca yaklaştırılabiliyorsa <b>iTClamp</b> kullanılabilir (önce yarayı doldur). Göze 1 cm’den yakın uygulanmaz; boyunda şişen hematom ve hava yolu izlenir.'),
+  L('Turnikeyi yeniden konumlandırma (2026)','Ateş altında üniforma üstüne takılan turnike, güvenli alanda yeniden değerlendirilir:<ol><li>Yarayı aç, turnike gerekli mi bak.</li><li>Gerekliyse yaranın <b>5–7 cm üstüne, cilde ikinci turnikeyi</b> tak.</li><li><b>Sonra</b> ilk turnikeyi gevşet.</li><li>Kanamanın durduğunu, distal nabzın olmadığını kontrol et.</li></ol>Sıra önemlidir: önce yenisi, sonra eskisi. Böylece kanama kontrolü hiç kaybedilmez.', 'warn'),
+  L('Turnikeyi dönüştürme ve süreler','Üç koşul birlikteyse turnike hemostatik veya basınçlı pansumana çevrilir: yaralı <b>şokta değil</b>, yara <b>yakından izlenebiliyor</b>, turnike <b>ampütasyon için değil</b>.<ul><li>Mümkünse <b>2 saatten kısa</b> sürede dönüştür.</li><li>Temel seviye personel (ASM/CLS), sağlık personeli yönlendirmezse <b>2 saatten sonra</b> rotasyon denemez; turnike yerinde kalır ve izlenir.</li><li><b>6 saatten uzun</b> kalmış turnike, yakın izlem ve laboratuvar yoksa sahada çıkarılmaz.</li></ul>'),
+  L('Turnikeyi işaretle','Tüm turnikeleri açıkta bırak; <b>uygulama saatini</b> kalıcı kalemle turnikenin üzerine ve yaralı kartına (DD 1380) yaz. Yeniden uygulama, rotasyon ve çıkarma saatleri de yazılır.')
+],
+quiz:[
+  {q:'Taktik Saha Bakımında turnike nereye takılır?', o:[
+    Y('Kanamanın 5–7 cm üstüne, doğrudan cilde','Kılavuzun TFC kuralı.'),
+    N('Üniforma üzerine, yüksek ve sıkı','Bu ateş altındaki kuraldır.'),
+    N('Yaranın tam üstüne','Yaranın üstüne değil, 5–7 cm proksimaline.'),
+    N('Yaranın altına','Kanama kalpten gelir; turnike yaranın üstüne (proksimale) takılır.')]},
+  {q:'Kasıktan şiddetli kanama var. İlk tercih?', o:[
+    Y('Hemostatik gazlı bezle yarayı doldurup en az 3 dakika bastırmak','Kasık kavşak bölgedir; klasik turnike takılamaz.'),
+    N('Uyluğa turnike','Kanama turnikenin üstünde kalır, durmaz.'),
+    N('Sadece bandaj sarmak','Doldurmadan bandaj derin kanamayı durdurmaz.'),
+    N('Hiçbir şey, kasık kanaması durdurulamaz','Gazlı bez ve kavşak turnike ile durdurulabilir.')]},
+  {q:'Hemostatik gazlı bezle en az ne kadar bastırılır?', o:[
+    Y('3 dakika','Kılavuz ve beceri kartları: en az 3 dakika doğrudan bası.'),
+    N('30 saniye','Pıhtı oluşması için yetmez.'),
+    N('1 dakika','1 dakika turnike standardıdır; gazlı bez en az 3 dakika.'),
+    N('Bastırmaya gerek yok','Bası şarttır (XStat dışında).')]},
+  {q:'Üniforma üstündeki turnikeyi yeniden konumlandırmanın doğru sırası?', o:[
+    Y('Önce yeni turnikeyi 5–7 cm üstte cilde tak, sonra eskisini gevşet','Kanama kontrolü hiç kaybedilmez (2026 kılavuzu).'),
+    N('Önce eskisini çıkar, sonra yenisini tak','Arada kanama yeniden başlar.'),
+    N('Eskisini gevşet, kanamaya bak, sonra karar ver','Kontrolsüz kanamaya yol açar.'),
+    N('Hiç dokunma, öyle kalsın','Kılavuz yeniden değerlendirmeyi ister.')]},
+  {q:'Temel seviye personelsin, turnike 2 saattir takılı, sağlık personeli yok. Ne yaparsın?', o:[
+    Y('Turnikeyi yerinde bırakıp izlemeye devam ederim','ASM/CLS, yönlendirme olmadan 2 saatten sonra rotasyon denemez.'),
+    N('Turnikeyi çıkarırım','Kanama ve yeniden kanama riski; kurala aykırı.'),
+    N('Turnikeyi gevşetip 5 dakika sonra sıkarım','Bu "rahatlatma" uygulaması yanlıştır.'),
+    N('Turnikeyi pansumana çeviririm','2 saatten sonra temel seviye personel bunu denemez.')]},
+  {q:'XStat ile ilgili hangisi doğru?', o:[
+    Y('Sahada çıkarılmaz; üzerine ek gazlı bez veya bandaj konabilir','Kılavuz notu.'),
+    N('3 dakika sonra çıkarılır','XStat sahada çıkarılmaz.'),
+    N('Sadece kol yaralarında kullanılır','En iyi kullanım alanı derin, dar kanallı kavşak yaralarıdır.'),
+    N('Turnikenin yerine her yerde kullanılır','Kol-bacak kanamasında turnike önceliklidir.')]}
+],
+scen:[{title:'Er Can’ın bacağı', phase:'tfc', drain:0.9,
+  story:'Ateş baskılandı. <b>Er Can</b> ateş altında sağ uyluğundan vuruldu; arkadaşı turnikeyi üniforma üzerinden, yüksek ve sıkı takmış. Can bilinçli ama solgun. Şimdi Taktik Saha Bakımındasın.',
+  vit:V('Kontrol altında','Güçlü',A,'Hızlı','-','Normal'), marks:[{at:'sag-uyluk',k:'kan'},{at:'sag-uyluk',k:'tq'}],
+  steps:[
+    S('Ekip güvenlik çemberi kurdu. MARCH’a başlıyorsun. İlk ne yaparsın?', [
+      Y('Kan taraması: tüm vücudu ellerimle tarayıp başka kanama ararım','Doğru. Fark edilmemiş kanama olabilir.'),
+      N('Hemen ağrı kesici veririm','Ağrı PAWS’ta, en sonlarda.'),
+      N('Turnikeyi çıkarırım','Önce başka kanama var mı bakılır; turnike kurallara göre değerlendirilir.'),
+      N('Hava yolunu kontrol ederim','Önce M, masif kanama.')], {learn:'Kan taraması: koltuk altı, kasık, sırt, kalça dahil her yeri eldivenli ellerinle tara ve ellerine bak.', lim:20}),
+    S('Sol kasığında atlanmış, kanayan bir yara buldun. Ne yaparsın?', [
+      Y('Hemostatik gazlı bezle yarayı doldururum','Doğru. Kasık kavşak bölge; klasik turnike takılamaz.'),
+      N('Sol uyluğa turnike takarım','Kanama turnikenin üstünde kalır; durmaz.'),
+      N('Üzerine bandaj sararım','Doldurmadan bandaj derin kanamayı durdurmaz.'),
+      N('Tahliyeyi beklerim','Kavşak kanaması hızla öldürebilir.')], {learn:'Kavşak (kasık) kanaması: önce parmakla bastır, sonra hemostatik gazlı bezi kanayan noktanın üstüne sıkıca doldur.',
+      fx:{v:{kan:'Sızıntı'}, add:[{at:'kasik-sol',k:'kan'}], drain:0.6}, lim:15}),
+    S('Gazlı bezi doldurdun. Ne kadar bastırırsın?', [
+      Y('En az 3 dakika, kesintisiz','Doğru. Pıhtının oluşması için.'),
+      N('30 saniye','Yetmez.'),
+      N('1 dakika','Turnike standardıyla karıştırma; gazlı bez en az 3 dakika.'),
+      N('Bastırmam, bez kendi çalışır','Hemostatik bez basıyla çalışır.')], {learn:'Hemostatik gazlı bezle en az 3 dakika kesintisiz doğrudan bası.', cost:3}),
+    S('3 dakika sonra kanama durdu. Şimdi?', [
+      Y('Basınçlı bandajla sabitler, altında nabız kontrol ederim','Doğru. Bandaj bası etkisini korur.'),
+      N('Bezi çıkarıp yaraya bakarım','Pıhtıyı bozarsın, kanama yeniden başlar.'),
+      N('Hiçbir şey yapmam','Bez yerinden oynayabilir; sabitlenmeli.'),
+      N('Kavşak turnikeyi de mutlaka takarım','Kanama kontrol altındaysa gerek yok; kavşak turnike kanama devam ederse veya uygunsa hemen kullanılır.')], {learn:'Kanama durunca basınçlı bandajla sabitle; bandajın altında dolaşımı kontrol et.',
+      fx:{v:{kan:'Kontrol altında'}, add:[{at:'kasik-sol',k:'band'}], drain:0.1}}),
+    S('Şimdi sağ uyluktaki, üniforma üstüne takılmış turnikeye dönüyorsun. Doğru yaklaşım?', [
+      Y('Yarayı açarım; gerekliyse 5–7 cm üstüne cilde ikinci turnike takıp sonra ilkini gevşetirim','Doğru. 2026 kılavuzunun yeniden konumlandırma kuralı.'),
+      N('İlk turnikeyi hemen çıkarırım','Kanama kontrolü kaybolur.'),
+      N('İlkini gevşetir, sonra yenisini takarım','Arada kanama başlar; sıra önce yenisi, sonra eskisi.'),
+      N('Hiç dokunmam','Kılavuz turnikenin yeniden değerlendirilmesini ister.')], {learn:'Yeniden konumlandırma: önce yeni turnike yaranın 5–7 cm üstüne, cilde; sonra eski turnikeyi gevşet.',
+      fx:{add:[{at:'sag-uyluk',k:'tq'}]}}),
+    S('Yeni turnikeyi sıktın ama ayak bileğinde hâlâ nabız alıyorsun ve yaradan sızıntı var. Ne yaparsın?', [
+      Y('Turnikeyi daha fazla sıkarım veya hemen yanına bir turnike daha takarım','Doğru. Kanama durmalı, distal nabız kaybolmalı.'),
+      N('Normaldir, bırakırım','Distal nabız varsa turnike yetersizdir; atardamar kanaması sürebilir.'),
+      N('Turnikeyi gevşetirim','Kanamayı artırır.'),
+      N('Yarayı bandajla sararım','Yetersiz turnike düzeltilmeden kanama sürer.')], {learn:'Kanama sürüyorsa veya distal nabız varsa turnikeyi daha sık sık ya da ilkinin hemen yanına ikinci turnikeyi tak.', fx:{v:{kan:'Kontrol altında'}, drain:0}}),
+    S('Turnike saatini nereye yazarsın?', [
+      Y('Kalıcı kalemle turnikenin üzerine ve yaralı kartına (DD 1380)','Doğru. Takan, yeniden uygulayan ve çıkaran saatler kaydedilir.'),
+      N('Aklımda tutarım','Bakım devredildiğinde bilgi kaybolur.'),
+      N('Yazmaya gerek yok','Turnike süresi uzuv ve yaşam için kritik bilgidir.'),
+      N('Kurşun kalemle koluna','Silinebilir; kalıcı kalem ve kart kullanılır.')], {learn:'Tüm turnikeleri açıkta bırak; saatini turnikeye ve yaralı kartına kalıcı kalemle yaz.'})
+  ], end:'Kan taraması, kavşak için gazlı bez ve 3 dakika bası, önce yeni sonra eski turnike, saat kaydı.'}]
+});
+
+/* ---------- 5. A ve R ---------- */
+CH.push({id:'solunum', title:'A ve R – Hava yolu ve solunum', sub:'Pozisyon, göğüs bandı, tansiyon pnömotoraks',
+lessons:[
+  L('Hava yolu açık mı?','Yaralı net konuşuyorsa hava yolu şu an açıktır. Hırıltı, gurultu, nefes alamama veya yüzde ciddi hasar varsa hava yolu tehlikededir.<br><br>Travmatik bir tıkanma varsa veya yaklaşıyorsa doğrudan hava yolu müdahalesine hazırlan.'),
+  L('Bilinci açık yaralı','Kılavuz: bilinci açık yaralının, hava yolunu en iyi koruyan pozisyonu <b>kendisinin seçmesine izin ver</b>. Bu, <b>oturup öne eğilmek</b> olabilir; özellikle yüz yaralanmalarında kan ve dokular ağızdan dışarı akar.<br><br>Onu zorla sırtüstü yatırma.'),
+  L('Bilinci kapalı yaralı','<b>Derlenme (koma) pozisyonu:</b> yan yatır, baş geride, çene göğüsten uzak. Kan ve kusmuk ağızdan akar, dil hava yolunu kapatmaz.<br><br>2026 kılavuzunda: Taktik Saha Bakımında <b>supraglottik hava yolu araçları kaldırıldı</b>; bu durumda <b>çene itme manevrası önerilmiyor</b>, derlenme pozisyonu ilk seçenek.', 'warn'),
+  L('Diğer adımlar','<ul><li>Mümkünse ağız içindeki salgıları aspire et.</li><li>Önceki adımlar başarısızsa ve tıkanma yönetilemiyorsa: eğitimli personel <b>cerrahi krikotiroidotomi</b> uygular; yeri kapnografi (EtCO₂) ile doğrulanır, bilinci açıksa lidokain kullanılır.</li><li>Sadece penetran (delici) yaralanması olanlarda boyunluk gerekmez.</li><li>Hava yolu zamanla değişebilir; SpO₂, EtCO₂ ve açıklığı sık sık yeniden değerlendir.</li></ul>'),
+  L('Açık (emici) göğüs yarası','Göğüste delik varsa nefes alırken içeri hava çekilir, köpüklü kan görülebilir.<br><br>Tedavi: <b>valfli göğüs bandı</b>; yoksa valfsiz göğüs bandı. Sonra yaralıyı <b>tansiyon pnömotoraks</b> açısından izle.'),
+  L('Tansiyon pnömotoraks nedir?','Göğüs boşluğunda hava birikir, çıkamaz. Akciğer çöker, kalp ve büyük damarlar sıkışır. Tedavi edilmezse solunum sıkıntısından <b>şoka ve kalp durmasına</b> ilerler.<br><br>Gövde travması veya patlama yaralanması olan yaralıda şunlardan biri varsa şüphelen:<ul><li>Şiddetli veya artan solunum sıkıntısı, çok hızlı solunum</li><li>Göğsün bir tarafında solunum sesinin olmaması/azalması</li><li>SpO₂ <b>%90’ın altında</b></li><li>Şok, ya da belirgin ölümcül yara yokken kalp durması</li></ul>'),
+  L('İlk tedavi','<ol><li>Göğüs bandı varsa bir kenarını kısa süre kaldırarak havayı çıkar ("<b>burp</b>") veya bandı çıkar.</li><li>SpO₂ takibi yap.</li><li>Yaralıyı sırtüstü veya derlenme pozisyonuna al (yüz yaralanması nedeniyle oturması gerekenler hariç).</li><li>Düzelmezse: <b>iğne dekompresyonu</b> (yetkili personel).</li></ol>'),
+  L('İğne dekompresyonu','<ul><li><b>10 veya 14 gauge, 8,25 cm</b> iğne/kateter, <b>yaralı tarafa</b></li><li>Yer: <b>5. kaburga arası, ön koltuk altı çizgisi</b> veya <b>2. kaburga arası, orta köprücük çizgisi</b> (meme ucu hizasının içine değil)</li><li>Göğüs duvarına dik, alt kaburganın üst kenarından sıyırarak</li><li>Sonuna kadar it, <b>5–10 saniye</b> sabit tut, iğneyi çıkar, kateteri bırak</li></ul>Başarı: solunum düzelir, tıslama duyulur, SpO₂ %90’a çıkar veya bilinç/nabız döner. Başarısızsa diğer bölgeden yeni iğneyle ikinci deneme.'),
+  L('Oksijen ve ventilasyon','SpO₂ %90’ın (orta/şiddetli beyin hasarında %92’nin) altında ve düzeltilemiyorsa: uygun boyutta <b>NPA</b> ve <b>1000 mL balon-valf-maske</b> ile solutma düşünülür.')
+],
+quiz:[
+  {q:'Bilinci kapalı, yüzü sağlam, nefes alan yaralının hava yolu için ilk seçenek?', o:[
+    Y('Derlenme (koma) pozisyonu, baş geride','2026 kılavuzunun ilk seçeneği.'),
+    N('Çene itme manevrası','2026 kılavuzunda bu durumda önerilmiyor.'),
+    N('Supraglottik hava yolu aracı','Taktik Saha Bakımından kaldırıldı.'),
+    N('Hemen krikotiroidotomi','Basit yöntemler başarısız olmadan yapılmaz.')]},
+  {q:'Yüzünden yaralı, bilinçli asker kendini öne eğip oturmak istiyor. Ne yaparsın?', o:[
+    Y('İzin veririm; oturup öne eğilmek hava yolunu korur','Kan ve dokular ağızdan akar.'),
+    N('Zorla sırtüstü yatırırım','Kan boğazına akar, hava yolu tıkanabilir.'),
+    N('Başını geriye büker tutarım','Bilinçli yaralı kendi en iyi pozisyonunu seçer.'),
+    N('Ağzını bantlarım','Asla.')]},
+  {q:'Açık (emici) göğüs yarası nasıl tedavi edilir?', o:[
+    Y('Valfli göğüs bandı; yoksa valfsiz','Sonra tansiyon pnömotoraks için izlenir.'),
+    N('Yarayı gazlı bezle doldurmak','Göğüs boşluğuna bez doldurulmaz.'),
+    N('Açık bırakmak','Hava girişi sürer.'),
+    N('Turnike','Göğse turnike takılmaz.')]},
+  {q:'Göğüs bandı takılı yaralının solunumu kötüleşiyor. İlk adım?', o:[
+    Y('Bandın bir kenarını kaldırıp havayı çıkarmak (burp)','Kılavuzun ilk adımı; düzelmezse iğne dekompresyonu.'),
+    N('İkinci bir bant daha yapıştırmak','Hava daha da hapsolur.'),
+    N('Ağrı kesici vermek','Solunumu düzeltmez.'),
+    N('Turnikeyi gevşetmek','İlgisiz.')]},
+  {q:'İğne dekompresyonu için doğru yerlerden biri?', o:[
+    Y('5. kaburga arası, ön koltuk altı çizgisi','Diğeri: 2. kaburga arası, orta köprücük çizgisi.'),
+    N('Meme ucunun iç tarafı','Kalp ve büyük damarlara yakın; kılavuz yasaklar.'),
+    N('Göbeğin üstü','Karın boşluğuna girilir.'),
+    N('Sırtın ortası','Kılavuzdaki bir bölge değil.')]},
+  {q:'İğne göğse girdikten sonra ne kadar sabit tutulur?', o:[
+    Y('5–10 saniye, sonra iğne çıkarılır, kateter bırakılır','Havanın çıkması için.'),
+    N('Hemen çıkarılır','Hava boşalmayabilir.'),
+    N('10 dakika','Gerek yok.'),
+    N('İğne ve kateter birlikte çıkarılır','Kateter yerinde kalır.')]}
+],
+scen:[{title:'Er Kaan’ın göğsü', phase:'tfc', drain:0.5,
+  story:'<b>Er Kaan</b> sağ göğsünden vuruldu. Ateş baskılandı. Kaan konuşabiliyor ama nefes almakta zorlanıyor; göğsündeki delikten her nefeste köpüklü kan ve ıslık sesi geliyor.',
+  vit:V('Yok','Güçlü',A,'Hızlı',91,'Normal'), marks:[{at:'gogus-sag',k:'kan'}],
+  steps:[
+    S('Kan taramasında masif kanama yok. Kaan net konuşuyor. Hava yolu için ne yaparsın?', [
+      Y('Hava yolu açık; en rahat ettiği pozisyonu seçmesine izin veririm','Doğru. Konuşan yaralının hava yolu açıktır.'),
+      N('Derlenme pozisyonuna zorlarım','Bilinci açık yaralı kendi pozisyonunu seçer.'),
+      N('Krikotiroidotomi açarım','Hava yolu açık; gereksiz ve tehlikeli.'),
+      N('Çene itme yaparım','Gerek yok, konuşuyor.')], {learn:'Net konuşan yaralının hava yolu şu an açıktır. Bilinçliyse kendi pozisyonunu seçsin.'}),
+    S('R – Solunum. Göğüsteki emici yara için ne yaparsın?', [
+      Y('Valfli göğüs bandı yapıştırırım','Doğru. Valf içerideki havanın çıkmasına izin verir.'),
+      N('Yarayı gazlı bezle doldururum','Göğüs boşluğuna doldurma yapılmaz.'),
+      N('Açık bırakırım','Her nefeste hava girmeye devam eder.'),
+      N('İğne dekompresyonu yaparım','Henüz tansiyon bulgusu yok; önce yarayı kapat.')], {learn:'Açık/emici göğüs yarası: valfli göğüs bandı (yoksa valfsiz). Sonra tansiyon pnömotoraks için izle.',
+      fx:{add:[{at:'gogus-sag',k:'muhur'}], v:{spo:93}}}),
+    I('10 dakika geçti. Kaan’ın nefesi giderek zorlaşıyor, dakikada 34 soluk alıyor. Sağ göğüste solunum sesi duyulmuyor. SpO₂ %84’e düştü, radyal nabız zayıfladı.', {cost:10, fx:{v:{sol:'Zor', spo:84, nab:'Zayıf'}, drain:1.4}}),
+    S('Ne düşünürsün?', [
+      Y('Tansiyon pnömotoraks','Doğru. Gövde travması + artan solunum sıkıntısı + tek taraflı ses kaybı + SpO₂ <%90 + şok.'),
+      N('Panik atak','Bu bulgular panikle açıklanmaz.'),
+      N('Normal iyileşme','Durum kötüleşiyor.'),
+      N('Hipotermi','Isıyla ilgisi yok.')], {learn:'Gövde travması olan yaralıda artan solunum sıkıntısı, bir tarafta ses yokluğu, SpO₂ <%90 ve şok: tansiyon pnömotoraks.', lim:15}),
+    S('İlk tedavi adımı?', [
+      Y('Göğüs bandının bir kenarını kaldırıp havayı çıkarırım (burp)','Doğru. İlk adım budur.'),
+      N('Bandı daha sıkı bastırırım','Hava daha çok hapsolur.'),
+      N('Hemen tahliye bekleriz','Dakikalar içinde ölebilir.'),
+      N('Ağrı kesici veririm','Solunumu düzeltmez.')], {learn:'Göğüs bandı varsa kenarını kısa süre kaldırıp havayı çıkar (burp) veya bandı çıkar.', lim:15}),
+    S('Burp sonrası düzelme yok, SpO₂ %82. Yetkili sağlık personeli olarak ne yaparsın?', [
+      Y('Sağ tarafa iğne dekompresyonu','Doğru. Yaralı taraf: sağ.'),
+      N('Sol tarafa iğne dekompresyonu','Yaralanma ve ses kaybı sağda.'),
+      N('Biraz daha beklerim','Kalp durması gelişebilir.'),
+      N('Göğüs bandını çıkarıp yarayı doldururum','Göğüs boşluğuna doldurma yapılmaz.')], {learn:'Burp başarısızsa yaralı tarafa iğne dekompresyonu: 10 veya 14 gauge, 8,25 cm iğne/kateter.', lim:15}),
+    S('İğneyi nereye yerleştirirsin?', [
+      Y('5. kaburga arası, ön koltuk altı çizgisi; alt kaburganın üst kenarından, dik','Doğru. Diğer seçenek 2. kaburga arası, orta köprücük çizgisi.'),
+      N('2. kaburga arası, meme ucu hizasının iç tarafı','Kalbe ve büyük damarlara yakın; kılavuz bunu yasaklar.'),
+      N('Göbeğin hemen üstü','Karın boşluğuna girer.'),
+      N('Kaburganın alt kenarından','Kaburganın alt kenarında damar ve sinir vardır; üst kenardan girilir.')], {learn:'5. kaburga arası ön koltuk altı çizgisi ya da 2. kaburga arası orta köprücük çizgisi (meme ucu hizasının içine değil). Alt kaburganın üst kenarından, dik açıyla.'}),
+    S('İğneyi sonuna kadar ittin. Şimdi?', [
+      Y('5–10 saniye sabit tutar, iğneyi çıkarır, kateteri yerinde bırakırım','Doğru.'),
+      N('İğneyi hemen çekerim','Havanın boşalması için 5–10 saniye tutulur.'),
+      N('İğne ve kateteri birlikte çıkarırım','Kateter yerinde kalmalı.'),
+      N('İğneyi döndürerek ilerletirim','Gerek yok, dik ve sabit.')], {learn:'5–10 saniye sabit tut; iğneyi çıkar, kateteri bırak.',
+      fx:{v:{sol:'Hızlı', spo:93, nab:'Güçlü'}, drain:0.1}}),
+    S('Tıslama sesi duyuldu, SpO₂ %93, nabız güçlendi. 20 dakika sonra belirtiler tekrar başlarsa ne yaparsın?', [
+      Y('Aynı bölgeye yeni bir iğne/kateterle tekrar dekompresyon','Doğru. Başarılı ilk girişim sonrası tekrar ederse aynı bölge, yeni iğne.'),
+      N('Eski kateteri ittirip zorlarım','Yeni iğne/kateter kullanılır.'),
+      N('Hiçbir şey, bir kez yapılır','Tekrarlayabilir; sürekli yeniden değerlendir.'),
+      N('Göğüs bandını ikinci kat yaparım','Hava daha da hapsolur.')], {learn:'İlk NDC başarılıysa ama belirtiler geri gelirse: aynı bölgeye yeni iğne/kateterle tekrar. Değerlendirmeye devam et.', fx:{drain:0}})
+  ], end:'Emici göğüs yarası → valfli bant → izle → burp → iğne dekompresyonu (yaralı taraf, 5–10 sn).'}]
+});
+
+/* ---------- 6. C – Dolaşım, sıvılar ve kan ---------- */
+CH.push({id:'dolasim', title:'C – Dolaşım, sıvılar ve kan', sub:'Şok, damar yolu, kan ürünleri, kalsiyum, TXA',
+lessons:[
+  L('C adımı neden?','Kanamalar durduruldu, hava yolu ve solunum düzeldi. Şimdi soru: <b>yaralının dolaşımı organları beslemeye yetiyor mu?</b><br><br>Önce tüm kanama kontrol önlemlerinin hâlâ etkili olduğunu kontrol et; turnikeleri açıkta bırakıp saatlerini işaretle.'),
+  L('Pelvis kemeri','Leğen kemiği kırığı iç kanamaya yol açar. Şiddetli künt travma veya patlama yaralanmasıyla birlikte şunlardan biri varsa <b>pelvis kemeri</b> takılır:<ul><li>Pelvik ağrı</li><li>Büyük alt ekstremite ampütasyonu veya ampütasyona yakın yaralanma</li><li>Pelvik kırığı düşündüren bulgular</li><li>Bilinç kaybı</li><li>Şok</li></ul>'),
+  L('Şok var mı?','Şok değerlendirmesi: beyin hasarı yokken <b>bilinç değişikliği</b> ve/veya <b>zayıf ya da alınamayan radyal nabız</b>.<br><br>Şok varsa veya şok riski yüksekse ya da yaralı ilaçları ağızdan alamıyorsa <b>damar yolu</b> açılır: 18 gauge (yeşil) IV tercih edilir; hızla açılamazsa <b>IO</b>.'),
+  L('Tam kan','Kaybedilen kanın tüm parçalarını birlikte geri verir: oksijen taşıyan <b>alyuvarlar</b>, pıhtılaşma proteinlerini taşıyan <b>plazma</b> ve pıhtı tıkacını yapan <b>trombositler</b>. Bu yüzden hemorajik şokta ilk tercihtir.', 'info'),
+  L('Kan ürünlerinin tercih sırası','En çok tercih edilenden en aza:<ol><li>Soğukta saklanmış düşük titreli O grubu <b>tam kan</b></li><li>Önceden taranmış düşük titreli O grubu <b>taze tam kan</b></li><li><b>1:1:1</b> plazma : eritrosit : trombosit</li><li><b>1:1</b> plazma : eritrosit</li><li>Tek başına plazma veya eritrosit</li></ol>Rh negatif kan hemen yoksa Rh pozitif kullanılır. Taranmamış veya tipe özel taze tam kanı yalnızca eğitimli personel tıbbi yönlendirmeyle verir.'),
+  L('Plazma, eritrosit, trombosit','Tam kan yoksa parçalar ayrı verilir:<ul><li><b>Eritrosit</b> oksijen taşır.</li><li><b>Plazma</b> pıhtılaşma proteinlerini ve damar içi hacmi sağlar.</li><li><b>Trombosit</b> kanayan damarda tıkacı kurar.</li></ul>1:1:1 oranı, tam kana en yakın karışımdır.', 'info'),
+  L('Neden serum fizyolojik değil?','Kılavuzun hemorajik şok sıvı listesinde <b>tuzlu su (kristaloid) yer almaz</b>. Serum fizyolojik oksijen taşımaz, pıhtılaşma proteini içermez ve kalan kanı <b>sulandırır</b>. Kaybedilen kanın yerine kan konur.', 'info'),
+  L('Ne kadar verilir?','Ünite ünite verilir, <b>her üniteden sonra yeniden değerlendirilir</b>. Şu noktalardan birine ulaşınca durulur:<ul><li>Radyal nabız ele gelir</li><li>Bilinç düzelir</li><li>Sistolik tansiyon <b>100 mmHg</b></li></ul><b>Neden sınırlı?</b> Amaç beyni ve organları besleyecek kadar dolaşım. Fazlası kanamayı artırabilir ve oluşan pıhtıyı yerinden oynatabilir.'),
+  L('Kalsiyum','Kan torbalarındaki koruyucu madde (sitrat) vücuttaki <b>kalsiyumu bağlar</b>. Kalsiyum hem pıhtılaşma hem de kalbin kasılması için gereklidir.<br><br><b>Doz:</b> İlk kan ürününden sonra <b>1 g IV/IO</b> = 30 mL %10 kalsiyum glukonat VEYA 10 mL %10 kalsiyum klorür.', 'info'),
+  L('TXA (traneksamik asit)','Vücudun oluşan pıhtıyı <b>erken çözmesini engeller</b>; pıhtı yerinde kalır.<br><br><b>Kime:</b> transfüzyona muhtemelen ihtiyaç duyacak yaralı (hemorajik şok, büyük ampütasyon, penetran gövde travması, ciddi kanama) VEYA belirgin beyin hasarı ya da patlama/künt travmaya bağlı bilinç değişikliği.<br><b>Doz:</b> <b>2 g</b> yavaş IV veya IO puşe.<br><b>Zaman:</b> mümkün olan en kısa sürede, <b>en geç yaralanmadan 3 saat sonra</b>. Sonrasında faydası kaybolur, verilmez.', 'info'),
+  L('Şokta olmayan yaralı','<ul><li>Hemen IV sıvı vermeye <b>gerek yoktur</b>.</li><li>Bilinci açık ve yutabiliyorsa <b>ağızdan sıvı</b> alabilir.</li></ul>Ama şokun geri gelebileceğini unutma: sık sık yeniden değerlendir. Şok tekrarlarsa önce tüm kanama kontrol önlemlerini kontrol et.'),
+  L('Dirençli şok ve ısıtma','Sıvıya yanıt vermeyen şokta <b>tedavi edilmemiş tansiyon pnömotoraks</b> düşün (göğüs travması, solunum sıkıntısı, ses kaybı, SpO₂ <%90).<br><br>Sıvı verirken hipotermi önlemlerini başlat: pille çalışan ısıtıcıyla sıvıları <b>38 °C</b> çıkış sıcaklığında, <b>150 mL/dk</b>’ya kadar ver.')
+],
+quiz:[
+  {q:'Şoktaki yaralıya damar yolu için tercih edilen kateter?', o:[
+    Y('18 gauge (yeşil) IV; hızla açılamazsa IO','Kılavuzun tercihi.'),
+    N('24 gauge (sarı) IV','Çok ince; kan ürünü için yavaş.'),
+    N('Sadece IM','Sıvı resüsitasyonu IM yapılamaz.'),
+    N('Ağızdan','Şoktaki yaralı yutamaz, kan ağızdan verilmez.')]},
+  {q:'Kan ürünlerinin tercih sırasında İLK sırada ne var?', o:[
+    Y('Soğukta saklanmış düşük titreli O grubu tam kan','Kaybedilenin tümünü birlikte verir.'),
+    N('1:1 plazma : eritrosit','Dördüncü sırada.'),
+    N('Tek başına plazma','En son sırada.'),
+    N('Serum fizyolojik','Listede yok.')]},
+  {q:'Kalsiyum neden verilir?', o:[
+    Y('Kan torbalarındaki koruyucu kalsiyumu bağlar; kalsiyum pıhtılaşma ve kalp için gerekli','İlk kan ürününden sonra 1 g.'),
+    N('Kemikleri güçlendirmek için','Akut dönemde amaç bu değil.'),
+    N('Ağrıyı azaltmak için','Kalsiyum ağrı kesici değil.'),
+    N('Enfeksiyonu önlemek için','Bu antibiyotiğin işi.')]},
+  {q:'Şokta OLMAYAN, bilinçli ve yutabilen yaralı için sıvı?', o:[
+    Y('IV sıvıya gerek yok; ağızdan sıvı alabilir','Kılavuz kuralı.'),
+    N('2 litre serum fizyolojik IV','Gereksiz ve kanı sulandırır.'),
+    N('Tam kan, 2 ünite','Şok yokken kan ürünü gerekmez.'),
+    N('Hipertonik salin','Beyin herniasyonu içindir.')]},
+  {q:'TXA nasıl ve ne zamana kadar verilir?', o:[
+    Y('2 g yavaş IV/IO, en geç 3 saat içinde','Erken verilirse fayda sağlar.'),
+    N('1 g IM, 24 saat içinde','Doz ve süre yanlış.'),
+    N('2 g ağızdan','TXA ağızdan verilmez.'),
+    N('Sadece hastanede verilir','Sahada, en kısa sürede verilir.')]},
+  {q:'Sıvıya yanıt vermeyen şokta neyi düşünmelisin?', o:[
+    Y('Tedavi edilmemiş tansiyon pnömotoraks','Kılavuz dirençli şokta bunu düşündürür.'),
+    N('Yaralının numara yaptığını','Asla.'),
+    N('Daha çok serum fizyolojik','Kristaloid çözüm değildir.'),
+    N('Ağrı kesici eksikliği','Şoku açıklamaz.')]}
+],
+scen:[{title:'Patlama', phase:'tfc', drain:1.1,
+  story:'Bir el yapımı patlayıcı infilak etti. <b>Er Burak</b>’ın sağ bacağı dizin altından kopmuş; arkadaşı turnikeyi takmış, kanama durmuş görünüyor. Burak saçma sapan konuşuyor, rengi soluk. Yaralanmadan bu yana 20 dakika geçti.',
+  vit:V('Kontrol altında','Zayıf',Vs,'Hızlı',94,'Üşüyor'), marks:[{at:'sag-baldir',k:'amp'},{at:'sag-uyluk',k:'tq'}], sim:20,
+  steps:[
+    S('C adımına geldin. İlk ne yaparsın?', [
+      Y('Turnikenin ve tüm kanama kontrollerinin hâlâ etkili olduğunu kontrol ederim','Doğru. Şok varsa önce kanamanın gerçekten durduğundan emin ol.'),
+      N('Hemen ağrı kesici veririm','Ağrı en sonda; önce dolaşım.'),
+      N('Turnikeyi çıkarırım','Ampütasyonda turnike çıkarılmaz/dönüştürülmez.'),
+      N('Yaralı kartını doldururum','Önce hayat kurtaran adımlar.')], {learn:'Dolaşım adımında önce tüm kanama kontrol önlemlerini yeniden kontrol et.'}),
+    S('Patlama yaralanması ve büyük alt ekstremite ampütasyonu var, bilinç bulanık. Pelvis kemeri?', [
+      Y('Evet, takarım','Doğru. Patlama + büyük ampütasyon + bilinç değişikliği/şok: kriterler karşılanıyor.'),
+      N('Hayır, pelvis ağrısı söylemedi','Ağrı tek kriter değil; ampütasyon, şok veya bilinç kaybı da yeterli.'),
+      N('Sadece röntgen sonrası','Sahada bulgulara göre karar verilir.'),
+      N('Kemeri bacağa takarım','Kemer kalçaya, leğen kemiği hizasına takılır.')], {learn:'Şiddetli künt/patlama yaralanması + (pelvik ağrı, büyük alt ekstremite ampütasyonu, kırık bulgusu, bilinç kaybı veya şok) → pelvis kemeri.',
+      fx:{add:[{at:'pelvis',k:'band'}], life:4}}),
+    S('Radyal nabız zayıf, bilinç bulanık, kafa travması yok. Değerlendirmen?', [
+      Y('Hemorajik şokta; damar yolu ve kan gerekiyor','Doğru.'),
+      N('Korkmuş, sakinleşince geçer','Bu bulgular şoku gösterir.'),
+      N('Şok yok, nabız var','Zayıf nabız + bilinç değişikliği şoktur.'),
+      N('Sadece hipotermi','Üşüyor ama asıl sorun kan kaybı.')], {learn:'Beyin hasarı yokken bilinç değişikliği + zayıf radyal nabız = hemorajik şok.'}),
+    S('Damar yolu açman gerekiyor. İlk denemen?', [
+      Y('18 gauge (yeşil) IV kateter','Doğru. Kılavuzun tercihi.'),
+      N('24 gauge (sarı) IV kateter','Kan ürünü için çok ince.'),
+      N('Ağızdan sıvı','Şokta ağızdan değil.'),
+      N('IM enjeksiyon','Sıvı IM verilmez.')], {learn:'Şokta 18G IV tercih edilir.'}),
+    S('Damarlar çökmüş, IV iki denemede açılamadı. Ne yaparsın?', [
+      Y('IO (kemik içi) yol açarım','Doğru. IV hızla sağlanamazsa IO.'),
+      N('Üçüncü, dördüncü IV denemesine devam','Zaman kaybı; IO hızlıdır.'),
+      N('Sıvıyı ağızdan veririm','Yutamaz, şokta.'),
+      N('Vazgeçerim','Şokta damar yolu hayatidir.')], {learn:'Damar yolu gerekiyor ama IV hızla açılamıyorsa IO.', lim:20}),
+    D('Kanama durdurulmaz ise ölecek, şokta, yaralanmanın üzerinden 30 dakika geçti. Pıhtıyı korumak için ilk ilaç?', [
+      G('İlaç', 'Büyük ampütasyon + hemorajik şok: transfüzyon gerekecek yaralı. Pıhtının erken çözülmesini engelleyen ilaç TXA’dır.', [
+        Y('TXA (traneksamik asit)','Doğru. Pıhtının erken çözülmesini engeller.'),
+        N('Seftriakson','Antibiyotik; şoku veya kanamayı tedavi etmez.'),
+        N('Ketamin','Ağrı kesici; pıhtıyı korumaz.'),
+        N('Hipertonik salin','Beyin herniasyonu içindir, kan kaybını yerine koymaz.')]),
+      G('Yol', 'TXA damar veya kemik içinden yavaş puşe ile verilir.', [
+        Y('IV/IO, yavaş puşe','Doğru.'),
+        N('Ağızdan','TXA sahada ağızdan verilmez.'),
+        N('Burundan','TXA burundan verilmez.'),
+        N('Deri altı','Kılavuz yolu değil.')], 'Hangi yolla?'),
+      G('Doz', 'Kılavuz dozu tek seferde 2 gramdır.', [
+        Y('2 g','Doğru. En geç 3 saat içinde.'),
+        N('500 mg','Kılavuz dozu 2 g.'),
+        N('1 g, 8 saatte bir','Sahada tek doz 2 g.'),
+        N('5 g','Fazla.')], 'Kaç doz?')
+    ], {after:'TXA 2 g yavaş IV/IO. Yaralanmadan 30 dk geçmiş, 3 saat sınırının içindesin.', fx:{life:6}}),
+    D('Şimdi kaybedilen kanı yerine koyma zamanı. Elinizde hepsi var. Ne verirsin?', [
+      G('Sıvı', 'Hemorajik şokta ilk tercih: soğukta saklanmış düşük titreli O grubu tam kan. Tuzlu su listede yok.', [
+        Y('Soğukta saklanmış düşük titreli O grubu tam kan','Doğru. Kaybedilenin tüm parçalarını birlikte verir.'),
+        N('Serum fizyolojik','Oksijen taşımaz, pıhtılaşma proteini yok, kanı sulandırır.'),
+        N('Hipertonik salin','Resüsitasyon sıvısı değildir.'),
+        N('Tek başına eritrosit','Tam kan varken listenin en sonundaki seçenek seçilmez.')]),
+      G('Yol', 'Kan ürünleri damar veya kemik içinden verilir.', [
+        Y('IO (açtığın kemik içi yoldan)','Doğru.'),
+        N('IM','Kan kas içine verilmez.'),
+        N('Ağızdan','Kan ağızdan verilmez.'),
+        N('Burundan','Olmaz.')], 'Hangi yolla?'),
+      G('Miktar', 'Ünite ünite verilir, her üniteden sonra değerlendirilir.', [
+        Y('1 ünite, sonra yeniden değerlendir','Doğru.'),
+        N('Hemen 6 ünite','Her üniteden sonra değerlendirme gerekir; fazlası pıhtıyı bozabilir.'),
+        N('Tansiyon 150 olana kadar','Hedef sistolik 100.'),
+        N('Yarım ünite','Ünite ünite verilir.')], 'Ne kadar?')
+    ], {after:'1. ünite tam kan verildi.', fx:{v:{nab:'Zayıf', bil:Vs}, life:8, drain:0.6}}),
+    D('İlk kan ürünü bitti. Kılavuza göre şimdi ne eklenir?', [
+      G('İlaç', 'Kan torbalarındaki koruyucu kalsiyumu bağlar. Kalsiyum pıhtılaşma ve kalp için gerekli.', [
+        Y('Kalsiyum','Doğru.'),
+        N('İkinci doz TXA','TXA tek doz.'),
+        N('Potasyum','Kılavuzda yok.'),
+        N('Ondansetron','Bulantı ilacı.')]),
+      G('Yol', 'Damar veya kemik içinden.', [
+        Y('IV/IO','Doğru.'),
+        N('IM','Kalsiyum kas içine verilmez.'),
+        N('Ağızdan tablet','Şokta değil.'),
+        N('Burundan','Olmaz.')], 'Hangi yolla?'),
+      G('Doz', '1 g kalsiyum: 30 mL %10 kalsiyum glukonat veya 10 mL %10 kalsiyum klorür.', [
+        Y('1 g (30 mL %10 kalsiyum glukonat)','Doğru.'),
+        N('300 mL %10 kalsiyum glukonat','On kat fazla.'),
+        N('3 mL %10 kalsiyum glukonat','Yetersiz.'),
+        N('1 mg','Bin kat az.')], 'Kaç doz?')
+    ], {after:'Kalsiyum 1 g verildi.', fx:{life:4}}),
+    I('İkinci ünite tam kan verildi. Burak’ın bileğinde radyal nabız belirginleşti, sorulara düzgün cevap vermeye başladı.', {cost:15, fx:{v:{nab:'Güçlü', bil:A}, drain:0.05, life:10}}),
+    S('Radyal nabız geldi, bilinç düzeldi. Şimdi?', [
+      Y('Sıvıyı durdururum ve sık sık yeniden değerlendiririm','Doğru. Bitiş noktasına ulaşıldı; şok tekrarlarsa yeniden başlanır.'),
+      N('Tansiyon 140 olana kadar devam ederim','Fazla basınç pıhtıyı yerinden oynatabilir.'),
+      N('Kalan tüm üniteleri hızla veririm','Gereksiz ve zararlı olabilir.'),
+      N('Turnikeyi gevşetirim, kan geldi','Ampütasyonda turnike yerinde kalır.')], {learn:'Radyal nabız, bilinç düzelmesi veya sistolik 100 mmHg: sıvıyı durdur. Şok tekrarlarsa önce kanama kontrollerine bak, sonra tekrar ver.'}),
+    S('Burak titriyor, sıvılar soğuk. Ne yaparsın?', [
+      Y('Isı kaybını önlerim; sıvıları pilli ısıtıcıyla 38 °C’de veririm','Doğru. Soğuk pıhtılaşmayı bozar.'),
+      N('Önemli değil','Hipotermi kanamayı artırır.'),
+      N('Sıvıları güneşte ısıtırım','Kontrolsüz ve yavaş; ısıtıcı kullanılır.'),
+      N('Giysilerini çıkarırım','Isı kaybı artar.')], {learn:'Sıvı resüsitasyonunda hipotermi önlemleri: pilli ısıtıcı, 38 °C, 150 mL/dk’ya kadar.', fx:{v:{isi:'Korunuyor'}, drain:0}})
+  ], end:'Şok: kanama kontrolü → damar yolu → TXA 2 g (≤3 sa) → tam kan → 1 g kalsiyum → hedefe ulaşınca dur → ısıt.'}]
+});
+
+"use strict";
+/* ================= Bölümler 7–11 ve final ================= */
+
+/* ---------- 7. H – Hipotermi ve beyin hasarı ---------- */
+CH.push({id:'hipotermi', title:'H – Hipotermi ve beyin hasarı', sub:'Isı kaybını önleme, TBH, herniasyon',
+lessons:[
+  L('Hipotermiyi önleme: neden erken?','Kan kaybeden yaralı sıcak havada bile hızla soğur. Soğuk, pıhtılaşmayı bozar ve kanamayı artırır; kanama da daha çok soğumaya yol açar.<br><br>Kılavuz: <b>erken ve agresif</b> adımlar at. Travma ve ciddi yanığı olanlarda mümkünse harici ısı kaynağı kullan.'),
+  L('Isı kaybını önleme adımları','<ol><li>Soğuk zemin, rüzgâr ve havaya maruziyeti azalt; yaralının altına <b>yalıtım</b> koy.</li><li>Koruyucu ekipmanı mümkünse üzerinde veya yanında tut.</li><li><b>Islak giysileri</b> kurularla değiştir.</li><li><b>Aktif ısıtma battaniyesini</b> gövdenin önüne ve koltuk altlarına koy; doğrudan cilde koyma, gövdenin etrafına sarma (yanık yapar).</li><li>Yaralıyı <b>geçirimsiz muhafaza torbasıyla</b> tamamen sar.</li><li>Mümkün olunca kapüşonlu uyku tulumu gibi yalıtımlı bir sisteme yükselt.</li><li>Sıvıları pilli ısıtıcıyla 38 °C’de ver; tahliye aracında rüzgâr ve yağıştan koru.</li></ol>'),
+  L('Beyin hasarı (TBH)','<b>Hafif TBH</b> (beyin sarsıntısı) değerlendirmesi genellikle sonraki bakım aşamalarına ertelenir.<br><br><b>Orta veya şiddetli TBH şüphesi:</b> yaralanmadan <b>10 dakika sonra</b> hâlâ basit komutları yerine getiremiyor (başparmağını kaldır, iki parmağını göster, göz kırp) VE başka bir neden olmadan kafa travması şüphesi var.<br><br>Neden belirsizse <b>hemorajik şok varmış gibi</b> tedavi et.'),
+  L('TBH’de hedefler','<ul><li><b>SpO₂ ≥ %92</b>: hava yolu ve solunum adımlarını uygula, varsa oksijen ver.</li><li><b>Sistolik tansiyon > 100 mmHg</b>, ölçemiyorsan <b>normal radyal nabız</b>.</li><li>Eşlik eden hemorajik şok varsa önce şok tedavisi.</li><li>Kanama yoksa <b>1–2 ünite plazma</b> (hafif TBH’de verilmez).</li><li>Ventile ediliyorsa EtCO₂ 35–45 mmHg; ölçüm yoksa dakikada 10 soluk.</li></ul><b>Neden?</b> Hasarlı beyin, düşük oksijen ve düşük tansiyona çok hassastır; ikisi de hasarı büyütür.'),
+  L('Kafa içi basıncı azaltma','<ul><li>Yaralı şokta değilse ve taktik olarak mümkünse <b>baş ve gövdeyi 30°’den fazla yükselt</b>.</li><li>Boyunluk varsa gevşet, boynu döndürmeden baş önde dursun.</li><li>Ajitasyonu izle; gerekirse ağrı/sedasyon önerilerini uygula.</li></ul>Yaralıyı mümkün olan en kısa sürede beyin cerrahisi yapılabilen merkeze tahliye et: <b>ilk 5 saatteki</b> cerrahi sonuçları iyileştirir.'),
+  L('Herniasyon ve hipertonik salin','<b>Herniasyon:</b> şişen beynin kafatası içinde sıkışması. Belirtileri: <b>asimetrik, sabit veya geniş göz bebeği</b> ya da anormal duruş.<br><br><b>Hipertonik salin</b> çok tuzlu bir serumdur; beyin dokusundaki suyu damara çekerek kafa içi basıncı düşürür.<br><b>Doz:</b> 250 mL %3 veya %5, ya da 30 mL %23,4; <b>en az 10 dakikada</b> IV/IO, ardından serum fizyolojikle yıkama. Yanıt yoksa <b>20 dakika sonra</b> tekrar (en fazla 2 doz).<br><b>Önleyici verilmez, resüsitasyon sıvısı değildir.</b>', 'info'),
+  L('Açık kafa yarası','Penetran TBH veya açık kafatası kırığı olan yaralı <b>otomatik olarak "ölümü beklenen" sayılmaz</b>.<ul><li>Yara yüzeyine kirlenmeyi önleyen bir pansuman koy.</li><li>Aktif kanama varsa yüzeye hemostatik gazlı bez ve <b>hafif</b> bası.</li><li>Yara boşluğuna <b>materyal doldurma</b>, zımba veya dikişle <b>kapatma</b>.</li><li>Antibiyotik ver. Nörolojik durumu <b>her 5–10 dakikada</b> yeniden değerlendir.</li></ul>'),
+  L('TBH ve TXA','Belirgin beyin hasarı belirtisi veya patlama/künt travmaya bağlı bilinç değişikliği varsa <b>TXA 2 g yavaş IV/IO</b>, en geç 3 saat içinde verilir (6. bölüm).')
+],
+quiz:[
+  {q:'Aktif ısıtma battaniyesi nereye konur?', o:[
+    Y('Gövdenin önüne ve koltuk altlarına, doğrudan cilde değmeden','Cilde temas ve gövdeyi sarmak yanık yapabilir.'),
+    N('Doğrudan çıplak cilde, gövdeyi saracak şekilde','Kılavuz bunu yasaklar; yanık riski.'),
+    N('Sadece ayaklara','Asıl ısı kaybı gövdeden olur.'),
+    N('Yaralının altına, yalıtım yerine','Altına yalıtım konur; ısıtıcı önde.')]},
+  {q:'Orta/şiddetli TBH şüphesinin ölçütü hangisi?', o:[
+    Y('Yaralanmadan 10 dakika sonra hâlâ basit komutları yerine getirememe (başka neden yokken kafa travması şüphesi ile)','2026 kılavuzunun tanımı.'),
+    N('Baş ağrısı','Hafif TBH’de de olur.'),
+    N('Kulak çınlaması','Tek başına ölçüt değil.'),
+    N('Yaralanma anında bir an bayılma','10 dakika sonraki durum belirleyicidir.')]},
+  {q:'Orta/şiddetli TBH’de SpO₂ hedefi?', o:[
+    Y('%92 veya üzeri','2026’da %90’dan %92’ye yükseltildi.'),
+    N('%85','Beyin için çok düşük.'),
+    N('%80','Tehlikeli derecede düşük.'),
+    N('Önemli değil','Düşük oksijen beyin hasarını büyütür.')]},
+  {q:'Hipertonik salin ile ilgili hangisi YANLIŞ?', o:[
+    Y('Her kafa travmasında önleyici olarak verilir','Yanlış olan bu: kılavuz profilaktik kullanımı yasaklar.'),
+    N('Herniasyon belirtilerinde verilir','Doğru bir ifade.'),
+    N('En az 10 dakikada verilir','Doğru bir ifade.'),
+    N('Resüsitasyon sıvısı değildir','Doğru bir ifade.')]},
+  {q:'Açık kafatası kırığı olan yaralıya ne yapılmaz?', o:[
+    Y('Yara boşluğuna gazlı bez doldurmak','Kılavuz: boşluğa materyal doldurmayın.'),
+    N('Yüzeye pansuman koymak','Yapılır; kirlenmeyi önler.'),
+    N('Antibiyotik vermek','Verilir.'),
+    N('Nörolojik durumu 5–10 dakikada bir kontrol etmek','Yapılır.')]}
+],
+scen:[{title:'Er Deniz’in kafası', phase:'tfc', drain:0.6,
+  story:'Bir patlamada <b>Er Deniz</b>’in miğferi fırladı, başının arkasına taş parçası çarptı. Masif kanama yok. 10 dakika geçti; gözlerini açıyor ama "başparmağını kaldır" deyince yapamıyor. Hava soğuk ve rüzgârlı, yer ıslak.',
+  vit:V('Yok','Güçlü',Vs,'Normal',89,'Üşüyor'), marks:[{at:'bas',k:'kan'}], sim:10,
+  steps:[
+    S('Bulgularına göre ne düşünürsün?', [
+      Y('Orta/şiddetli beyin hasarı şüphesi','Doğru. 10 dakika sonra basit komutu yerine getiremiyor, kafa travması var.'),
+      N('Hafif beyin sarsıntısı, ertelenir','10 dakika sonra komut takip edemiyorsa orta/şiddetli kabul edilir.'),
+      N('Uykusu gelmiş','Bu ciddi bir nörolojik bulgudur.'),
+      N('Sağır olmuş','Patlamada duyma etkilenebilir ama gözleri açık ve işaretleri de takip edemiyor; TBH gibi davran.')], {learn:'Yaralanmadan 10 dakika sonra basit komutları yapamama + başka neden olmadan kafa travması şüphesi = orta/şiddetli TBH.'}),
+    S('SpO₂ %89. Hedef ve yapılacak?', [
+      Y('Hedef ≥ %92; hava yolu/solunum adımlarını uygula, varsa oksijen ver','Doğru.'),
+      N('%89 yeterli','TBH’de hedef ≥ %92.'),
+      N('Hedef %80, bir şey yapma','Düşük oksijen beyin hasarını büyütür.'),
+      N('Hemen krikotiroidotomi','Önce basit adımlar ve oksijen.')], {learn:'TBH’de hipoksemiyi önle: SpO₂ ≥ %92. Hava yolu ve solunum adımları, mümkünse oksijen.', fx:{v:{spo:94}}}),
+    S('Yaralı ıslak zeminde, rüzgâr var. Hipotermiyi önlemenin doğru başlangıcı?', [
+      Y('Altına yalıtım koy, ıslak giysileri değiştir, rüzgârdan koru','Doğru. Erken ve agresif.'),
+      N('Ateş yakıp ayaklarını ateşe tut','Yanık riski; kontrolsüz.'),
+      N('Isıtıcıyı doğrudan çıplak göğsüne bantla','Yanık yapar; cilde doğrudan konmaz.'),
+      N('Tahliyede ilgilenirler','Hipotermi önleme şimdi başlar.')], {learn:'Yalıtım, kuru giysi, rüzgârdan koruma; sonra aktif ısıtıcı (cilde değmeden, gövde önüne) ve muhafaza torbası.'}),
+    S('Aktif ısıtma battaniyesini nereye koyarsın?', [
+      Y('Gövdenin önüne ve koltuk altlarına, giysinin üzerine','Doğru. Sonra muhafaza torbasıyla tamamen sar.'),
+      N('Gövdenin etrafına sıkıca sararak','Yanık riski; kılavuz sarmayı yasaklar.'),
+      N('Başının altına yastık gibi','Isıyı gövdeye vermez.'),
+      N('Ayaklarına','Asıl ısı gövdeden kaybolur.')], {learn:'Aktif ısıtıcı: gövde önü ve koltuk altları, cilde doğrudan temas yok. Ardından geçirimsiz muhafaza torbası.', fx:{v:{isi:'Korunuyor'}}}),
+    S('Radyal nabız normal, kanama yok, başka travma yok. Tansiyon için kılavuzun önerisi?', [
+      Y('Sistolik > 100 hedefle; kanama yoksa 1–2 ünite plazma','Doğru. Ölçemiyorsan normal radyal nabız hedeflenir.'),
+      N('Tansiyonu düşük tut, beyin şişmesin','Düşük tansiyon beyne giden kanı azaltır.'),
+      N('2 litre serum fizyolojik','Kılavuzda yok.'),
+      N('Hipertonik salin, önleyici','Önleyici verilmez.')], {learn:'TBH: hipotansiyonu önle (sistolik >100 veya normal radyal nabız). Kanama yoksa 1–2 ünite plazma.'}),
+    D('Belirgin beyin hasarı var, yaralanmanın üzerinden 25 dakika geçti. Kılavuza göre verilecek ilaç?', [
+      G('İlaç','Belirgin TBH belirtisi veya patlamaya bağlı bilinç değişikliği: TXA endikasyonu.', [
+        Y('TXA','Doğru.'),
+        N('Ketamin, önce','Ağrı yönetimi sonra; şu an endikasyon TXA.'),
+        N('Midazolam','Benzodiazepin; kılavuzun TBH önerilerinde yok.'),
+        N('Seftriakson','Antibiyotik açık yaraya; bu sorunun cevabı değil.')]),
+      G('Yol','TXA yavaş IV/IO puşe.', [Y('IV/IO yavaş puşe','Doğru.'), N('IM','Kılavuz yolu değil.'), N('Ağızdan','Olmaz.'), N('Burundan','Olmaz.')], 'Hangi yolla?'),
+      G('Doz','2 g, en geç 3 saat içinde.', [Y('2 g','Doğru.'), N('1 g','Kılavuz dozu 2 g.'), N('4 g','Fazla.'), N('200 mg','Yetersiz.')], 'Kaç doz?')
+    ], {after:'TXA 2 g verildi.'}),
+    S('Şokta değil. Kafa içi basıncını azaltmak için pozisyon?', [
+      Y('Baş ve gövdeyi 30°’den fazla yükselt, baş önde','Doğru. Boyunluk varsa gevşet.'),
+      N('Başı aşağıda, ayaklar yukarıda','Kafa içi basıncı artırır.'),
+      N('Yüzüstü','Değerlendirmeyi ve hava yolunu zorlaştırır.'),
+      N('Başı yana çevirip boyunluğu sıkıca kapat','Boynu döndürme, boyunluğu gevşet.')], {learn:'Şokta değilse ve taktik olarak mümkünse baş ve gövde 30°’den fazla yukarı; boyunluk gevşek, baş önde.'}),
+    I('5 dakika sonra yeniden değerlendirdin: Deniz artık sese yanıt vermiyor, sadece ağrıya tepki veriyor. <b>Sağ göz bebeği genişlemiş ve ışığa tepkisiz</b>, sol normal.', {cost:5, fx:{v:{bil:Pa}, drain:1.2}}),
+    D('Herniasyon belirtisi. Yetkili sağlık personeli olarak ne verirsin?', [
+      G('Sıvı','Asimetrik, sabit, geniş göz bebeği herniasyondur. Beyindeki suyu çeken sıvı: hipertonik salin.', [
+        Y('Hipertonik salin','Doğru.'),
+        N('Serum fizyolojik','Kafa içi basıncını düşürmez.'),
+        N('Tam kan','Kanama yok; herniasyonu tedavi etmez.'),
+        N('Ketamin','Ağrı kesici; herniasyon tedavisi değil.')]),
+      G('Yol ve hız','En az 10 dakikada IV/IO, ardından serum fizyolojikle yıkama.', [
+        Y('IV/IO, en az 10 dakikada','Doğru.'),
+        N('IV, 30 saniyede hızlı puşe','Yavaş verilmelidir.'),
+        N('IM','250 mL kas içine verilemez.'),
+        N('Ağızdan','Olmaz.')], 'Hangi yol ve hızla?'),
+      G('Doz','250 mL %3 veya %5, ya da 30 mL %23,4.', [
+        Y('250 mL %3','Doğru.'),
+        N('2500 mL %3','On kat fazla.'),
+        N('30 mL %3','%3 için doz 250 mL; 30 mL olan %23,4’lük solüsyondur.'),
+        N('250 mL %23,4','Çok yoğun; %23,4’ten 30 mL verilir.')], 'Kaç doz?')
+    ], {after:'Yanıt yoksa 20 dakika sonra tekrar (en fazla 2 doz). Damar dışına sızma olursa durdur.', fx:{v:{bil:Vs}, drain:0.1}}),
+    S('Bundan sonra nörolojik durumu ne sıklıkla kontrol edersin?', [
+      Y('Her 5–10 dakikada','Doğru. Kötüleşmeyi erken yakalamak için.'),
+      N('Saatte bir','Çok seyrek.'),
+      N('Hiç, tahliyede bakarlar','Kılavuz 5–10 dakikada bir ister.'),
+      N('Sadece tahliyeden önce bir kez','Yetersiz.')], {learn:'Nörolojik durumu her 5–10 dakikada yeniden değerlendir; mümkün olan en kısa sürede beyin cerrahisi merkezine tahliye.', fx:{drain:0}})
+  ], end:'TBH: SpO₂ ≥%92, sistolik >100, TXA, baş 30° yukarı; herniasyonda hipertonik salin. Isı kaybını erken önle.'}]
+});
+
+/* ---------- 8. PAWS ---------- */
+CH.push({id:'paws', title:'PAWS – Ağrı, antibiyotik, yaralar', sub:'CWMP, ketamin, antibiyotikler, göz, karın, yanık, atel',
+lessons:[
+  L('Ağrı tedavisinin amacı','Muharebede amaç ağrıyı tamamen yok etmek veya yaralıyı bayıltmak değildir. Amaç: <b>hava yolu, solunum ve zihinsel durumu koruyarak</b> ağrıyı katlanılabilir düzeye indirmek.'),
+  L('Görevine devam edebilen yaralı: CWMP','Muharebe Yarası İlaç Paketi (CWMP) yaralının kendisi tarafından alınır:<ul><li><b>Parasetamol</b> 1000–1300 mg ağızdan, 8 saatte bir</li><li><b>Meloksikam</b> 15 mg ağızdan, günde bir</li><li><b>Suzetrigin</b> 100 mg ağızdan, sonra 12 saatte bir 50 mg (2026’da eklendi)</li></ul>Bu ilaçlar bilinci bulandırmaz; yaralı silahını kullanmaya devam edebilir.'),
+  L('CWMP ilaçları ne işe yarar?','<b>Parasetamol:</b> ağrı ve ateşi azaltır, kanamayı artırmaz.<br><b>Meloksikam:</b> ağrı ve iltihabı azaltır.<br><b>Suzetrigin:</b> sinirdeki ağrı sinyalini taşıyan bir kanalı engeller; opioid değildir, bilinci bulandırmaz.', 'info'),
+  L('Görev yapamayan yaralı: ketamin','CWMP’ye ek olarak taktik sağlık personeli şunlardan birini verir:<ul><li><b>Ketamin 100 mg IM</b></li><li><b>Ketamin 50 mg IN</b> (yüksek konsantrasyonlu 100 mg/mL form)</li><li><b>Ketamin 25 mg IV/IO</b>, 1 dakikada yavaş</li><li><b>Esketamin 14 veya 28 mg IN</b>, tek doz</li></ul>Gerekirse <b>30 dakikada bir</b> tekrar. Bitiş noktası: ağrının azalması veya <b>nistagmus</b>.'),
+  L('Ketamin ne işe yarar?','Güçlü bir ağrı kesicidir. Solunumu ve tansiyonu çok az baskıladığı için <b>şoktaki yaralıda da güvenlidir</b>. Gözlerde ritmik titreme (nistagmus) yeterli dozun işaretidir.', 'info'),
+  L('Ketamin güvenlik kuralları','<ul><li>Vermeden önce <b>AVPU</b>’yu yaralı kartına yaz.</li><li>Yaralının <b>silahını al</b>, telsizini devre dışı bırakmayı düşün.</li><li>Hava yolu, solunum ve dolaşımı yakından izle.</li><li>Solunum azalırsa başı "koklama pozisyonuna" getir; yetmezse solutma desteği.</li><li><b>Benzodiazepinler</b> (örn. midazolam) ketamin/esketaminle birlikte <b>önerilmez</b>; kısmi dissosiyasyonda benzodiazepin yerine daha fazla ketamin daha güvenlidir.</li><li>TBH ve göz yaralanması ketamine engel değildir, ama dikkatli kullan.</li><li>Bulantı/kusma için <b>ondansetron 4 mg</b>, 8 saatte bir.</li></ul>', 'warn'),
+  L('Antibiyotikler','Savaş yaraları toprak, kumaş ve metal parçalarıyla kirlenir. <b>Tüm açık muharebe yaralarında</b> ve invaziv girişimlerde antibiyotik önerilir.<ul><li>Ağızdan alabiliyorsa: <b>sefadroksil 1 g</b> ağızdan, günde bir (alternatif: sefaleksin 500 mg, 6 saatte bir)</li><li>Ağızdan alamıyorsa (şok, bilinç kaybı): <b>seftriakson 2 g IV/IO/IM</b>, günde bir</li></ul>Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır; bu yüzden iğneyle verilir.'),
+  L('Delici göz yaralanması','<ul><li>Görmeyi hızlı alan testiyle değerlendir, kaydet.</li><li>Gözü <b>sert göz kalkanıyla</b> kapat; <b>baskılı pansuman değil</b> (göze bası içeriğini dışarı itebilir).</li><li>En kısa sürede <b>seftriakson 2 g IV/IM</b> veya <b>sefadroksil 1 g</b> ağızdan.</li></ul>'),
+  L('Karın yarası: eviserasyon','Bağırsaklar dışarı çıktıysa:<ul><li>Kanamayı kontrol et; kirliyse temiz (ılık) sıvıyla durula.</li><li>Organları nemli steril pansuman veya su geçirmez örtüyle ört.</li><li>Sızıntı yoksa ve kanama kontrol altındaysa <b>tek, kısa (60 saniyeden kısa)</b> yerine koyma denemesi yapılabilir.</li><li>Olmazsa şeffaf, su geçirmez, yapışmayan malzemeyle (IV torbası, streç film) ört ve yapışkan pansumanla sabitle.</li><li>Organları zorla geri <b>itme</b>. Yaralıya ağızdan <b>hiçbir şey verme</b>.</li></ul>'),
+  L('Yanıklar','<ul><li>Yanık hastası değil, <b>yanığı olan bir travma yaralısı</b> gibi tedavi et (önce MARCH).</li><li>Kapalı alanda yüz yanığı → solunum yolu yanığı olabilir; hava yolunu ve SpO₂’yi yakından izle.</li><li>Yüzdeyi <b>dokuzlar kuralı</b>yla en yakın %10’a yuvarla: baş %9, her kol %9, gövde önü %18, arkası %18, her bacak %18.</li><li>Kuru, steril pansumanla ört; %20 üstünde ısı yansıtıcı örtüye sar.</li><li><b>%20 TBSA üstü</b>: ringer laktat/serum fizyolojik, <b>%TBSA × 10 mL/saat</b> (40–80 kg); 80 kg üstü her 10 kg için +100 mL/saat.</li><li>Hemorajik şok varsa önce o. Sadece yanık için antibiyotik gerekmez. Yanıklılar hipotermiye çok hassastır.</li></ul>'),
+  L('Atel ve KPR','<b>Kırıkları atelle</b> ve atelden sonra nabzı tekrar kontrol et.<br><br><b>KPR:</b> Nabzı, solunumu ve başka yaşam belirtisi olmayan patlama veya penetran travma yaralısına muharebe alanında KPR başarılı olmaz, denenmez. Ancak gövde travması olan ve nabzı/solunumu olmayan yaralıya, bakım sonlandırılmadan önce tansiyon pnömotoraksı dışlamak için <b>çift taraflı iğne dekompresyonu</b> yapılır.')
+],
+quiz:[
+  {q:'Görevine devam edebilen, kolunda şarapnel yarası olan asker ağrı için ne alır?', o:[
+    Y('CWMP: parasetamol, meloksikam, suzetrigin (ağızdan)','Bilinci bulandırmaz, görevine devam eder.'),
+    N('Ketamin 100 mg IM','Bilinci etkiler; görev yapamayan yaralı içindir.'),
+    N('Fentanil pastil','2026’da ana algoritmadan çıkarıldı.'),
+    N('Hiçbir şey','Ağrı tedavi edilir.')]},
+  {q:'Ketamin ile birlikte verilmesi ÖNERİLMEYEN ilaç grubu?', o:[
+    Y('Benzodiazepinler (örn. midazolam)','Solunum baskılanması riski; kılavuz önermez.'),
+    N('Ondansetron','Bulantı için verilebilir.'),
+    N('Antibiyotikler','Birlikte verilebilir.'),
+    N('Parasetamol','CWMP ile birlikte kullanılır.')]},
+  {q:'Şoktaki yaralının açık yarası için antibiyotik?', o:[
+    Y('Seftriakson 2 g IV/IO/IM','Ağızdan alamayan yaralı için.'),
+    N('Sefadroksil 1 g ağızdan','Şokta yutamaz, emilim zayıf.'),
+    N('Antibiyotik gerekmez','Tüm açık muharebe yaralarında önerilir.'),
+    N('Meloksikam','Antibiyotik değil.')]},
+  {q:'Delici göz yaralanmasında göz nasıl kapatılır?', o:[
+    Y('Sert göz kalkanıyla','Bası yapmadan korur.'),
+    N('Baskılı pansumanla','Göz içeriğini dışarı itebilir; kılavuz yasaklar.'),
+    N('Açık bırakılır','Korunmalı.'),
+    N('Gazlı bezle doldurulur','Asla.')]},
+  {q:'Dışarı çıkmış bağırsaklar için hangisi YANLIŞ?', o:[
+    Y('Organları zorla karın içine geri itmek','Yanlış olan bu: zorlama yapılmaz.'),
+    N('Nemli steril örtüyle örtmek','Doğru bir uygulama.'),
+    N('Yaralıya ağızdan bir şey vermemek','Doğru bir kural.'),
+    N('Sızıntı yoksa 60 saniyeden kısa tek deneme','Kılavuz izin verir.')]},
+  {q:'Bir kolun tamamı ve gövde önü yanmış. Dokuzlar kuralına göre yaklaşık TBSA?', o:[
+    Y('%27 → yuvarlayınca %30','Kol %9 + gövde önü %18 = %27, en yakın %10’a yuvarlanır.'),
+    N('%9','Gövde önü de var.'),
+    N('%50','Fazla.'),
+    N('%18','Kolu unuttun.')]}
+],
+scen:[
+ {title:'Selin görevine devam ediyor', phase:'tfc', drain:0,
+  story:'<b>Er Selin</b>’in sol önkoluna küçük bir şarapnel parçası girdi. Kanama basınçlı bandajla durdu. Selin tamamen uyanık, silahını kullanabiliyor; ağrısı 5/10. Görevine devam etmek istiyor.',
+  vit:V('Kontrol altında','Güçlü',A,'Normal',98,'Normal'), marks:[{at:'sol-onkol',k:'band'}],
+  steps:[
+    S('Selin görevine devam edebiliyor. Ağrı için?', [
+      Y('Kendisi CWMP’yi alsın (ağızdan)','Doğru. Görev yapabilen yaralı için.'),
+      N('Ketamin 100 mg IM','Bilinci etkiler, silah taşıyamaz; görev yapamayan yaralı içindir.'),
+      N('Hiçbir şey, dayanır','Ağrı tedavi edilir; performansı etkiler.'),
+      N('Midazolam','Kılavuzun ağrı önerilerinde yok.')], {learn:'Muharebeye devam edebilen yaralı: CWMP (parasetamol, meloksikam, suzetrigin), kendisi alır.'}),
+    D('CWMP’deki 2026’da eklenen ilacın başlangıç dozu?', [
+      G('İlaç','2026’da CWMP’ye eklenen, opioid olmayan ağrı kesici suzetrigindir.', [
+        Y('Suzetrigin','Doğru.'), N('Fentanil','Ana algoritmadan çıkarıldı.'), N('Ketamin','CWMP’de yok.'), N('Morfin','CWMP’de yok.')]),
+      G('Yol','CWMP ilaçlarının hepsi ağızdan alınır.', [Y('Ağızdan','Doğru.'), N('IM','CWMP ağızdan.'), N('IV','CWMP ağızdan.'), N('Burundan','CWMP ağızdan.')], 'Hangi yolla?'),
+      G('Doz','Başlangıçta 100 mg (2 × 50 mg), sonra 12 saatte bir 50 mg.', [
+        Y('100 mg, sonra 12 saatte bir 50 mg','Doğru.'), N('15 mg günde bir','Meloksikam dozu.'), N('1000 mg 8 saatte bir','Parasetamol dozu.'), N('50 mg tek doz','Başlangıç dozu 100 mg.')], 'Kaç doz?')
+    ], {after:'Selin parasetamol 1000–1300 mg ve meloksikam 15 mg’ı da paketten aldı.'}),
+    D('Selin’in açık şarapnel yarası var, yutabiliyor. Antibiyotik?', [
+      G('İlaç','Ağızdan alabilen yaralıda tercih: sefadroksil.', [
+        Y('Sefadroksil','Doğru.'), N('Seftriakson','Ağızdan alamayanlar için.'), N('Moksifloksasin','2026’da çıkarıldı.'), N('Meloksikam','Ağrı kesici.')]),
+      G('Yol','Yutabiliyor: ağızdan.', [Y('Ağızdan','Doğru.'), N('IV','Gerek yok; yutabiliyor.'), N('IM','Gerek yok.'), N('IO','Gerek yok.')], 'Hangi yolla?'),
+      G('Doz','1 g, günde bir.', [Y('1 g, günde bir','Doğru.'), N('500 mg, 6 saatte bir','Bu sefaleksin dozu.'), N('2 g, günde bir','Bu seftriakson dozu.'), N('100 mg','Yetersiz.')], 'Kaç doz?')
+    ], {after:'Tüm açık muharebe yaralarında antibiyotik önerilir.'})
+  ], end:'Görev yapabilen: CWMP + ağızdan antibiyotik. Silahını bırakmaz.'},
+ {title:'Ozan’ın kırık bacağı', phase:'tfc', drain:0.2,
+  story:'<b>Çavuş Ozan</b>’ın sol uyluğunda açık kırık var; kemik yaradan görünüyor. Kanama gazlı bez ve bandajla kontrol altında, şokta değil. Ağrıdan kıvranıyor, yürüyemiyor, görev yapamaz durumda.',
+  vit:V('Kontrol altında','Güçlü',A,'Hızlı',97,'Korunuyor'), marks:[{at:'sol-uyluk',k:'kirik'},{at:'sol-uyluk',k:'band'}],
+  steps:[
+    S('Ketamin vermeden ÖNCE ne yaparsın?', [
+      Y('AVPU’yu yaralı kartına yazarım','Doğru. Sonradan kötüleşmeyi anlamak için.'),
+      N('Midazolam veririm','Benzodiazepin ketaminle önerilmez.'),
+      N('Hiçbir şey, hemen veririm','Bilinç durumu önce kaydedilir.'),
+      N('Su içiririm','Gerek yok.')], {learn:'Ketamin öncesi AVPU ile bilinç durumu kaydedilir.'}),
+    D('Ozan görev yapamıyor, IV yolu yok. Ağrı için?', [
+      G('İlaç','Görev yapamayan, şiddetli ağrılı yaralı: ketamin (veya esketamin).', [
+        Y('Ketamin','Doğru.'), N('Meloksikam tek başına','Şiddetli ağrıda yetersiz.'), N('Midazolam','Ağrı kesici değil.'), N('Hipertonik salin','İlgisiz.')]),
+      G('Yol','IV yok. Burundan (IN) veya kas içi (IM) verilebilir.', [
+        Y('IN, burundan','Doğru. Yüksek konsantrasyonlu form (100 mg/mL) kullanılır.'), N('IV','IV yol açık değil.'), N('Ağızdan','Ketamin ağızdan verilmez.'), N('Göze damla','Asla.')], 'Hangi yolla?'),
+      G('Doz','IN ketamin dozu 50 mg.', [
+        Y('50 mg','Doğru.'), N('300 mg','Bu sedasyon IM dozu.'), N('5 mg','Yetersiz.'), N('100 mg','100 mg IM dozudur.')], 'Kaç doz?')
+    ], {after:'Gerekirse 30 dakikada bir tekrar. Bitiş noktası: ağrının azalması veya nistagmus.'}),
+    S('Ketamin verildi. Ozan’ın silahı hâlâ elinde. Ne yaparsın?', [
+      Y('Silahını alırım, telsizini devre dışı bırakmayı düşünürüm','Doğru. Ketamin bilinci değiştirebilir.'),
+      N('Elinde kalsın, savunsun','Bilinci değişebilir; tehlikeli.'),
+      N('Şarjörü takılı bırakırım','Silah alınır.'),
+      N('Önemli değil','Kılavuz silahsızlandırmayı açıkça ister.')], {learn:'Ketamin uygulanan yaralı silahsızlandırılır; iletişim ekipmanı değerlendirilir.'}),
+    S('Ozan kusmaya başladı. Ne verirsin?', [
+      Y('Ondansetron 4 mg (ağızda dağılan tablet, IV, IO veya IM)','Doğru. Kusma hava yolunu tıkayabilir.'),
+      N('Midazolam','Benzodiazepin; ketaminle önerilmez.'),
+      N('Daha fazla ketamin','Kusmayı tedavi etmez.'),
+      N('Su','Kusmayı artırabilir.')], {learn:'Bulantı/kusma: ondansetron 4 mg, gerekirse 8 saatte bir.'}),
+    S('30 dakika geçti, ağrısı hâlâ şiddetli, nistagmus yok. Ne yaparsın?', [
+      Y('Ketamin dozunu tekrarlarım','Doğru. 30 dakikada bir tekrarlanabilir.'),
+      N('Midazolam eklerim','Benzodiazepin ketaminle önerilmez.'),
+      N('Fentanil eklerim','Ana algoritmadan çıkarıldı; çoklu ilaç önerilmez.'),
+      N('Bekleriz, başka bir şey verilmez','Tekrar doz verilebilir.')], {learn:'Gerekirse ketamin dozları 30 dakikada bir tekrarlanır.', cost:30}),
+    D('Açık kırık bir açık muharebe yarasıdır. Ozan şokta değil ama kustuğu için ağızdan alamıyor. Antibiyotik?', [
+      G('İlaç','Ağızdan alamayan yaralı: seftriakson.', [
+        Y('Seftriakson','Doğru.'), N('Sefadroksil','Kusuyor, ağızdan alamaz.'), N('Ondansetron','Bulantı ilacı.'), N('Ertapenem','2026’da yerini seftriaksona bıraktı.')]),
+      G('Yol','IV yok; kas içi (IM) uygun.', [Y('IM','Doğru. IV/IO da olurdu.'), N('Ağızdan','Kusuyor.'), N('Burundan','Olmaz.'), N('Deri altı','Kılavuz yolu değil.')], 'Hangi yolla?'),
+      G('Doz','2 g, günde bir.', [Y('2 g','Doğru.'), N('1 g','Bu sefadroksil dozu.'), N('500 mg','Yetersiz.'), N('20 g','Fazla.')], 'Kaç doz?')
+    ], {after:'Seftriakson kalsiyumlu solüsyonlarla aynı anda verilmez.'}),
+    S('Son olarak kırık bacak için?', [
+      Y('Atellerim ve sonra ayakta nabzı kontrol ederim','Doğru.'),
+      N('Kemiği zorla yerine iterim','Sahada yapılmaz; damar ve sinir zedelenir.'),
+      N('Hiçbir şey','Atel ağrıyı ve hasarı azaltır.'),
+      N('Turnike takarım','Kanama kontrol altında; turnike gereksiz.')], {learn:'Kırıkları atelle ve nabızları tekrar kontrol et.', fx:{drain:0}})
+  ], end:'Görev yapamayan: AVPU kaydı → ketamin → silahsızlandır → ondansetron → antibiyotik → atel.'}
+]});
+
+/* ---------- 9. Yaralı kartı, iletişim ve tahliye ---------- */
+CH.push({id:'tahliye', title:'Kart, iletişim ve tahliye', sub:'DD 1380, MIST, 9 satır, pnömatik turnike, devir',
+lessons:[
+  L('Yaralı kartı (DD 1380)','Yaptığın her şey kaydedilmezse sonraki bakım seviyesi bilemez. Kart kalıcı kalemle doldurulur ve yaralının üzerine (bilek, kemer halkası) takılır. Başlıca bölümler:<ul><li>Kimlik, tarih ve saat, birlik, alerji</li><li>Yaralanma mekanizması (patlayıcı, kurşun, yanık…) ve vücut şemasında yaralar</li><li><b>Turnikeler:</b> yeri ve <b>uygulama saati</b> (yeniden uygulama, rotasyon, çıkarma saatleri de)</li><li><b>Yaşam bulguları</b> zaman sırasıyla: nabız, solunum, SpO₂, <b>AVPU</b>, ağrı</li><li><b>Tedaviler (MARCH):</b> pansuman türü, hava yolu, göğüs bandı, iğne dekompresyonu, sıvı ve kan (adı, hacmi, yolu, saati)</li><li><b>İlaçlar:</b> adı, dozu, yolu, saati (ağrı kesici, antibiyotik, TXA…)</li><li>Diğer: göz kalkanı, atel, hipotermi önlemi; notlar; uygulayan kişi</li></ul>'),
+  L('İletişim','<ul><li><b>Yaralıyla:</b> konuş, cesaret ver, ne yaptığını açıkla.</li><li><b>Komutayla:</b> en kısa sürede yaralının durumunu ve tahliye ihtiyacını bildir.</li><li><b>Tahliye sistemiyle:</b> tahliyeyi iste; mekanizma, yaralanmalar, bulgular ve tedavileri bildir.</li></ul>'),
+  L('MIST devir raporu','Yaralıyı tahliye ekibine kısa ve net teslim etmek için:<ul><li><b>M – Mekanizma:</b> nasıl yaralandı? (örn. patlayıcı, 08:40)</li><li><b>I – Yaralanmalar:</b> neler var? (sağ bacak diz altı ampütasyon)</li><li><b>S – Bulgular:</b> yaşam bulguları ve değişimi (nabız, solunum, SpO₂, AVPU)</li><li><b>T – Tedavi:</b> ne yapıldı, saatleriyle (turnike 08:42, TXA 2 g 09:05, tam kan 1 ünite)</li></ul>MIST, yaralının durumu ve müdahaleler değiştikçe güncellenir.'),
+  L('9 satırlık tahliye isteği','Tahliye aracını çağırmak için telsizle verilen standart liste. <b>İlk 5 satır</b> araç kalkışı için yeterlidir.<ol><li><b>Alım noktasının yeri</b> (koordinat)</li><li><b>Telsiz frekansı</b> ve çağrı işareti</li><li><b>Önceliğe göre yaralı sayısı:</b> A acil, B acil-cerrahi, C öncelikli (4 saat içinde), D rutin (24 saat içinde), E kolaylık</li><li><b>Özel ekipman:</b> A yok, B vinç, C kurtarma ekipmanı, D solunum cihazı</li><li><b>Türüne göre yaralı sayısı:</b> L sedyeli, A yürüyebilen</li><li><b>Alım noktası güvenliği:</b> N düşman yok, P olası düşman, E düşman var (dikkatli yaklaş), X düşman var (silahlı refakat gerekli)</li><li><b>Alım noktası işaretleme:</b> A panel, B piroteknik, C duman, D yok, E diğer</li><li><b>Yaralının uyruğu ve statüsü</b></li><li><b>KBRN kirlenmesi</b></li></ol>'),
+  L('Acil ne kadar acil?','Satır 3’teki "A – Acil" kategorisi hayat, uzuv veya görmeyi kurtarmak için en kısa sürede tahliye gerektiren yaralılar içindir. Kaynaklar süreyi farklı verir: ABD ordusu bugün <b>1 saat</b> hedefler, bazı eğitim kartlarında <b>2 saat</b> yazar. Birliğinin prosedürünü esas al.<br><br>Kodlar birlikten birliğe değişebilir; burada NATO/ABD formatı öğretiliyor.', 'warn'),
+  L('Tahliyeye hazırlık','<ul><li>Yaralı kartını eksiksiz doldur ve yaralının üzerine sabitle.</li><li>Bandaj ve sargıların <b>gevşek uçlarını sabitle</b> (pervane ve rüzgâr!).</li><li>Hipotermi örtülerini ve kayışlarını sabitle.</li><li>Sedye kemerlerini bağla; uzun tahliyede ek dolgu kullan.</li><li>Yürüyebilen yaralılara talimat ver.</li><li>Tahliye noktasında güvenliği birlik prosedürüne göre sağla.</li></ul>'),
+  L('Bakımın devri (TACEVAC)','Tahliye ekibine en az şunlar iletilir: yaralı <b>stabil mi</b>, <b>tespit edilen yaralanmalar</b> ve <b>uygulanan tedaviler</b>. TACEVAC personeli yaralıyı yeniden değerlendirir, tüm yaralanmaları ve önceki müdahaleleri tekrar gözden geçirir.<br><br>Tahliyede oksijen özellikle düşük SpO₂, bilinci kapalı, TBH (hedef ≥%92), şok, yüksek irtifa ve duman inhalasyonu olan yaralılarda faydalıdır.'),
+  L('Pnömatik turnike ve tahliye','<b>Pnömatik (havalı) turnike</b> basıncı içindeki havayla sağlar. Dış hava basıncı değişince içindeki havanın hacmi ve dolayısıyla uyguladığı basınç da değişir (Boyle yasası):<ul><li><b>Hava tahliyesinde kullanılmaz:</b> uçak/helikopter yükselip alçaldıkça hava basıncı değişir; turnike ya aşırı sıkışıp dokuya zarar verir ya da gevşeyip <b>kanama yeniden başlar</b>.</li><li><b>Kara tahliyesinde kullanılabilir</b>, ancak güzergâhta <b>rakım farkı</b> varsa (dağ yolu, geçit) aynı basınç değişimi orada da sorun çıkarır; turnike sürekli kontrol edilmelidir.</li></ul>Hava tahliyesi öncesinde kanama kontrolü, basıncı hava basıncından etkilenmeyen mekanik (çubuklu veya cırcırlı) bir turnikeyle sağlanmalıdır.', 'warn'),
+  L('Uzun tahliye ve turnike süreleri','Tahliye gecikebilir. Hatırla:<ul><li>Her turnike yeniden değerlendirilir; mümkünse 2 saatten kısa sürede pansumana dönüştürülür.</li><li>Temel seviye personel, sağlık personeli yönlendirmezse <b>2 saatten sonra</b> rotasyon denemez; turnike yerinde kalır ve izlenir.</li><li><b>6 saatten uzun</b> kalmış turnike, yakın izlem ve laboratuvar yoksa sahada çıkarılmaz.</li></ul>')
+],
+quiz:[
+  {q:'MIST raporundaki "T" neyi ifade eder?', o:[
+    Y('Tedavi: yapılan müdahaleler ve saatleri','Turnike saati, TXA, kan ürünleri vb.'),
+    N('Tahliye yeri','Bu 9 satırın 1. satırıdır.'),
+    N('Telsiz frekansı','Bu 9 satırın 2. satırıdır.'),
+    N('Turnike türü','Tedavinin bir parçası ama T, tedavinin tamamıdır.')]},
+  {q:'9 satırlık istekte araç kalkışı için ilk kaç satır yeterlidir?', o:[
+    Y('İlk 5 satır','Yer, frekans, öncelik, ekipman, yaralı türü.'),
+    N('Sadece 1. satır','Öncelik ve yaralı sayısı da gerekir.'),
+    N('9 satırın hepsi','Araç ilk 5 satırla kalkabilir; geri kalanı yolda tamamlanır.'),
+    N('İlk 3 satır','Ekipman ve yaralı türü de gerekir.')]},
+  {q:'9 satırda 6. satır "X" ne demektir?', o:[
+    Y('Düşman var, silahlı refakat gerekli','N yok, P olası, E var (dikkatli yaklaş), X refakat gerekli.'),
+    N('Alım noktası işaretlenmedi','İşaretleme 7. satırdır.'),
+    N('KBRN kirlenmesi var','Bu 9. satır.'),
+    N('Yaralı sayısı bilinmiyor','Yanlış.')]},
+  {q:'Pnömatik (havalı) turnike neden hava tahliyesinde kullanılmaz?', o:[
+    Y('Yükselip alçaldıkça hava basıncı değişir; turnike aşırı sıkışır ya da gevşeyip kanama başlar','Havalı turnikenin basıncı dış hava basıncından etkilenir.'),
+    N('Helikopterde yer kaplar','Sorun basınç değişimidir.'),
+    N('Uçakta takılması yasak bir renk','Renkle ilgisi yok.'),
+    N('Kullanılabilir, hiçbir sorunu yok','Hava basıncı değişimi turnike basıncını değiştirir.')]},
+  {q:'Pnömatik turnikeli yaralı dağ yolundan kara aracıyla tahliye edilecek. Doğru olan?', o:[
+    Y('Kullanılabilir ama rakım farkı basıncı değiştirir; turnike sürekli kontrol edilmeli','Kara tahliyesinde de rakım farkı sorun yaratabilir.'),
+    N('Hiçbir sorun yok, kontrol gerekmez','Rakım değişince basınç değişir.'),
+    N('Turnikeyi gevşetip öyle taşırız','Kanama başlar.'),
+    N('Kara aracında asla kullanılamaz','Kullanılabilir; dikkat edilmesi gereken rakım farkıdır.')]},
+  {q:'Tahliye ekibine devirde iletilecek asgari bilgiler?', o:[
+    Y('Yaralı stabil mi, yaralanmalar ve uygulanan tedaviler','Kılavuzun asgari devir bilgisi.'),
+    N('Sadece yaralının adı','Yetersiz.'),
+    N('Sadece birliği','Yetersiz.'),
+    N('Hiçbir şey, kart var','Kart olsa da sözlü devir yapılır.')]},
+  {q:'Yaralı kartına ne yazılmaz?', o:[
+    Y('Yaralının politik görüşü','Kartta yeri yok.'),
+    N('Turnike uygulama saati','Mutlaka yazılır.'),
+    N('Verilen ilaçların doz, yol ve saati','Mutlaka yazılır.'),
+    N('AVPU','Mutlaka yazılır.')]}
+],
+scen:[{title:'Tahliye noktası', phase:'tfc', drain:0,
+  story:'Er Burak (6. bölümdeki patlama yaralısı) stabil. Sağ bacak diz altı ampütasyon, turnike <b>08:42</b>’de takıldı; TXA 2 g <b>09:05</b>’te, 2 ünite tam kan ve 1 g kalsiyum verildi. Şimdi saat 09:40. Tahliyeyi isteyip yaralıyı teslim edeceksin.',
+  vit:V('Kontrol altında','Güçlü',A,'Normal',96,'Korunuyor'), marks:[{at:'sag-baldir',k:'amp'},{at:'sag-uyluk',k:'tq'},{at:'pelvis',k:'band'}], sim:60,
+  steps:[
+    S('Yaralı kartına turnike için ne yazarsın?', [
+      Y('Yer: sağ uyluk; uygulama saati 08:42','Doğru. Turnikenin üstüne de saat yazılır.'),
+      N('Sadece "turnike var"','Saat olmadan süre takibi yapılamaz.'),
+      N('Takan kişinin adı yeterli','Saat zorunlu.'),
+      N('Hiçbir şey, turnike görünüyor','Kart olmadan saat bilinmez.')], {learn:'Turnike: yeri ve uygulama saati (yeniden uygulama, rotasyon, çıkarma saatleri de).'}),
+    S('Kartın ilaç bölümüne TXA’yı nasıl yazarsın?', [
+      Y('TXA – 2 g – IO – 09:05','Doğru. Ad, doz, yol, saat.'),
+      N('"İlaç verildi"','Hangi ilaç, ne kadar, ne zaman bilinmez.'),
+      N('TXA – 09:05','Doz ve yol eksik.'),
+      N('Yazmaya gerek yok, söylerim','Sözlü bilgi kaybolabilir; kart yaralıyla gider.')], {learn:'Her ilaç için: adı, dozu, yolu, saati.'}),
+    S('Komutaya 9 satırlık tahliye isteğini geçiyorsun. Satır 3 (öncelik) için Burak hangi kategori?', [
+      Y('A – Acil (büyük ampütasyon, kan aldı, cerrahi gerekiyor)','Doğru. Hayat ve uzuv için en kısa sürede.'),
+      N('D – Rutin','24 saat beklemez.'),
+      N('E – Kolaylık','Tıbbi gereklilik var.'),
+      N('C – Öncelikli','Büyük ampütasyon ve şok öyküsü acil kategorisidir.')], {learn:'Satır 3: A acil, B acil-cerrahi, C öncelikli (4 saat), D rutin (24 saat), E kolaylık. Büyük ampütasyon + şok öyküsü: acil.'}),
+    S('Satır 5 (yaralı türü) için?', [
+      Y('L1 – bir sedyeli yaralı','Doğru. Yürüyemez.'),
+      N('A1 – bir yürüyebilen','Ampütasyonlu yaralı yürüyemez.'),
+      N('B – vinç','Bu satır 4 (özel ekipman) kodu.'),
+      N('X','Bu satır 6 (güvenlik) kodu.')], {learn:'Satır 5: L sedyeli, A yürüyebilen.'}),
+    S('Bölgede düşman ateşi ihtimali var ama görülmedi. Satır 6?', [
+      Y('P – olası düşman','Doğru.'),
+      N('N – düşman yok','Olasılık varken N denmez.'),
+      N('X – silahlı refakat gerekli','Düşman aktif olarak varsa X.'),
+      N('C – duman','Bu satır 7 (işaretleme) kodu.')], {learn:'Satır 6: N yok, P olası, E var (dikkatli yaklaş), X var (silahlı refakat).'}),
+    S('Helikopter geliyor. Burak’ın turnikesinin yanında bir de arkadaşının taktığı pnömatik (havalı) turnike var. Ne yaparsın?', [
+      Y('Uçuştan önce kanama kontrolünü mekanik turnikeyle sağlar, pnömatik turnikeye güvenmem','Doğru. Uçuşta hava basıncı değişir; havalı turnike sıkışır ya da gevşer.'),
+      N('Pnömatik turnike helikopterde de aynı çalışır','Hava basıncı değiştikçe turnikenin basıncı değişir.'),
+      N('Mekanik turnikeyi çıkarıp sadece pnömatiği bırakırım','Tam tersi; uçuşta pnömatik turnikeye güvenilmez.'),
+      N('Pnömatik turnikeyi daha çok şişiririm','Yükselince daha da sıkışır; alçalınca gevşer.')], {learn:'Pnömatik turnike hava basıncı değişiminden etkilenir. Hava tahliyesinde kullanılmaz; kara tahliyesinde de rakım farkı varsa sürekli kontrol edilir.'}),
+    S('Helikopter rotoru güçlü rüzgâr yapacak. Tahliye öncesi ne yaparsın?', [
+      Y('Gevşek bandaj uçlarını, örtüleri ve sedye kayışlarını sabitlerim; kartı yaralıya takarım','Doğru.'),
+      N('Örtüleri kaldırırım, rahat nefes alsın','Hipotermi ve uçan malzeme riski.'),
+      N('Bir şey yapmama gerek yok','Gevşek malzeme rotor rüzgârında uçar.'),
+      N('Kartı cebime koyarım','Kart yaralının üzerinde gider.')], {learn:'Tahliyeye hazırlık: gevşek uçlar, hipotermi örtüleri, sedye kemerleri sabitlenir; kart yaralının üzerine.', phase:'tac'}),
+    S('Tahliye ekibine MIST raporu veriyorsun. Doğru sıra hangisi?', [
+      Y('Patlayıcı 08:40 → sağ diz altı ampütasyon → nabız güçlü, SpO₂ %96, uyanık → turnike 08:42, TXA 09:05, 2 ünite tam kan, kalsiyum','Doğru: Mekanizma, Yaralanmalar, Bulgular, Tedavi.'),
+      N('Sadece "Stabil, götürün"','Yetersiz.'),
+      N('Önce tedavi, sonra mekanizma, bulguları atla','MIST sırası ve bulgular eksik.'),
+      N('Adı, birliği, memleketi','MIST tıbbi bilgidir.')], {learn:'MIST: Mekanizma, Injuries (yaralanmalar), Signs (bulgular), Treatment (tedavi).'}),
+    I('Hava koşulları nedeniyle helikopter geri döndü. Kara tahliyesi 2 saat sonra gelebilecek. Sen temel seviye (CLS) personelsin, yanında sağlık personeli yok.', {cost:120}),
+    S('Turnike artık 2 saati aştı. Ne yaparsın?', [
+      Y('Turnikeyi yerinde bırakır, izlemeye devam ederim','Doğru. Ayrıca ampütasyonda turnike dönüştürülmez.'),
+      N('Turnikeyi pansumana dönüştürürüm','Temel seviye personel 2 saatten sonra yönlendirme olmadan denemez; ampütasyonda da yapılmaz.'),
+      N('Turnikeyi 5 dakika gevşetip tekrar sıkarım','Yanlış ve tehlikeli.'),
+      N('Turnikeyi çıkarırım','Ampütasyonda ölümcül kanama.')], {learn:'ASM/CLS: sağlık personeli yönlendirmezse 2 saatten sonra rotasyon yok; turnike yerinde kalır, izlenir.'}),
+    S('Kara tahliyesi geldi; güzergâh yüksek bir dağ geçidinden geçiyor. Pnömatik turnike konusunda?', [
+      Y('Kullanılabilir ama rakım değiştikçe basınç değişeceği için turnikeyi sürekli kontrol ederim','Doğru.'),
+      N('Hiç kontrol etmem, karada sorun olmaz','Rakım farkı karada da basıncı değiştirir.'),
+      N('Kara aracında asla kullanılamaz','Kullanılabilir; dikkat edilecek nokta rakım farkı.'),
+      N('Daha çok şişirip unuturum','Yükselince aşırı sıkışır.')], {learn:'Kara tahliyesinde pnömatik turnike kullanılabilir; rakım farkı olan güzergâhta basınç değiştiği için sürekli kontrol.'})
+  ], end:'Kartı eksiksiz doldur, 9 satır ve MIST’i net ver, tahliyeye hazırla. Pnömatik turnike: havada yok, karada rakım farkına dikkat.'}]
+});
+
+/* ---------- 10. Karma senaryolar ---------- */
+CH.push({id:'karma', title:'Karma senaryolar', sub:'Birden fazla sorunu olan yaralılar, sırayı sen kur',
+lessons:[
+  L('Sıra her şeydir','Gerçek yaralıların çoğunda birden fazla sorun vardır: yanık ve kanama, göz ve kafa, karın ve şok. Kural değişmez:<br><br><b>Ateş altında:</b> taktik, siper, hayatı tehdit eden kanama.<br><b>Saha bakımında:</b> M → A → R → C → H → PAWS.<br><br>Göze en çarpan yara her zaman en tehlikelisi değildir.'),
+  L('Yanığı olan travma yaralısı','Yanık ne kadar korkutucu görünse de önce <b>kanamayı</b> kontrol et. Yanık hastası değil, <b>yanığı olan travma yaralısı</b>.<br><br>Tüm TCCC girişimleri yanmış derinin üzerinde veya içinden yapılabilir.'),
+  L('Hızlı tekrar: kim ne alır?','<ul><li>Şok → kan ürünleri, TXA, kalsiyum</li><li>Açık yara, yutabiliyor → sefadroksil 1 g</li><li>Açık yara, yutamıyor → seftriakson 2 g</li><li>Görev yapabilen ağrı → CWMP</li><li>Görev yapamayan ağrı → ketamin</li><li>Herniasyon → hipertonik salin</li><li>%20+ yanık → ringer laktat, %TBSA × 10 mL/saat</li></ul>')
+],
+quiz:[
+  {q:'Hem kolundan fışkıran kanaması hem de yüzünde yanığı olan yaralıda ilk iş?', o:[
+    Y('Kanamayı durdurmak','M önce gelir; yanık sonra.'),
+    N('Yanığı soğutmak','Kanama dakikalar içinde öldürür.'),
+    N('Antibiyotik','PAWS’ta.'),
+    N('Yanık yüzdesini hesaplamak','Önce MARCH.')]},
+  {q:'Karnından organları çıkmış, şoktaki yaralıya antibiyotik?', o:[
+    Y('Seftriakson 2 g IV/IO/IM','Ağızdan hiçbir şey verilmez ve şokta.'),
+    N('Sefadroksil ağızdan','Eviserasyonda ağızdan hiçbir şey verilmez.'),
+    N('Antibiyotik gerekmez','Açık muharebe yarası.'),
+    N('Ondansetron','Antibiyotik değil.')]},
+  {q:'Patlama yaralısında nabız yok, solunum yok, hiçbir yaşam belirtisi yok. KPR?', o:[
+    Y('Muharebe alanında KPR denenmez','Kılavuz: başarılı olmaz.'),
+    N('30 dakika KPR yapılır','Kılavuza aykırı.'),
+    N('Önce TXA verilir','Yaşam belirtisi yok.'),
+    N('Turnike takılır','Sonucu değiştirmez.')]},
+  {q:'Gövde travmalı yaralı Taktik Saha Bakımı sırasında nabızsız ve solunumsuz oldu. Bakımı sonlandırmadan önce?', o:[
+    Y('Çift taraflı iğne dekompresyonu','Tansiyon pnömotoraksı dışlamak için.'),
+    N('KPR','Kılavuzun önerisi iğne dekompresyonu.'),
+    N('Hiçbir şey','Tansiyon pnömotoraks geri döndürülebilir.'),
+    N('Hipertonik salin','İlgisiz.')]}
+],
+scen:[
+ {title:'Araç yangını', phase:'tfc', drain:1.0,
+  story:'Zırhlı araç yandı. <b>Er Tuncay</b> çıkarıldı, alevler söndürüldü. Sağ kolunun tamamı ve gövdesinin önü yanmış. Sol önkolundan kan fışkırıyor. 75 kg. Bilinçli, sesi kısılmış, kapalı araçtaydı.',
+  vit:V('Şiddetli','Güçlü',A,'Hızlı',93,'Üşüyor'), marks:[{at:'sag-kol',k:'yanik'},{at:'gogus-sag',k:'yanik'},{at:'gogus-sol',k:'yanik'},{at:'sol-onkol',k:'kan'}],
+  steps:[
+    S('Yanık çok korkutucu görünüyor. İlk ne yaparsın?', [
+      Y('Sol önkoldaki kanamayı turnikeyle durdururum','Doğru. M önce.'),
+      N('Yanıkları serum fizyolojikle yıkarım','Kanama dakikalar içinde öldürür.'),
+      N('Yanık yüzdesini hesaplarım','Önce MARCH.'),
+      N('Ağrı kesici veririm','Ağrı en sonda.')], {learn:'Yanığı olan travma yaralısı: önce MARCH, önce kanama.', fx:{v:{kan:'Kontrol altında'}, add:[{at:'sol-onkol',k:'tq'}], drain:0.3}, lim:15}),
+    S('Kapalı araçta yanmış, yüzü isli, sesi kısık. Hava yolu için?', [
+      Y('Solunum yolu yanığı olabilir; hava yolunu ve SpO₂’yi yakından izlerim, kötüleşirse erken cerrahi hava yolu düşünülür','Doğru.'),
+      N('Konuşuyor, sorun yok, bir daha bakmam','Solunum yolu yanığı saatler içinde hava yolunu kapatabilir.'),
+      N('Hemen krikotiroidotomi açarım','Şu an açık; izlenir, kötüleşirse erken müdahale.'),
+      N('Yüzüne soğuk su dökerim','Hava yolu sorununu çözmez.')], {learn:'Kapalı alanda yüz yanığı → solunum yolu yanığı olabilir. Hava yolu ve SpO₂’yi agresif izle.'}),
+    S('Dokuzlar kuralı: sağ kolun tamamı + gövde önü. TBSA?', [
+      Y('%27 → %30’a yuvarlanır','Doğru. Kol %9 + gövde önü %18.'),
+      N('%9','Gövde önünü unuttun.'),
+      N('%45','Fazla.'),
+      N('%18','Kolu unuttun.')], {learn:'Dokuzlar kuralı: baş %9, her kol %9, gövde önü %18, arkası %18, her bacak %18. En yakın %10’a yuvarla.'}),
+    D('%30 yanık, 75 kg, şokta değil, IV açıldı. Yanık sıvısı?', [
+      G('Sıvı','%20 TBSA üstü yanıkta: ringer laktat, serum fizyolojik veya Hextend (en fazla 1000 mL).', [
+        Y('Ringer laktat','Doğru.'), N('Tam kan','Şokta değil; yanık kaybı kan değil plazma sıvısıdır.'), N('Hipertonik salin','Beyin herniasyonu içindir.'), N('Sıvı gerekmez','%20 üstünde başlanır.')]),
+      G('Yol','IV/IO açılır açılmaz.', [Y('IV','Doğru.'), N('IM','Sıvı kas içine verilmez.'), N('Burundan','Olmaz.'), N('Rektal','Kılavuz yolu değil.')], 'Hangi yolla?'),
+      G('Hız','%TBSA × 10 mL/saat (40–80 kg): 30 × 10.', [Y('300 mL/saat','Doğru.'), N('30 mL/saat','Formül × 10.'), N('3000 mL/saat','On kat fazla.'), N('750 mL/saat','Kilo 80 altında formüle girmez.')], 'Başlangıç hızı?')
+    ], {after:'Bilinçli ve yutabiliyorsa %30’a kadar ağızdan sıvı da düşünülebilirdi.'}),
+    S('Yanık bölgelerini nasıl örtersin?', [
+      Y('Kuru, steril pansuman; %20 üstü olduğu için ısı yansıtıcı örtüye sararım','Doğru. Yanıklılar hipotermiye çok hassastır.'),
+      N('Islak bezlerle sürekli soğuturum','Hipotermiye yol açar.'),
+      N('Yanık kremi ve yağ sürerim','Kılavuzda yok.'),
+      N('Açık bırakırım','Kirlenir ve ısı kaybolur.')], {learn:'Kuru, steril pansuman. %20 üstü yanıkta ısı yansıtıcı örtü veya battaniye; ısı kaybına ekstra dikkat.', fx:{v:{isi:'Korunuyor'}, drain:0}}),
+    S('Antibiyotik gerekli mi?', [
+      Y('Sadece yanık için gerekmez; ama sol önkolda açık kurşun yarası olduğu için verilir','Doğru.'),
+      N('Her yanıkta mutlaka verilir','Sadece yanık için endike değildir.'),
+      N('Hiçbir durumda verilmez','Penetran yara varsa verilir.'),
+      N('Yanığa antibiyotik sürülür','Kılavuz önerisi değil.')], {learn:'Hastane öncesi antibiyotik sadece yanık için endike değildir; penetran yara varsa 12. bölüme göre verilir.'})
+  ], end:'Yanıkta da önce kanama. Dokuzlar kuralı, %TBSA × 10 mL/saat, kuru örtü ve ısı koruma.'},
+ {title:'Göz ve karın', phase:'tfc', drain:0.7,
+  story:'Şarapnel yağmuru. <b>Er Yusuf</b>’un sol gözüne parça girmiş; karın yarasından bağırsakları dışarı çıkmış, yarada kanama ve dışkı kokusu var. Radyal nabız zayıf, sersem.',
+  vit:V('Var','Zayıf',Vs,'Hızlı',95,'Normal'), marks:[{at:'goz',k:'kan'},{at:'karin',k:'kan'}],
+  steps:[
+    S('Karın yarasında aktif kanama var. İlk ne yaparsın?', [
+      Y('Kontrol edilemeyen kanamaya hemostatik gazlı bez uygularım','Doğru. Önce kanama.'),
+      N('Bağırsakları hemen içeri iterim','Kanama ve sızıntı varken denenmez.'),
+      N('Göze kalkan takarım','Önce kanama ve şok.'),
+      N('Su içiririm','Ağızdan hiçbir şey verilmez.')], {learn:'Eviserasyonda kontrol edilemeyen kanamaya hemostatik gazlı bez.', fx:{v:{kan:'Kontrol altında'}, drain:0.5}}),
+    S('Dışkı sızıntısı ve kanama belirtisi vardı. Bağırsakları yerine koyma denemesi?', [
+      Y('Denemem; nemli steril veya su geçirmez örtüyle örterim','Doğru. Sızıntı veya aktif kanamada denenmez.'),
+      N('60 saniyeden kısa bir deneme yaparım','Sızıntı varken denenmez.'),
+      N('Zorla iterim','Asla.'),
+      N('Kuru gazlı bezle sararım','Organlar kurur ve yapışır; nemli ya da su geçirmez örtü.')], {learn:'Bağırsak sızıntısı veya aktif kanama varsa redüksiyon denenmez. Şeffaf, su geçirmez, yapışmayan örtüyle (IV torbası, streç film) ört ve sabitle.', fx:{add:[{at:'karin',k:'band'}]}}),
+    S('Gözdeki delici yaralanma için?', [
+      Y('Hızlı görme testi yapıp kaydeder, sert göz kalkanıyla kapatırım','Doğru.'),
+      N('Baskılı pansumanla sıkıca kapatırım','Göz içeriğini dışarı iter.'),
+      N('Parçayı çıkarırım','Asla.'),
+      N('Gözü suyla yıkayıp açık bırakırım','Korunmalı.')], {learn:'Delici göz yaralanması: görme testi, sert göz kalkanı (baskılı pansuman değil), antibiyotik.', fx:{add:[{at:'goz',k:'band'}]}}),
+    D('Şokta, ağızdan hiçbir şey alamaz; göz ve karın açık yaraları var. Antibiyotik?', [
+      G('İlaç','Ağızdan alamayan yaralı: seftriakson. Göz yaralanmasında da önerilen ilaçtır.', [
+        Y('Seftriakson','Doğru.'), N('Sefadroksil','Eviserasyonda ağızdan hiçbir şey verilmez.'), N('Sefaleksin','Ağızdan.'), N('Meloksikam','Ağrı kesici.')]),
+      G('Yol','IV/IO/IM.', [Y('IV/IO/IM','Doğru.'), N('Ağızdan','Verilmez.'), N('Göze damla','Kılavuz önerisi değil.'), N('Burundan','Olmaz.')], 'Hangi yolla?'),
+      G('Doz','2 g, günde bir.', [Y('2 g','Doğru.'), N('1 g','Sefadroksil dozu.'), N('500 mg','Sefaleksin dozu.'), N('200 mg','Yetersiz.')], 'Kaç doz?')
+    ], {after:'Yaralı ağızdan hiçbir şey almamalıdır.'}),
+    D('Penetran gövde travması ve şok var, yaralanmadan 40 dakika geçti. Pıhtıyı koruyan ilaç?', [
+      G('İlaç','Penetran gövde travması + şok: TXA.', [Y('TXA','Doğru.'), N('Kalsiyum, tek başına','Kalsiyum kan ürünüyle birlikte verilir.'), N('Ketamin','Ağrı kesici.'), N('Ondansetron','Bulantı.')]),
+      G('Yol','Yavaş IV/IO.', [Y('IV/IO yavaş puşe','Doğru.'), N('Ağızdan','Olmaz.'), N('IM','Kılavuz yolu değil.'), N('IN','Olmaz.')], 'Hangi yolla?'),
+      G('Doz','2 g.', [Y('2 g','Doğru.'), N('1 g','Kılavuz dozu 2 g.'), N('10 g','Fazla.'), N('250 mg','Yetersiz.')], 'Kaç doz?')
+    ], {after:'Sonra kan ürünleri ve ilk üründen sonra kalsiyum.', fx:{life:5, drain:0.1}})
+  ], end:'Eviserasyon: kanama → örtü (sızıntıda redüksiyon yok) → ağızdan hiçbir şey → IV antibiyotik. Göz: sert kalkan.'},
+ {title:'Zor karar', phase:'tfc', drain:0,
+  story:'Bir patlamanın ardından iki yaralıya ulaştın. <b>Er Hakan</b>’ın gövdesi ve bacakları ağır yaralı; nabzı yok, nefes almıyor, ağrıya tepki vermiyor. Yanında <b>Er Oğuz</b> göğsünden yaralı, az önce nabzı vardı ama sen bakarken nabzı ve solunumu kayboldu.',
+  vit:V('Yok','Yok',U,'Yok','-','Normal'), marks:[{at:'gogus-sol',k:'kan'},{at:'karin',k:'kan'}],
+  steps:[
+    S('Hakan: patlama yaralısı, hiçbir yaşam belirtisi yok. KPR yapar mısın?', [
+      Y('Hayır; muharebe alanında bu yaralıda KPR başarılı olmaz ve denenmez','Doğru. Kılavuz açık.'),
+      N('Evet, 30 dakika KPR','Kılavuza aykırı; diğer yaralılardan zaman çalar.'),
+      N('Önce TXA, sonra KPR','Yaşam belirtisi yok.'),
+      N('Turnike takıp KPR','Sonucu değiştirmez.')], {learn:'Nabzı, solunumu ve başka yaşam belirtisi olmayan patlama veya penetran travma yaralısına muharebe alanında KPR denenmez.'}),
+    S('Oğuz: göğüs (gövde) travması var, sen bakarken nabızsız ve solunumsuz oldu. Bakımı sonlandırmadan önce?', [
+      Y('Göğsün her iki tarafına iğne dekompresyonu','Doğru. Tansiyon pnömotoraksı dışlamak için.'),
+      N('Hemen bakımı sonlandırırım','Tansiyon pnömotoraks geri döndürülebilir bir nedendir.'),
+      N('KPR yaparım','Kılavuzun önerisi çift taraflı dekompresyon.'),
+      N('Sadece yaralı tarafa','Travmatik arrestte her iki tarafa yapılır.')], {learn:'Gövde travmalı yaralı TFC’de nabızsız/solunumsuz olursa, bakımı sonlandırmadan önce çift taraflı iğne dekompresyonu.',
+      fx:{v:{nab:'Zayıf', sol:'Zor', bil:Pa, spo:86}}}),
+    S('Sağ taraftaki dekompresyonda tıslama duyuldu ve Oğuz’un radyal nabzı geri geldi. Bu ne demek?', [
+      Y('Dekompresyon başarılı; tansiyon pnömotoraks vardı. Bakıma devam: MARCH','Doğru. Bilinç veya radyal nabzın dönmesi başarı ölçütüdür.'),
+      N('Tesadüf, bakımı sonlandır','Başarı ölçütü karşılandı.'),
+      N('Kateteri hemen çıkar','Kateter yerinde kalır.'),
+      N('Şimdi KPR başlat','Nabzı var.')], {learn:'NDC başarı ölçütleri: solunum düzelmesi, tıslama, SpO₂ ≥%90, ya da yaşam belirtisi olmayan yaralıda bilinç/radyal nabzın dönmesi.'})
+  ], end:'Patlama/penetran travmada yaşam belirtisi yoksa KPR yok. Gövde travmalı arrestte önce çift taraflı iğne dekompresyonu.'}
+]});
+
+/* ---------- 11. Triyaj ---------- */
+CH.push({id:'triyaj', title:'Triyaj ve çoklu yaralı', sub:'İki turlu triyaj, öncelik, sınırlı malzeme',
+lessons:[
+  L('Triyaj nedir?','Birden fazla yaralı olduğunda kaynaklar (kişi, malzeme, zaman, tahliye) yetmez. <b>Triyaj</b>, kime önce müdahale edileceğine ve kimin önce tahliye edileceğine karar vermektir.<br><br>Zamanın kendisi bir triyaj aracıdır: turnike dakikalar içinde hayat kurtarır; cerrahi veya kanın bir saatten fazla gecikmesi hayatta kalmayı düşürür.'),
+  L('Birinci tur','Acil hayat kurtarıcı bakım yapılır ve yaralılar iki gruba ayrılır:<ul><li><b>Acil:</b> ölmek üzere, hemen hayat kurtarıcı girişime ihtiyacı var (örn. fışkıran kanama, tıkanan hava yolu).</li><li><b>Acil olmayan:</b> hemen girişim gerekmiyor ama bakım gerekiyor.</li></ul>Birinci turda hızlı ol: kanamayı durdur, hava yolunu aç, sıradakine geç.'),
+  L('İkinci tur','Yaralılar tıbbi bakım ve tahliye önceliğine göre üç kategoriye ayrılır:<ul><li><b>Acil:</b> yalnızca acil cerrahi, hızlı hasar kontrol resüsitasyonu veya ileri tedaviyle yaşayabilecek, kritik yaralı.</li><li><b>Öncelikli:</b> gecikmeli cerrahi veya ileri tedavi gerektiren ciddi yaralı (uzuv veya görme kaybı tehdidi dahil).</li><li><b>Rutin:</b> hafif yaralı; ya da hayat kurtarıcı girişimlerin asgari tutulacağı <b>ölümü beklenen</b> yaralı.</li></ul>'),
+  L('Ölümü beklenen yaralı','Ölümü beklenen (expectant) yaralı da bakım alır: <b>konforu sağlanır</b> ve zaman içinde <b>yeniden triyaj</b> edilir. Kaynaklar artarsa kategorisi değişebilir.<br><br>Dikkat: penetran beyin hasarı veya açık kafatası kırığı olan yaralı <b>otomatik olarak ölümü beklenen sayılmaz</b>.', 'warn'),
+  L('Triyaj kuralları','<ul><li>Aciliyete ve yaralı türüne göre sayıyı belirle; kaynakları buna göre dağıt.</li><li>Yaralı durumunu ve olay raporlarını komuta ve tıbbi ekiplerle paylaş.</li><li>Tahliye kategorilerini <b>sürekli yeniden değerlendir</b>.</li><li>Yaralanma, hastalık veya ağrı kesici nedeniyle bilinci değişmiş yaralıların <b>silahları ve telsizleri alınır</b>.</li></ul>'),
+  L('Yürüyebilenleri kullan','Yürüyebilen, hafif yaralılar ("rutin") hem kendilerine yardım edebilir hem de ekibe destek olabilir: kendi yarasına bası yapmak, bir arkadaşının turnikesini tutmak, güvenliğe katılmak.')
+],
+quiz:[
+  {q:'Birinci tur triyajda amaç nedir?', o:[
+    Y('Acil hayat kurtarıcı bakımı yapmak ve yaralıları acil/acil olmayan diye ayırmak','Örn. turnike tak, sonrakine geç.'),
+    N('Her yaralının yaralı kartını eksiksiz doldurmak','Bu sonra yapılır.'),
+    N('Her yaralıya antibiyotik vermek','Birinci turda değil.'),
+    N('Sadece en ağır yaralıyla 30 dakika ilgilenmek','Diğerleri ölebilir; hızlı ol.')]},
+  {q:'İkinci tur triyaj kategorileri?', o:[
+    Y('Acil, öncelikli, rutin','Kılavuzun Ek A’sı.'),
+    N('Kırmızı, mavi, mor','Bu oyunda kılavuzun terimleri kullanılır.'),
+    N('Sadece yaşayacak/ölecek','Çok kaba bir ayrım.'),
+    N('Subay, astsubay, er','Rütbe triyaj ölçütü değildir.')]},
+  {q:'Açık kafatası kırığı olan yaralı için doğru olan?', o:[
+    Y('Otomatik olarak "ölümü beklenen" sayılmaz','2026 kılavuzunda açıkça yazar.'),
+    N('Her zaman ölümü beklenen kategorisindedir','Kılavuz bunu reddeder.'),
+    N('Hiç triyaj edilmez','Her yaralı triyaj edilir.'),
+    N('En son bakılır, kural budur','Duruma göre değerlendirilir.')]},
+  {q:'Ağrı kesici sonrası bilinci bulanıklaşan yaralının silahı?', o:[
+    Y('Alınır; telsizi de etkisiz hâle getirilir','Triyaj eki ve ağrı kuralları.'),
+    N('Kendini savunsun diye bırakılır','Tehlikeli.'),
+    N('Şarjörü çıkarılıp bırakılır','Silah alınır.'),
+    N('Fark etmez','Fark eder.')]},
+  {q:'Ölümü beklenen yaralıya ne yapılır?', o:[
+    Y('Konforu sağlanır ve zaman içinde yeniden triyaj edilir','Kaynaklar artarsa kategorisi değişebilir.'),
+    N('Hiçbir şey, bırakılır','Konfor ve yeniden triyaj kılavuzda vurgulanır.'),
+    N('Tüm kaynaklar ona ayrılır','Diğer kurtarılabilir yaralılar ölür.'),
+    N('İlk tahliye edilir','Tahliyede öncelik acil kategoridedir.')]}
+],
+scen:[{title:'Dört yaralı', phase:'tfc', drain:0.8,
+  story:'Bir havan mermisi mevziye düştü. Ateş baskılandı. Tek sağlık personeli sensin, yanında bir ekip arkadaşın var. Dört yaralı:<br><b>1. Er Ali:</b> sol uyluktan fışkıran kanama, bilinçli, bağırıyor.<br><b>2. Er Barış:</b> kolunda sıyrık, yürüyor, yardım etmek istiyor.<br><b>3. Er Cem:</b> karın yarası, solgun, radyal nabzı zayıf, sersem.<br><b>4. Er Doruk:</b> sağ ayak bileği kırık görünüyor, ağrılı, nabzı güçlü.',
+  vit:V('Şiddetli','Güçlü',A,'Hızlı','-','Normal'), marks:[{at:'sol-uyluk',k:'kan'}],
+  steps:[
+    S('Birinci tur: önce kime gidersin?', [
+      Y('Ali: fışkıran kanamaya hemen turnike','Doğru. Dakikalar içinde ölebilir; hayat kurtarıcı girişim saniyeler sürer.'),
+      N('Cem: karın yarası daha ciddi görünüyor','Cem’in durumu kötü ama Ali’nin kanaması dakikalar içinde öldürür ve turnike hemen çözüm.'),
+      N('Doruk: çok ağrısı var','Ağrı acil değil.'),
+      N('Barış: konuşuyor, ilk o','Hafif yaralı.')], {learn:'Birinci tur: hayat kurtaran hızlı girişimler. Fışkıran ekstremite kanamasına turnike, sonra sıradakine geç.',
+      fx:{v:{kan:'Kontrol altında'}, add:[{at:'sol-uyluk',k:'tq'}], drain:0.5}, lim:15}),
+    S('Barış yürüyebiliyor ve yardım etmek istiyor. Ne yaparsın?', [
+      Y('Güvenliğe katılmasını veya bir yaralının yanında kalıp yardım etmesini söylerim','Doğru. Yürüyebilen hafif yaralılar kaynaktır.'),
+      N('Hemen tahliye ettiririm','Hafif yaralı; tahliyede önceliği yok.'),
+      N('Kenara oturtup beklemesini söylerim','Yardım edebilir.'),
+      N('Kolunu ayrıntılı sararım, sonra diğerlerine bakarım','Birinci turda hafif yaralıya zaman ayrılmaz.')], {learn:'Yürüyebilen hafif yaralılar kendine yardım eder ve ekibe destek olabilir.'}),
+    S('Cem: karın yarası, şok bulguları (zayıf radyal nabız, sersem). İkinci turda hangi kategori?', [
+      Y('Acil','Doğru. Acil cerrahi ve hızlı resüsitasyon gerektiriyor.'),
+      N('Rutin','Şoktaki penetran karın yaralısı rutin değildir.'),
+      N('Öncelikli','Şok + penetran gövde: acil cerrahi gerekir.'),
+      N('Ölümü beklenen','Kurtarılabilir; acil bakım ve tahliye gerekir.')], {learn:'Acil: yalnızca acil cerrahi, hızlı hasar kontrol resüsitasyonu veya ileri tedaviyle yaşayabilecek yaralı.'}),
+    S('Doruk: ayak bileği kırığı, nabız güçlü, kanaması yok. Kategori?', [
+      Y('Öncelikli','Doğru. Gecikmeli tedavi gerekir; uzuv tehdidi olabilir.'),
+      N('Acil','Hayatı hemen tehdit altında değil.'),
+      N('Ölümü beklenen','Hayır.'),
+      N('Rutin','Kırık, gecikmeli cerrahi/ileri tedavi gerektiren ciddi yaralanmadır.')], {learn:'Öncelikli: gecikmeli cerrahi veya ileri tedavi gerektiren ciddi yaralanma (uzuv veya görme tehdidi dahil).'}),
+    S('Barış: kolunda sıyrık. Kategori?', [
+      Y('Rutin','Doğru. Hafif yaralanma.'),
+      N('Acil','Hafif.'),
+      N('Öncelikli','Hafif.'),
+      N('Kategori verilmez','Her yaralı kategorilendirilir.')], {learn:'Rutin: ek tedavi gerektiren hafif yaralanma.'}),
+    S('Ali’nin turnikesi takılı, kanama durdu ama uyluk yarası büyük ve kan kaybetmiş; nabzı zayıflıyor. İkinci turda?', [
+      Y('Acil','Doğru. Kan kaybı ve şok gelişiyor; cerrahi ve kan gerekiyor.'),
+      N('Rutin, turnike var','Turnike kanamayı durdurdu ama kan kaybı ve şok sürüyor.'),
+      N('Ölümü beklenen','Kurtarılabilir.'),
+      N('Öncelikli','Şok gelişen yaralı acil kategoridedir.')], {learn:'Durum değiştikçe kategoriler sürekli yeniden değerlendirilir.', fx:{v:{nab:'Zayıf'}}}),
+    S('Tek bir ünite tam kanın var. İki acil yaralı: Ali ve Cem. Doğru yaklaşım?', [
+      Y('En kötü durumdakinden başlar, ikisini de sık yeniden değerlendiririm; durumu komutaya bildirip ek kan ve tahliye isterim','Doğru. Kaynakları paylaştır, bildir, yeniden değerlendir.'),
+      N('Kimseye vermem, eşit olsun','Kaynak kullanılmazsa iki kişi de kaybedilebilir.'),
+      N('Rastgele birine veririm, düşünmem','Karar bulgulara dayanmalı.'),
+      N('Doruk’a veririm','Doruk’un kana ihtiyacı yok.')], {learn:'Sınırlı kaynakta: bulgulara göre önceliklendir, durumu ve ihtiyaçları komutaya bildir, yaralıları sürekli yeniden değerlendir.', fx:{drain:0.2}}),
+    S('Cem’e ketamin verildi, bilinci dalgalanıyor. Silahı hâlâ yanında. Ne yaparsın?', [
+      Y('Silahını ve telsizini alırım','Doğru. Bilinci değişmiş yaralının silahı ve iletişim ekipmanı alınır.'),
+      N('Yanında kalsın','Tehlikeli.'),
+      N('Sadece şarjörü çıkarırım','Silah alınır.'),
+      N('Barış’a veririm, o korusun','Önce Cem’den alınır; ekipman birlik prosedürüne göre yönetilir.')], {learn:'Bilinç durumu değişmiş yaralıların silahları ve iletişim ekipmanları etkisiz hâle getirilir veya alınır.', fx:{drain:0}}),
+    S('9 satırlık istekte satır 3 için doğru bildirim?', [
+      Y('A2 (Ali, Cem) – break – C1 (Doruk) – break – D1 (Barış)','Doğru. Birden fazla kategoride "break" kullanılır.'),
+      N('A4','Herkes acil değil.'),
+      N('D4','Acil yaralılar var.'),
+      N('Sadece A1','İki acil yaralı var.')], {learn:'Satır 3: önceliğe göre sayı. A acil, C öncelikli, D rutin. Kategoriler arasında "break".'})
+  ], end:'Birinci tur: hayat kurtar ve ayır. İkinci tur: acil, öncelikli, rutin. Sürekli yeniden değerlendir, bildir.'}]
+});
+
+/* ================= Final ================= */
+const FIN = {nq:15, scen:[
+ {title:'Final 1: Pusu', phase:'cuf', drain:2.0,
+  story:'Pusuya düştünüz. <b>Er Emre</b> sağ kolundan ve sol kasığından vuruldu. Ateş sürüyor.',
+  vit:V('Şiddetli','Güçlü',A,'Hızlı','-','Normal'), marks:[{at:'sag-kol',k:'kan'},{at:'kasik-sol',k:'kan'}],
+  steps:[
+    S('İlk adım?', [Y('Ateşe karşılık ver, siper al','Doğru.'), N('Emre’ye koş','Sen de vurulursun.'), N('Hava yolunu aç','Ertelenir.'), N('9 satır geç','Önce ateş üstünlüğü.')], {lim:10}),
+    S('Emre bilinçli, sol eli çalışıyor. Sağ kolundaki kanama için?', [Y('Kendi turnikesini tek elle kolunun en üstüne takmasını söyle','Doğru.'), N('Beklemesini söyle','Kan kaybeder.'), N('Gazlı bez doldurmasını söyle','Kol kanamasında ateş altında turnike.'), N('Silahını bırakıp yatmasını söyle','Siper alıp kendine yardım etmeli.')], {lim:12, fx:{add:[{at:'sag-kol',k:'tq'}], drain:1.2}}),
+    S('Ateş baskılandı. Kasık kanaması devam ediyor. Ne yaparsın?', [Y('Hemostatik gazlı bezle doldur, en az 3 dakika bastır','Doğru.'), N('Uyluğa turnike','Kanama turnikenin üstünde.'), N('Sadece bandaj','Yetmez.'), N('Bekle','Kavşak kanaması öldürür.')], {phase:'tfc', lim:15, cost:3, fx:{v:{kan:'Kontrol altında'}, add:[{at:'kasik-sol',k:'band'}], drain:0.6}}),
+    S('Kol turnikesi üniforma üstünde. Yeniden konumlandırma?', [Y('Önce 5–7 cm üstüne cilde yeni turnike, sonra eskisini gevşet','Doğru.'), N('Önce eskisini çıkar','Kanama başlar.'), N('Dokunma','Değerlendirilmeli.'), N('Eskisini gevşet, sonra karar ver','Kontrol kaybolur.')], {lim:20}),
+    S('Radyal nabız zayıf, sersem. Değerlendirme ve ilk adım?', [Y('Hemorajik şok; IV/IO aç','Doğru.'), N('Korkmuş, bekle','Şok bulguları.'), N('Ağızdan su ver','Şokta değil.'), N('Ketamin ver','Önce dolaşım.')], {lim:20, fx:{v:{nab:'Zayıf', bil:Vs}}}),
+    D('Yaralanmadan 25 dakika geçti. Pıhtıyı koru.', [
+      G('İlaç','', [Y('TXA','Doğru.'), N('Seftriakson','Antibiyotik.'), N('Hipertonik salin','Herniasyon için.'), N('Ondansetron','Bulantı.')]),
+      G('Yol','', [Y('IV/IO yavaş','Doğru.'), N('IM','Değil.'), N('Ağızdan','Değil.'), N('IN','Değil.')], 'Yol?'),
+      G('Doz','', [Y('2 g','Doğru.'), N('1 g','2 g.'), N('500 mg','2 g.'), N('5 g','2 g.')], 'Doz?')], {lim:25}),
+    D('Kanı yerine koy.', [
+      G('Sıvı','', [Y('Soğukta saklanmış düşük titreli O tam kan','Doğru.'), N('Serum fizyolojik','Listede yok.'), N('Hipertonik salin','Değil.'), N('Ringer laktat','Yanık sıvısı.')]),
+      G('Miktar','', [Y('1 ünite, sonra yeniden değerlendir','Doğru.'), N('5 ünite birden','Değerlendirmeden olmaz.'), N('Yarım ünite','Ünite ünite.'), N('Tansiyon 150 olana kadar','Hedef 100.')], 'Ne kadar?')], {lim:25, fx:{life:8}}),
+    S('İlk kan ürünü bitti. Şimdi?', [Y('1 g kalsiyum IV/IO','Doğru.'), N('İkinci TXA','Tek doz.'), N('Seftriakson aynı hattan kalsiyumla','Karıştırılmaz.'), N('Hiçbir şey','Kalsiyum verilir.')], {lim:20, fx:{v:{nab:'Güçlü', bil:A}, drain:0, life:6}})
+  ]},
+ {title:'Final 2: Geç kalan tahliye', phase:'tfc', drain:0.5,
+  story:'<b>Er Volkan</b> 3 saat 15 dakika önce bacağından vuruldu; turnike o zaman takıldı. Uzun bir yürüyüşle size ulaştı. Yorgun, solgun, radyal nabzı zayıf. Sağlık personeli olarak yanındasın.',
+  vit:V('Kontrol altında','Zayıf',Vs,'Hızlı',95,'Üşüyor'), marks:[{at:'sol-uyluk',k:'kan'},{at:'sol-uyluk',k:'tq'}], sim:195,
+  steps:[
+    S('Şok bulguları var, kanaması durmuş görünüyor. TXA?', [Y('Verilmez; yaralanmadan 3 saatten fazla geçti','Doğru.'), N('Verilir, 2 g','Sınır geçti.'), N('Yarım doz verilir','Verilmez.'), N('Ağızdan verilir','Verilmez.')], {lim:20}),
+    D('Yine de şokta. Sıvı?', [
+      G('Sıvı','', [Y('Tam kan','Doğru.'), N('Serum fizyolojik','Listede yok.'), N('Hipertonik salin','Değil.'), N('Sıvı verilmez','Şokta verilir.')]),
+      G('Yol','', [Y('IV/IO','Doğru.'), N('Ağızdan','Değil.'), N('IM','Değil.'), N('IN','Değil.')], 'Yol?')], {lim:25, fx:{v:{nab:'Güçlü', bil:A}, life:10, drain:0.1}}),
+    S('Turnike 3 saattir takılı, yaralı artık şokta değil, yara izlenebiliyor, ampütasyon yok. Sen sağlık personelisin. Ne yaparsın?', [Y('Kılavuz koşulları sağlandığı için pansumana dönüştürmeyi değerlendiririm','Doğru. 6 saati geçmedi; koşullar sağlanıyor.'), N('6 saati bekleyip çıkarırım','6 saati geçen turnike sahada çıkarılmaz.'), N('Turnikeyi kesip atarım','Kontrolsüz.'), N('Hiçbir şekilde dokunmam, kural 2 saat','2 saat kuralı temel seviye personel içindir.')], {lim:25}),
+    S('Volkan titriyor. Doğru adım?', [Y('Yalıtım, kuru giysi, gövde önüne aktif ısıtıcı (cilde değmeden), muhafaza torbası','Doğru.'), N('Isıtıcıyı göğsüne bantla','Yanık.'), N('Sonra','Erken başlanır.'), N('Soğuk su ver','Hayır.')], {lim:20, fx:{v:{isi:'Korunuyor'}, drain:0}}),
+    S('Hava tahliyesi geliyor. Arkadaşı ayrıca pnömatik turnike takmış. Ne yaparsın?', [Y('Uçuş için mekanik turnikeye güvenirim; pnömatik turnike hava basıncı değişiminden etkilenir','Doğru.'), N('Pnömatik turnike uçuşta güvenlidir','Basınç değişir.'), N('Mekaniği çıkarırım','Hayır.'), N('Pnömatiği sonuna kadar şişiririm','Yükselince aşırı sıkışır.')], {lim:20, phase:'tac'})
+  ]},
+ {title:'Final 3: Çoklu yaralı', phase:'tfc', drain:0.6,
+  story:'Bir patlama. Üç yaralı:<br><b>Er Fatih:</b> bilinçsiz, yüzü sağlam, nefes alıyor, kanaması yok.<br><b>Er Gökhan:</b> göğüs yarası, solunum sıkıntısı artıyor, SpO₂ %85, sağda solunum sesi yok.<br><b>Er İlker:</b> kolunda sıyrık, yürüyor.',
+  vit:V('Yok','Zayıf',A,'Zor',85,'Normal'), marks:[{at:'gogus-sag',k:'kan'}],
+  steps:[
+    S('Fatih bilinçsiz, nefes alıyor. Hava yolu için hızlı adım?', [Y('Derlenme pozisyonu, baş geride','Doğru.'), N('Çene itme ile başında bekle','2026’da önerilmiyor; zaman kaybı.'), N('Supraglottik araç','Kaldırıldı.'), N('Krikotiroidotomi','Basit yöntem yeterli.')], {lim:15}),
+    S('Gökhan: göğüs yarası, artan sıkıntı, tek taraflı ses kaybı, SpO₂ %85. İlk?', [Y('Açık yaraya valfli göğüs bandı; tansiyon bulguları sürerse burp ve gerekirse iğne dekompresyonu','Doğru.'), N('Ağrı kesici','Solunumu düzeltmez.'), N('Bekle','Kötüleşiyor.'), N('Yarayı gazlı bezle doldur','Göğse doldurma yapılmaz.')], {lim:15, fx:{add:[{at:'gogus-sag',k:'muhur'}]}}),
+    S('Bant sonrası kötüleşme. Burp işe yaramadı. İğne yeri?', [Y('Sağ, 5. kaburga arası ön koltuk altı çizgisi','Doğru.'), N('Sol taraf','Yaralı taraf sağ.'), N('Meme ucunun içi','Yasak.'), N('Göbek üstü','Karın.')], {lim:15}),
+    S('İğneyi ne kadar tutarsın?', [Y('5–10 saniye; iğneyi çıkar, kateteri bırak','Doğru.'), N('Hemen çek','Yetersiz.'), N('Kateteri de çıkar','Kalmalı.'), N('1 dakika','Gerek yok.')], {lim:12, fx:{v:{sol:'Hızlı', spo:93, nab:'Güçlü'}, drain:0.1}}),
+    S('İkinci tur kategorileri: Gökhan (dekompresyon yapıldı, göğüs travması), Fatih (bilinçsiz, nedeni belirsiz), İlker (sıyrık)?', [Y('Gökhan acil, Fatih acil, İlker rutin','Doğru. Bilinçsiz yaralı ve göğüs travmalı yaralı acil cerrahi/ileri bakım ister.'), N('Hepsi rutin','Hayır.'), N('Fatih ölümü beklenen','Nefes alıyor, kurtarılabilir.'), N('İlker acil','Sıyrık.')], {lim:25}),
+    S('Gökhan’ı tahliye ekibine teslim ediyorsun. MIST’in "S" kısmı?', [Y('Bulgular: SpO₂ %85’ten %93’e çıktı, nabız güçlendi, solunum hızlı','Doğru.'), N('Sadece adı','Değil.'), N('Patlama','Bu M.'), N('Göğüs bandı ve iğne','Bu T.')], {lim:20, fx:{drain:0}})
+  ]}
+]};
+
+"use strict";
+/* ================= Altın Dakikalar – oyun motoru ================= */
+const $ = s => document.querySelector(s);
+const KEY = 'tccc_altin_dakikalar_v1';
+let P = load();
+let forceExam = false;          // final sınavında öğretici kapalı
+let timerId = null;
+
+function load(){
+  const d = {mode:'ogr', ch:{}, all:false, name:'', final:null, seenHelp:false, err:[]};
+  try { return Object.assign(d, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){ return d; }
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} }
+const tut = () => P.mode === 'ogr' && !forceExam;
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+function go(html){ stopTimer(); closeSheet(); $('#app').innerHTML = html; window.scrollTo(0,0); gloss($('#app')); }
+function topBar(title, back){ return `<div class="top"><button class="back ghost" onclick="${back||'home()'}" aria-label="Geri">‹ Geri</button><h2>${title}</h2></div>`; }
+function chState(id){ return P.ch[id] || (P.ch[id] = {lesson:false, quiz:0, scen:{}, stars:{}}); }
+function chDone(i){ const c = CH[i], s = P.ch[c.id]; return !!(s && s.quiz >= 80 && c.scen.every((_,k) => s.scen[k])); }
+function unlocked(i){ return P.all || i === 0 || chDone(i-1); }
+function doneCount(){ return CH.filter((_,i) => chDone(i)).length; }
+function finalUnlocked(){ return P.all || doneCount() === CH.length; }
+
+/* ---------------- alt sayfa (sheet) ---------------- */
+let sheetCb = null;
+function sheet(kind, title, body, btn, cb){
+  closeSheet();
+  sheetCb = cb;
+  const d = document.createElement('div');
+  d.className = 'sheet-bg'; d.id = 'sheet';
+  d.innerHTML = `<div class="sheet ${kind}" role="dialog" aria-modal="true"><h3>${title}</h3><div class="body">${body}</div><button class="pri" style="width:100%" id="sheetBtn">${btn}</button></div>`;
+  document.body.appendChild(d);
+  gloss(d);
+  $('#sheetBtn').onclick = () => { const f = sheetCb; closeSheet(); f && f(); };
+  $('#sheetBtn').focus();
+}
+function closeSheet(){ const s = $('#sheet'); if (s) s.remove(); sheetCb = null; }
+const sheetOpen = () => !!$('#sheet');
+
+/* ---------------- ana ekran ---------------- */
+function home(){
+  forceExam = false;
+  const n = doneCount();
+  go(`
+  <div class="hero">
+    <svg class="cross" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d2622" stroke="#d9a93a" stroke-width="3"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#ef5b5b"/></svg>
+    <span class="badge">TCCC · 1 MAYIS 2026 KILAVUZU</span>
+    <h1>Altın Dakikalar</h1>
+    <p>Taktik Muharebe Yaralı Bakımı eğitimi, sıfırdan</p>
+    <p class="maker">Hazırlayan: Berat Hayta</p>
+  </div>
+  <div class="card toggle">
+    <button class="sw" role="switch" aria-checked="${P.mode==='ogr'}" onclick="toggleMode()" aria-label="Öğretici mod"></button>
+    <div><b>Öğretici mod ${P.mode==='ogr'?'açık':'kapalı'}</b><br><span class="dim" style="font-size:14px">${P.mode==='ogr'
+      ? 'Her adımda ne yapacağını anlatır, doğru seçeneği gösterir. Süre baskısı yok.'
+      : 'Sınav modu: ipucu yok, süre işler, yaralının durumu zamanla kötüleşir.'}</span></div>
+  </div>
+  <div class="stack">
+    <button class="pri" onclick="chapters()"><span class="ic">📘</span><span class="tx">Bölümler<small style="color:#3a2e0c">${n} / ${CH.length} bölüm tamamlandı</small></span></button>
+    <button onclick="drugs()"><span class="ic">💉</span><span class="tx">Sıvı ve İlaç Kartları<small>Ne işe yarar, ne zaman, kaç doz</small></span></button>
+    <button onclick="finalIntro()"><span class="ic">${finalUnlocked()?'🎖️':'🔒'}</span><span class="tx">Final Sınavı<small>${P.final ? 'Geçildi: %'+P.final.score+' · '+P.final.date : (finalUnlocked() ? 'Hazırsın, zamanlı sınav' : 'Tüm bölümleri bitirince açılır')}</small></span></button>
+    <button onclick="errs()"><span class="ic">📒</span><span class="tx">Hata defterim<small>${P.err.length ? P.err.length+' konu tekrar bekliyor' : 'Yanlışların burada toplanır'}</small></span></button>
+    <button onclick="glossary()"><span class="ic">🔤</span><span class="tx">Sözlük<small>Terimlerin kısa açıklamaları</small></span></button>
+    <button onclick="help()"><span class="ic">❓</span><span class="tx">Nasıl oynanır?</span></button>
+    <button onclick="about()"><span class="ic">📄</span><span class="tx">Kaynaklar ve uyarı</span></button>
+  </div>
+  <p class="foot">Hazırlayan: <b>Berat Hayta</b><br>Eğitim amaçlıdır. Uygulamalı TCCC eğitiminin ve sağlık personelinin yerini tutmaz.</p>`);
+  if (!P.seenHelp){ P.seenHelp = true; save(); help(); }
+}
+function toggleMode(){ P.mode = P.mode === 'ogr' ? 'sinav' : 'ogr'; save(); home(); }
+
+function help(){
+  go(topBar('Nasıl oynanır?') + `
+  <div class="card"><b>1. Bölümler sırayla açılır.</b> Her bölümde önce <b>Ders</b> ekranlarını oku ("Geç" ile ilerle), sonra kısa <b>Test</b>i çöz (%80 gerekli), sonra <b>Senaryo</b>da öğrendiğini bir yaralı üzerinde uygula.</div>
+  <div class="card"><b>2. Öğretici mod</b> açıkken rehber kutusu her adımda ne yapacağını anlatır ve doğru seçeneği sarı çerçeveyle gösterir. İstersen "Geç"e basarak adımı otomatik yaptırırsın. Yanlış seçersen <b>"Neden olmadı?"</b> açıklaması çıkar.</div>
+  <div class="card"><b>3. Sınav modu</b>nda ipucu yoktur. Her adımın süresi vardır, kanayan yaralının <b>Durum</b> çubuğu saniye saniye azalır. Yanlış seçim ve süre aşımı durumu düşürür. Çubuk biterse yaralı kaybedilir.</div>
+  <div class="card"><b>4. İlaç adımları</b> üç seçimden oluşur: önce <b>ilaç/sıvı</b>, sonra <b>yol</b> (ağızdan, kas içi IM, burundan IN, damar içi IV, kemik içi IO), en son <b>doz</b>.</div>
+  <div class="card"><b>5. Final sınavı</b> tüm bölümler bitince açılır. Her zaman sınav modunda oynanır.</div>
+  <div class="row"><button class="pri" onclick="home()">Anladım</button></div>`, );
+}
+function about(){
+  go(topBar('Kaynaklar ve uyarı') + `
+  <div class="card lesson warn"><h3>Önemli uyarı</h3><div class="body">Bu oyun bilgi ve karar vermeyi öğretir. Turnike takmak, yara doldurmak gibi el becerileri mutlaka gerçek, uygulamalı eğitimde pratik edilmelidir. İlaç ve damar yolu uygulamaları yalnızca yetkili ve eğitimli personel tarafından yapılır.</div></div>
+  <div class="card"><b>İçerik kaynakları</b><ul>
+    <li>TCCC Kılavuzu, CoTCCC, 1 Mayıs 2026 (Taktik Sağlık Türkçe çevirisi)</li>
+    <li>TCCC CLS ve ASM beceri değerlendirme kartları (turnike 1 dakika, gazlı bez 3 dakika standartları)</li>
+    <li>Deployed Medicine / JTS TCCC ders materyalleri ve Ek A: Triyaj</li>
+    <li>Kragh ve ark., Annals of Surgery 2009 (turnike ve hayatta kalma)</li>
+  </ul></div>
+  <div class="card dim" style="font-size:14px">Senaryolardaki kişiler kurgusaldır. Kılavuz güncellendiğinde dozlar değişebilir; her zaman birliğinizin güncel protokolünü esas alın.</div>
+  <div class="row"><button onclick="if(confirmReset())home()" class="ghost">İlerlemeyi sıfırla</button><button onclick="P.all=!P.all;save();about()" class="ghost">${P.all?'Kilitleri geri aç':'Tüm bölümleri aç (eğitmen)'}</button></div>`);
+}
+function confirmReset(){
+  const b = document.querySelector('.row .ghost');
+  if (b.dataset.sure){ localStorage.removeItem(KEY); P = load(); P.seenHelp = true; save(); return true; }
+  b.dataset.sure = 1; b.textContent = 'Emin misin? Tekrar bas'; return false;
+}
+
+/* ---------------- bölüm listesi ---------------- */
+function chapters(){
+  let h = topBar('Bölümler');
+  CH.forEach((c,i) => {
+    const s = P.ch[c.id], d = chDone(i), u = unlocked(i);
+    h += `<button class="chap card ${d?'done':''}" ${u?'':'disabled'} onclick="chapter(${i})">
+      <span class="num">${d?'✓':(u?i+1:'🔒')}</span>
+      <span class="tx"><b>${i+1}. ${c.title}</b><small>${c.sub}${s && s.quiz ? ' · Test: %'+s.quiz : ''}</small></span></button>`;
+  });
+  h += `<button class="chap card" ${finalUnlocked()?'':'disabled'} onclick="finalIntro()"><span class="num">${finalUnlocked()?'🎖️':'🔒'}</span><span class="tx"><b>${CH.length+1}. Final Sınavı</b><small>Tüm konulardan zamanlı sınav</small></span></button>`;
+  go(h);
+}
+function chapter(i){
+  const c = CH[i], s = chState(c.id);
+  const qOk = s.quiz >= 80;
+  let h = topBar(`${i+1}. ${c.title}`, 'chapters()') + `<p class="dim">${c.sub}</p>
+  <div class="stack">
+    <button class="${!s.lesson?'pri':''}" onclick="lesson(${i},0)"><span class="ic">${s.lesson?'✅':'📖'}</span><span class="tx">1. Ders<small>${c.lessons.length} kısa ekran</small></span></button>
+    <button class="${s.lesson&&!qOk?'pri':''}" onclick="quiz(${i})"><span class="ic">${qOk?'✅':'📝'}</span><span class="tx">2. Test<small>${c.quiz.length} soru · %80 gerekli${s.quiz?' · En iyi: %'+s.quiz:''}</small></span></button>`;
+  c.scen.forEach((sc,k) => {
+    const st = s.stars[k];
+    h += `<button class="${qOk&&!s.scen[k]?'pri':''}" ${qOk||P.all?'':'disabled'} onclick="scenIntro(${i},${k})"><span class="ic">${s.scen[k]?'✅':(qOk||P.all?'🩺':'🔒')}</span><span class="tx">${3+k}. Senaryo: ${sc.title}<small>${qOk||P.all ? (st?'★'.repeat(st)+'☆'.repeat(3-st)+' (sınav modu)':(s.scen[k]?'Tamamlandı':'Öğrendiğini uygula')) : 'Testi geçince açılır'}</small></span></button>`;
+  });
+  h += `</div>`;
+  if (chDone(i) && i+1 < CH.length) h += `<div class="row" style="margin-top:14px"><button class="pri" onclick="chapter(${i+1})">Sonraki bölüm ›</button></div>`;
+  if (chDone(i) && i+1 === CH.length) h += `<div class="row" style="margin-top:14px"><button class="pri" onclick="finalIntro()">Final sınavına geç ›</button></div>`;
+  go(h);
+}
+
+/* ---------------- ders ---------------- */
+function lesson(i, k){
+  const c = CH[i], L = c.lessons[k], n = c.lessons.length;
+  let dots = ''; for (let j = 0; j < n; j++) dots += `<i class="${j<=k?'on':''}"></i>`;
+  go(topBar(`${i+1}. ${c.title}`, `chapter(${i})`) + `
+    <div class="dim" style="font-size:14px">Ders ${k+1} / ${n}</div><div class="step-dots">${dots}</div>
+    <div class="card lesson ${L.k||''}"><h3>${L.h}</h3><div class="body">${L.b}</div></div>
+    <div class="row">
+      <button ${k===0?'disabled':''} onclick="lesson(${i},${k-1})">‹ Geri</button>
+      <button class="pri" onclick="${k+1<n ? `lesson(${i},${k+1})` : `lessonDone(${i})`}">${k+1<n ? 'Geç ›' : 'Teste geç ›'}</button>
+    </div>`);
+}
+function lessonDone(i){ chState(CH[i].id).lesson = true; save(); quiz(i); }
+
+/* ---------------- test ---------------- */
+let Q = null;
+function quiz(i){ startQuiz(CH[i].quiz.map(x => x), {title:`${i+1}. ${CH[i].title} · Test`, back:`chapter(${i})`, done:r => quizEnd(i, r)}); }
+function startQuiz(list, opt){ Q = {list, i:0, right:0, first:true, opt, t:0}; quizQ(); }
+function quizQ(){
+  const q = Q.list[Q.i]; Q.first = true; Q.answered = false;
+  Q.order = shuffle(q.o.map((o,j) => j));
+  const ex = !tut();
+  go(topBar(Q.opt.title, Q.opt.back) + `
+    <div class="dim" style="font-size:14px">Soru ${Q.i+1} / ${Q.list.length}${ex?' · Sınav modu':''}</div>
+    <div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+    ${ex ? '<div class="tbar"><i id="tb" style="width:100%"></i></div>' : ''}
+    <div class="q">${q.q}</div>
+    <div class="opts">${Q.order.map(j => `<button class="opt" data-j="${j}" onclick="quizA(${j})">${q.o[j].l}</button>`).join('')}</div>`);
+  if (ex){
+    const lim = 30, t0 = Date.now();
+    timerId = setInterval(() => {
+      if (sheetOpen()) return;
+      const left = lim - (Date.now() - t0)/1000;
+      const tb = $('#tb'); if (tb) tb.style.width = Math.max(0, left/lim*100) + '%';
+      if (left <= 0){ stopTimer(); quizA(-1); }
+    }, 100);
+  }
+}
+function quizA(j){
+  if (Q.answered) return;
+  const q = Q.list[Q.i], ex = !tut();
+  const okIdx = q.o.findIndex(o => o.ok);
+  const btn = j >= 0 ? document.querySelector(`.opt[data-j="${j}"]`) : null;
+  if (j >= 0 && q.o[j].ok){
+    stopTimer(); Q.answered = true;
+    if (Q.first) Q.right++;
+    btn.classList.add('right');
+    sheet('', '✔ Doğru', q.o[j].w || '', Q.i+1 < Q.list.length ? 'Sonraki soru ›' : 'Sonucu gör', quizNext);
+    return;
+  }
+  Q.first = false;
+  logErr(Q.opt.title, q.q, q.o[okIdx].l, j >= 0 ? q.o[j].l : 'Süre doldu', q.o[okIdx].w || '');
+  if (ex){
+    stopTimer(); Q.answered = true;
+    if (btn) btn.classList.add('wrong');
+    document.querySelector(`.opt[data-j="${okIdx}"]`).classList.add('right');
+    const why = j >= 0 ? `<p><b>Neden olmadı?</b> ${q.o[j].w}</p>` : '<p><b>Süre doldu.</b></p>';
+    sheet('s-bad', '✖ Yanlış', `${why}<p><b>Doğrusu:</b> ${q.o[okIdx].l}. ${q.o[okIdx].w||''}</p>`, Q.i+1 < Q.list.length ? 'Sonraki soru ›' : 'Sonucu gör', quizNext);
+  } else {
+    btn.classList.add('wrong'); btn.disabled = true;
+    sheet('s-bad', 'Neden olmadı?', q.o[j].w, 'Tekrar dene', null);
+  }
+}
+function quizNext(){ Q.i++; if (Q.i < Q.list.length) quizQ(); else Q.opt.done(Math.round(Q.right / Q.list.length * 100)); }
+function quizEnd(i, pct){
+  const s = chState(CH[i].id); s.quiz = Math.max(s.quiz, pct); save();
+  const pass = pct >= 80;
+  go(topBar(`${i+1}. ${CH[i].title} · Test`, `chapter(${i})`) + `
+    <div class="card" style="text-align:center"><div style="font-size:48px;font-weight:800" class="${pass?'ok':'bad'}">%${pct}</div>
+    <p>${pass ? 'Geçtin! Şimdi öğrendiklerini bir yaralı üzerinde uygulama zamanı.' : 'Geçmek için %80 gerekiyor. Ders ekranlarına tekrar göz atıp yeniden dene; ilk denemede doğru bilinen sorular sayılır.'}</p></div>
+    <div class="stack">${pass ? `<button class="pri" onclick="scenIntro(${i},0)">🩺 Senaryoya geç</button>` : `<button class="pri" onclick="quiz(${i})">Testi tekrar çöz</button><button onclick="lesson(${i},0)">Dersi tekrar oku</button>`}
+    <button onclick="chapter(${i})">Bölüm sayfasına dön</button></div>`);
+}
+
+/* ---------------- vücut çizimi ---------------- */
+const SPOT = {
+  'bas':[50,13],'yuz':[50,20],'goz':[46,17],'boyun':[50,31],'sag-omuz':[36,38],'sol-omuz':[64,38],
+  'gogus-sag':[43,48],'gogus-sol':[57,48],'karin':[50,72],'pelvis':[50,90],'kasik-sag':[43,97],'kasik-sol':[57,97],
+  'sag-kol':[28,58],'sol-kol':[72,58],'sag-onkol':[23,86],'sol-onkol':[77,86],
+  'sag-uyluk':[42,122],'sol-uyluk':[58,122],'sag-baldir':[42,160],'sol-baldir':[58,160]
+};
+function bodySVG(marks){
+  let m = '';
+  (marks||[]).forEach(x => {
+    const p = SPOT[x.at]; if (!p) return;
+    const [cx,cy] = p;
+    if (x.k === 'kan') m += `<circle cx="${cx}" cy="${cy}" r="5" fill="#ef5b5b" stroke="#ffd0d0" stroke-width="1"/>`;
+    else if (x.k === 'tq') m += `<rect x="${cx-9}" y="${cy-12}" width="18" height="4" rx="1" fill="#111" stroke="#d9a93a" stroke-width="1"/>`;
+    else if (x.k === 'band') m += `<rect x="${cx-7}" y="${cy-5}" width="14" height="10" rx="2" fill="#f2f2f2" opacity=".9"/>`;
+    else if (x.k === 'muhur') m += `<circle cx="${cx}" cy="${cy}" r="6" fill="#5fb3d9" opacity=".85"/>`;
+    else if (x.k === 'yanik') m += `<circle cx="${cx}" cy="${cy}" r="9" fill="#e8b23a" opacity=".55"/>`;
+    else if (x.k === 'kirik') m += `<path d="M${cx-6} ${cy-4}l4 4-4 4M${cx+2} ${cy-4}l4 4-4 4" stroke="#e8b23a" stroke-width="2" fill="none"/>`;
+    else if (x.k === 'amp') m += `<rect x="${cx-8}" y="${cy-3}" width="16" height="30" fill="#0e1311"/><circle cx="${cx}" cy="${cy}" r="5" fill="#ef5b5b"/>`;
+  });
+  return `<svg viewBox="0 0 100 190" aria-label="Yaralının vücudu, yaralar işaretli">
+    <g fill="#33423b" stroke="#4d6158" stroke-width="1">
+    <circle cx="50" cy="16" r="10"/><rect x="45" y="25" width="10" height="8" rx="2"/>
+    <rect x="34" y="33" width="32" height="58" rx="9"/>
+    <rect x="23" y="35" width="11" height="40" rx="5" transform="rotate(8 28 35)"/><rect x="66" y="35" width="11" height="40" rx="5" transform="rotate(-8 72 35)"/>
+    <rect x="17" y="72" width="10" height="34" rx="5" transform="rotate(8 22 72)"/><rect x="73" y="72" width="10" height="34" rx="5" transform="rotate(-8 78 72)"/>
+    <rect x="36" y="88" width="13" height="52" rx="6"/><rect x="51" y="88" width="13" height="52" rx="6"/>
+    <rect x="37" y="138" width="11" height="44" rx="5"/><rect x="52" y="138" width="11" height="44" rx="5"/>
+    </g>${m}</svg>`;
+}
+
+/* ---------------- yaşam bulguları ---------------- */
+const VIT = [
+  ['kan','Kanama', v => v==='Yok'||v==='Kontrol altında' ? 'g' : (v==='Sızıntı'?'y':'r')],
+  ['nab','Radyal nabız', v => v==='Güçlü'||v==='Normal' ? 'g' : (v==='Zayıf'?'y':'r')],
+  ['bil','Bilinç (AVPU)', v => v.startsWith('A') ? 'g' : (v.startsWith('V')?'y':'r')],
+  ['sol','Solunum', v => v==='Normal' ? 'g' : (v==='Hızlı'?'y':'r')],
+  ['spo','SpO₂', v => v==='-' ? '' : (parseInt(v) >= 92 ? 'g' : (parseInt(v) >= 90 ? 'y' : 'r'))],
+  ['isi','Isı', v => v==='Korunuyor'||v==='Normal' ? 'g' : (v==='Üşüyor'?'y':'r')]
+];
+function vitHTML(v){
+  return '<div class="vit">' + VIT.filter(x => v[x[0]] !== undefined).map(([k,n,f]) => {
+    const val = String(v[k]); return `<div class="${f(val)}">${n}<b>${k==='spo'&&val!=='-'?'%'+val:val}</b></div>`;
+  }).join('') + '</div>';
+}
+
+/* ---------------- senaryo ---------------- */
+let R = null;
+function scenList(i){ return i === 'final' ? FIN.scen : CH[i].scen; }
+function scenIntro(i, k){
+  const sc = scenList(i)[k], ex = !tut();
+  go(topBar(sc.title, i==='final' ? 'home()' : `chapter(${i})`) + `
+    <div class="card"><div class="pt">${bodySVG(sc.marks)}<div>${vitHTML(sc.vit)}</div></div>
+    <div class="ctx">${sc.story}</div></div>
+    <div class="card ${ex?'lesson warn':''}" style="font-size:15px">${ex
+      ? '<b>Sınav modu.</b> Her adımın bir süresi var ve kanayan yaralının durumu zamanla kötüleşir. Yanlış seçimler yaralıya zaman kaybettirir.'
+      : '<b>Öğretici mod.</b> Rehber kutusu her adımda ne yapacağını anlatacak ve doğru seçeneği sarı çerçeveyle gösterecek.'}</div>
+    <div class="row"><button class="pri" onclick="scenStart('${i}',${k})">Başla ›</button></div>`);
+}
+function scenStart(i, k){
+  i = i === 'final' ? 'final' : +i;
+  const sc = scenList(i)[k];
+  R = {ci:i, k, sc, s:0, stage:0, life:100, mist:0, sim:sc.sim||0, t0:Date.now(),
+       vit:Object.assign({}, sc.vit), marks:(sc.marks||[]).map(x => Object.assign({}, x)),
+       drain:sc.drain||0, phase:sc.phase||'tfc', answered:false};
+  step();
+}
+function curStage(){ const st = R.sc.steps[R.s]; return st.t === 'drug' ? st.stages[R.stage] : st; }
+function fmtSim(m){ const h = Math.floor(m/60), mm = Math.round(m%60); return h ? `${h} sa ${mm} dk` : `${mm} dk`; }
+const PH = {cuf:['Ateş Altında Bakım',''], tfc:['Taktik Saha Bakımı','tfc'], tac:['Taktik Tahliye','tac']};
+function step(){
+  const st = R.sc.steps[R.s], ex = !tut();
+  if (st.phase) R.phase = st.phase;
+  const ph = PH[R.phase];
+  let head = `<div class="scbar"><span class="phase ${ph[1]}">${ph[0]}</span><span class="clock">⏱ Yaralanmadan beri: ${fmtSim(R.sim)}</span>
+    ${ex ? `<div class="life"><div class="lbl"><span>Durum</span><span id="lifeTx">${Math.ceil(R.life)}</span></div><div class="bar"><i id="lifeBar" style="width:${R.life}%;background:${lifeColor()}"></i></div></div>` : ''}</div>
+    <div class="card" style="padding:10px"><div class="pt">${bodySVG(R.marks)}<div>${vitHTML(R.vit)}</div></div></div>`;
+  const back = R.ci === 'final' ? 'home()' : `chapter(${R.ci})`;
+  if (st.t === 'info'){
+    go(topBar(R.sc.title, back) + head + `<div class="card lesson ${st.k||''}"><div class="body">${st.text}</div></div>
+      <div class="row"><button class="pri" onclick="infoNext()">${st.btn||'Devam ›'}</button></div>`);
+    return;
+  }
+  const cs = curStage();
+  R.answered = false; R.order = shuffle(cs.opts.map((o,j) => j));
+  const okIdx = cs.opts.findIndex(o => o.ok);
+  let stagebar = '';
+  if (st.t === 'drug'){
+    stagebar = '<div class="stagebar">' + st.stages.map((g,j) => `<span class="${j<R.stage?'done':(j===R.stage?'on':'')}">${j+1}. ${g.n}</span>`).join('') + '</div>';
+  }
+  const q = st.t === 'drug' ? (R.stage === 0 ? st.q : cs.q || st.q) : st.q;
+  const learn = st.t === 'drug' ? cs.learn : st.learn;
+  go(topBar(R.sc.title, back) + head +
+    (st.ctx ? `<div class="ctx">${st.ctx}</div>` : '') +
+    (tut() && learn ? `<div class="guide"><b class="t">Öğrenelim</b>${learn}<div class="row end" style="margin-top:8px"><button class="sm" onclick="scA(${okIdx})">Geç (benim yerime yap)</button></div></div>` : '') +
+    stagebar + `<div class="q">${q}</div>` +
+    (ex ? '<div class="tbar"><i id="tb" style="width:100%"></i></div>' : '') +
+    `<div class="opts">${R.order.map(j => `<button class="opt ${tut()&&j===okIdx?'hint':''}" data-j="${j}" onclick="scA(${j})">${cs.opts[j].l}</button>`).join('')}</div>`);
+  if (ex) runTimer(st.lim || 25);
+}
+function lifeColor(){ return R.life > 60 ? 'var(--ok)' : R.life > 30 ? 'var(--warn)' : 'var(--bad)'; }
+function runTimer(lim){
+  let last = Date.now(), left = lim;
+  timerId = setInterval(() => {
+    const now = Date.now(), dt = (now - last)/1000; last = now;
+    if (sheetOpen()) return;
+    left -= dt;
+    R.life -= R.drain * dt;
+    const tb = $('#tb'); if (tb) tb.style.width = Math.max(0, left/lim*100) + '%';
+    updLife();
+    if (R.life <= 0){ stopTimer(); return lost(); }
+    if (left <= 0){
+      stopTimer(); R.mist++; R.life -= 15; R.sim += 1; updLife();
+      if (R.life <= 0) return lost();
+      sheet('s-bad', '⏱ Süre doldu', 'Gerçek hayatta tereddüt eden her saniye yaralıya kan kaybettirir. Durum düştü. Doğru adımı seçmeye devam et.', 'Devam', () => runTimer(lim));
+    }
+  }, 100);
+}
+function updLife(){ const b = $('#lifeBar'), t = $('#lifeTx'); if (b){ b.style.width = Math.max(0,R.life)+'%'; b.style.background = lifeColor(); } if (t) t.textContent = Math.max(0, Math.ceil(R.life)); }
+function applyFx(fx){
+  if (!fx) return;
+  if (fx.v) Object.assign(R.vit, fx.v);
+  if (fx.add) fx.add.forEach(x => R.marks.push(Object.assign({}, x)));
+  if (fx.del) R.marks = R.marks.filter(x => !fx.del.some(d => d.at === x.at && d.k === x.k));
+  if (fx.drain !== undefined) R.drain = fx.drain;
+  if (fx.life) R.life = Math.min(100, R.life + fx.life);
+}
+function scA(j){
+  if (R.answered) return;
+  const st = R.sc.steps[R.s], cs = curStage(), o = cs.opts[j], ex = !tut();
+  const btn = document.querySelector(`.opt[data-j="${j}"]`);
+  if (o.ok){
+    R.answered = true; stopTimer();
+    if (btn) btn.classList.add('right');
+    if (st.t === 'drug' && R.stage < st.stages.length - 1){
+      sheet('', '✔ Doğru', o.w || '', 'Devam ›', () => { R.stage++; step(); });
+      return;
+    }
+    applyFx(st.fx); R.sim += st.cost || 0;
+    const msg = (o.w ? `<p>${o.w}</p>` : '') + (st.after ? `<p>${st.after}</p>` : '');
+    sheet('', '✔ Doğru', msg, 'Devam ›', nextStep);
+  } else {
+    R.mist++;
+    { const okO = cs.opts.find(x => x.ok); logErr(R.ci==='final' ? 'Final · '+R.sc.title : `${CH[R.ci].title} · ${R.sc.title}`, (st.ctx ? st.ctx+' ' : '') + (st.t==='drug' ? st.q+' ('+cs.n+')' : st.q), okO.l, o.l, o.w + ' ' + (okO.w||'')); }
+    if (btn){ btn.classList.add('wrong'); btn.disabled = true; }
+    if (ex){
+      R.life -= (st.pen || 12); R.sim += 1; updLife();
+      if (R.life <= 0){ stopTimer(); return lost(); }
+    }
+    sheet('s-bad', 'Neden olmadı?', o.w + (ex ? '<p class="dim" style="font-size:14px">Yaralı zaman kaybetti, durum düştü.</p>' : ''), 'Tekrar dene', null);
+  }
+}
+function infoNext(){ const st = R.sc.steps[R.s]; applyFx(st.fx); R.sim += st.cost || 0; nextStep(); }
+function nextStep(){ R.s++; R.stage = 0; if (R.s < R.sc.steps.length) step(); else won(); }
+function lost(){
+  closeSheet();
+  const back = R.ci === 'final' ? 'finalIntro()' : `chapter(${R.ci})`;
+  go(topBar(R.sc.title, back) + `<div class="card lesson warn" style="text-align:center"><div style="font-size:44px">✖</div><h3>Yaralı kaybedildi</h3>
+    <div class="body">Zaman ve hatalar yaralının kanamasını, solunumunu ya da dolaşımını kurtarılamaz hâle getirdi. Gerçekte de önlenebilir ölümlerin çoğu ilk dakikalarda olur.<br><br>Öğretici modda adımları tekrar çalışıp yeniden dene.</div></div>
+    <div class="stack"><button class="pri" onclick="${R.ci==='final' ? 'finalScen(FS.k)' : `scenStart('${R.ci}',${R.k})`}">Tekrar dene</button>
+    ${R.ci==='final' ? '' : `<button onclick="P.mode='ogr';save();scenStart('${R.ci}',${R.k})">Öğretici modda çalış</button>`}
+    <button onclick="${back}">Geri dön</button></div>`);
+  if (R.ci === 'final') FS.fail = true;
+}
+function won(){
+  const ex = !tut(), secs = Math.round((Date.now() - R.t0)/1000);
+  const stars = R.mist === 0 ? 3 : (R.mist <= 2 ? 2 : 1);
+  if (R.ci === 'final'){ FS.res.push({stars, mist:R.mist}); return finalScenDone(); }
+  const s = chState(CH[R.ci].id); s.scen[R.k] = true;
+  if (ex) s.stars[R.k] = Math.max(s.stars[R.k] || 0, stars);
+  save();
+  const more = R.k + 1 < CH[R.ci].scen.length;
+  go(topBar(R.sc.title, `chapter(${R.ci})`) + `<div class="card" style="text-align:center">
+    <div style="font-size:44px">✔</div><h3>Yaralı hayatta ve stabil</h3>
+    ${ex ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>` : ''}
+    <p>Hata: <b>${R.mist}</b> · Süre: <b>${Math.floor(secs/60)} dk ${secs%60} sn</b>${ex ? ` · Kalan durum: <b>${Math.max(0,Math.ceil(R.life))}</b>` : ''}</p>
+    ${R.sc.end ? `<p class="dim">${R.sc.end}</p>` : ''}
+    ${R.mist ? '<p class="dim" style="font-size:14px">Yanlışların açıklamalarıyla birlikte 📒 Hata defterine eklendi.</p>' : ''}
+    ${!ex ? '<p class="dim" style="font-size:14px">Hazır hissettiğinde öğretici modu kapatıp aynı senaryoyu zamanlı sınav olarak oyna.</p>' : ''}</div>
+    <div class="stack">${more ? `<button class="pri" onclick="scenIntro(${R.ci},${R.k+1})">Sonraki senaryo ›</button>` : ''}
+    <button class="${more?'':'pri'}" onclick="chapter(${R.ci})">Bölüm sayfasına dön</button>
+    <button onclick="scenStart('${R.ci}',${R.k})">Tekrar oyna</button></div>`);
+}
+
+/* ---------------- sıvı ve ilaç kartları ---------------- */
+function drugs(){
+  let h = topBar('Sıvı ve İlaç Kartları') + `<p class="dim">Karta dokun, ayrıntılar açılsın. Dozlar TCCC 1 Mayıs 2026 kılavuzundandır.</p>
+  <div class="row" style="margin-bottom:6px"><button class="pri" onclick="drugQuiz()">🎯 Doz testi (10 soru)</button></div>`;
+  let grp = '';
+  DRUGS.forEach((d,i) => {
+    if (d.g !== grp){ grp = d.g; h += `<h3 style="margin:18px 0 4px;font-size:15px;color:var(--accent)">${grp}</h3>`; }
+    h += `<div class="card drug" onclick="this.classList.toggle('open')" role="button" tabindex="0"><h3>${d.n}</h3><div class="dim" style="font-size:14px">${d.kisa}</div>
+      <div class="more"><dl class="kv"><dt>Ne işe yarar</dt><dd>${d.ne}</dd><dt>Ne zaman</dt><dd>${d.ne_zaman}</dd><dt>Doz / yol</dt><dd><b>${d.doz}</b></dd>${d.dikkat?`<dt>Dikkat</dt><dd>${d.dikkat}</dd>`:''}</dl></div></div>`;
+  });
+  go(h);
+}
+function drugQuiz(){
+  const pool = shuffle(DRUGS.flatMap(d => d.qs || [])).slice(0, 10);
+  startQuiz(pool, {title:'Doz testi', back:'drugs()', done:pct => {
+    go(topBar('Doz testi', 'drugs()') + `<div class="card" style="text-align:center"><div style="font-size:48px;font-weight:800" class="${pct>=80?'ok':'bad'}">%${pct}</div><p>${pct>=80?'Harika, dozlar oturmuş.':'Kartları tekrar gözden geçir ve yeniden dene.'}</p></div>
+    <div class="stack"><button class="pri" onclick="drugQuiz()">Yeni 10 soru</button><button onclick="drugs()">Kartlara dön</button></div>`);
+  }});
+}
+
+/* ---------------- final sınavı ---------------- */
+let FS = null;
+function finalIntro(){
+  if (!finalUnlocked()){ sheet('s-warn', 'Henüz kilitli', 'Final sınavı tüm bölümler tamamlanınca açılır.', 'Tamam', null); return; }
+  go(topBar('Final Sınavı') + `<div class="card"><p>Final sınavı her zaman <b>sınav modunda</b> oynanır:</p><ul>
+    <li><b>Bölüm A:</b> tüm konulardan ve dozlardan ${FIN.nq} soru, her soru 30 saniye.</li>
+    <li><b>Bölüm B:</b> ${FIN.scen.length} zamanlı yaralı senaryosu.</li></ul>
+    <p>Geçmek için soruların en az %80'ini bilmen ve tüm yaralıları hayatta tutman gerekir.</p></div>
+    <div class="card"><label for="nm" class="dim" style="font-size:14px">Sertifikada görünecek adın</label><input id="nm" value="${P.name||''}" placeholder="Ad Soyad" autocomplete="name"></div>
+    <div class="row"><button class="pri" onclick="finalStart()">Sınavı başlat ›</button></div>`);
+}
+function finalStart(){
+  const nm = ($('#nm').value || '').trim(); P.name = nm; save();
+  forceExam = true;
+  FS = {score:0, res:[], k:0, fail:false};
+  const pool = shuffle(CH.flatMap(c => c.quiz).concat(DRUGS.flatMap(d => d.qs || []))).slice(0, FIN.nq);
+  startQuiz(pool, {title:'Final · Bölüm A', back:'home()', done:pct => {
+    FS.score = pct;
+    go(topBar('Final · Bölüm A', 'home()') + `<div class="card" style="text-align:center"><div style="font-size:48px;font-weight:800" class="${pct>=80?'ok':'bad'}">%${pct}</div>
+      <p>${pct>=80 ? 'Bölüm A geçildi. Şimdi yaralılar seni bekliyor.' : 'Bölüm A için %80 gerekiyordu. Bölümleri tekrar edip yeniden dene.'}</p></div>
+      <div class="stack">${pct>=80 ? '<button class="pri" onclick="finalScen(0)">Bölüm B: Senaryolar ›</button>' : '<button class="pri" onclick="finalIntro()">Yeniden dene</button>'}<button onclick="home()">Ana ekran</button></div>`);
+  }});
+}
+function finalScen(k){ forceExam = true; FS.k = k; scenIntro('final', k); }
+function finalScenDone(){
+  FS.k++;
+  if (FS.k < FIN.scen.length){
+    go(topBar('Final · Bölüm B', 'home()') + `<div class="card" style="text-align:center"><div style="font-size:44px">✔</div><h3>Yaralı hayatta</h3><p>Senaryo ${FS.k} / ${FIN.scen.length} tamamlandı.</p></div>
+      <div class="row"><button class="pri" onclick="finalScen(${FS.k})">Sonraki yaralı ›</button></div>`);
+    return;
+  }
+  const d = new Date(), date = d.toLocaleDateString('tr-TR');
+  P.final = {score:FS.score, date}; save();
+  forceExam = false;
+  go(topBar('Final Sınavı', 'home()') + `<div class="cert"><div style="font-size:40px">🎖️</div><h2>Eğitim Tamamlandı</h2>
+    <p style="font-size:20px;font-weight:700">${P.name || 'Kursiyer'}</p>
+    <p>Altın Dakikalar TCCC eğitimini (CoTCCC 1 Mayıs 2026 kılavuzu) tamamladı.</p>
+    <p>Bölüm A: <b>%${FS.score}</b> · Bölüm B: <b>${FIN.scen.length}/${FIN.scen.length}</b> yaralı hayatta</p>
+    <p class="dim">${date}</p></div>
+    <p class="foot">Bu belge oyun içi bir başarı göstergesidir; resmî sertifika değildir. Ekran görüntüsü alarak eğitmenine gösterebilirsin.</p>
+    <div class="row"><button class="pri" onclick="home()">Ana ekran</button></div>`);
+}
+
+window.addEventListener('keydown', e => { if (e.key === 'Enter' && sheetOpen()){ e.preventDefault(); $('#sheetBtn').click(); } });
+
+/* ---------------- hata defteri ---------------- */
+function logErr(topic, q, right, picked, why){
+  const strip = t => String(t).replace(/<[^>]+>/g, '');
+  q = strip(q); const e = P.err.find(x => x.q === q && x.topic === topic);
+  if (e){ e.n++; e.picked = strip(picked); e.d = Date.now(); }
+  else P.err.unshift({topic, q, right:strip(right), picked:strip(picked), why:strip(why), n:1, d:Date.now()});
+  if (P.err.length > 120) P.err.length = 120;
+  save();
+}
+function errs(){
+  let h = topBar('Hata defterim');
+  if (!P.err.length){ go(h + '<div class="card">Henüz kayıtlı hatan yok. Testlerde ve senaryolarda yaptığın yanlışlar açıklamalarıyla birlikte burada toplanır, böylece hangi konuları tekrar etmen gerektiğini görürsün.</div>'); return; }
+  const by = {};
+  P.err.forEach(e => { const t = e.topic.split(' · ')[0]; (by[t] = by[t] || []).push(e); });
+  h += `<p class="dim">En çok yanıldığın konular üstte. Her kartta doğru cevap ve nedeni var.</p>`;
+  Object.keys(by).sort((a,b) => by[b].reduce((s,e)=>s+e.n,0) - by[a].reduce((s,e)=>s+e.n,0)).forEach(t => {
+    const n = by[t].reduce((s,e) => s+e.n, 0);
+    h += `<h3 style="margin:16px 0 4px;font-size:16px;color:var(--accent)">${t} <span class="dim" style="font-size:13px">(${n} hata)</span></h3>`;
+    by[t].forEach(e => {
+      h += `<div class="card" style="font-size:15px"><b>${e.q}</b>${e.n>1?` <span class="bad">×${e.n}</span>`:''}
+        <p class="bad" style="margin:.4em 0 0">Senin seçimin: ${e.picked}</p><p class="ok" style="margin:.2em 0">Doğrusu: ${e.right}</p><p class="dim" style="margin:.2em 0">${e.why}</p></div>`;
+    });
+  });
+  h += `<div class="row"><button class="ghost" onclick="if(this.dataset.s){P.err=[];save();errs()}else{this.dataset.s=1;this.textContent='Emin misin? Tekrar bas'}">Defteri temizle</button></div>`;
+  go(h);
+}
+
+/* ---------------- sözlük ---------------- */
+let GRX = null;
+function gloss(root){
+  if (!root || typeof GLOSS === 'undefined') return;
+  if (!GRX){
+    const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const keys = Object.keys(GLOSS).sort((a,b) => b.length - a.length);
+    const caps = keys.filter(k => k === k.toLocaleUpperCase('tr'));
+    const low = keys.filter(k => k !== k.toLocaleUpperCase('tr'));
+    GRX = {
+      caps: new RegExp('(?<![\\p{L}\\p{N}])(' + caps.map(esc).join('|') + ')(?![\\p{L}])', 'gu'),
+      low: new RegExp('(?<![\\p{L}\\p{N}])(' + low.map(esc).join('|') + ')', 'giu'),
+      map: Object.fromEntries(keys.map(k => [k.toLocaleLowerCase('tr'), k]))
+    };
+  }
+  const used = new Set();
+  [GRX.caps, GRX.low].forEach(rx => wrapPass(root, rx, used));
+}
+function wrapPass(root, rx, used){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => {
+    const p = n.parentElement; if (!p) return NodeFilter.FILTER_REJECT;
+    if (p.closest('button,.term,h1,h2,.top,svg,input,.nogloss')) return NodeFilter.FILTER_REJECT;
+    if (!p.closest('.body,.ctx,.guide,.q,.more,.card p,.card li')) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; }});
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const t = n.nodeValue; rx.lastIndex = 0; let m, last = 0, frag = null;
+    while ((m = rx.exec(t))){
+      const key = GRX.map[m[1].toLocaleLowerCase('tr')] || m[1];
+      if (!GLOSS[key] || used.has(key)) continue; used.add(key);
+      frag = frag || document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      const sp = document.createElement('span'); sp.className = 'term'; sp.textContent = m[1]; sp.dataset.t = key;
+      sp.tabIndex = 0; sp.setAttribute('role','button');
+      frag.appendChild(sp); last = m.index + m[1].length;
+    }
+    if (frag){ frag.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(frag, n); }
+  });
+}
+function showTerm(k){
+  hideTerm();
+  const d = document.createElement('div'); d.id = 'tip'; d.className = 'tip';
+  d.innerHTML = `<b>${k}</b><div>${GLOSS[k]}</div><div class="dim" style="font-size:12.5px;margin-top:6px">Kapatmak için dokun</div>`;
+  document.body.appendChild(d);
+}
+function hideTerm(){ const t = $('#tip'); if (t) t.remove(); }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.term');
+  if (t){ e.stopPropagation(); e.preventDefault(); showTerm(t.dataset.t); return; }
+  if ($('#tip')) hideTerm();
+}, true);
+document.addEventListener('keydown', e => { const t = document.activeElement; if (e.key === 'Enter' && t && t.classList && t.classList.contains('term')) showTerm(t.dataset.t); });
+function glossary(){
+  let h = topBar('Sözlük') + '<p class="dim">Metinlerde altı noktalı çizgili kelimelere dokunarak da bu açıklamaları görebilirsin.</p>';
+  Object.keys(GLOSS).sort((a,b) => a.localeCompare(b,'tr')).forEach(k => { h += `<div class="card nogloss" style="font-size:15px"><b>${k}</b><br>${GLOSS[k]}</div>`; });
+  go(h);
+}
+
+/* ---------------- açılış uyarısı ---------------- */
+function warnGate(){
+  let ok = false; try { ok = sessionStorage.getItem('tccc_uyari') === '1'; } catch(e){}
+  if (ok) return home();
+  go(`<div class="hero"><svg class="cross" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d2622" stroke="#d9a93a" stroke-width="3"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#ef5b5b"/></svg><h1>Altın Dakikalar</h1><p>Başlamadan önce lütfen oku</p><p class="maker">Hazırlayan: Berat Hayta</p></div>
+  <div class="card lesson warn"><h3>⚠️ Önemli uyarı</h3><div class="body nogloss"><ul>
+    <li>Bu oyun bir <b>eğitim simülasyonudur</b>. Uygulamalı TCCC eğitiminin, eğitmenin ve sağlık personelinin yerini <b>tutmaz</b>.</li>
+    <li>Oyundaki <b>ilaçlar, dozlar, damar yolu ve iğne uygulamaları</b> yalnızca bu konuda eğitim almış ve <b>yetkilendirilmiş kişiler</b> içindir. Eğitimin yoksa bunları gerçek bir yaralıya uygulama.</li>
+    <li>Turnike, yara doldurma gibi el becerileri mutlaka gerçek malzemeyle, eğitmen gözetiminde pratik edilmelidir.</li>
+    <li>İçerik CoTCCC 1 Mayıs 2026 kılavuzuna dayanır. Kılavuz değişebilir; her zaman birliğinin güncel protokolünü esas al.</li>
+    <li>Gerçek bir acil durumda önce kendi güvenliğini sağla ve <b>112</b>'yi ara ya da birliğinin sağlık ekibine haber ver.</li>
+  </ul></div></div>
+  <div class="row"><button class="pri" onclick="try{sessionStorage.setItem('tccc_uyari','1')}catch(e){};home()">Okudum, anladım</button></div>`);
+}
+
+warnGate();
+</script><script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body></html>
