@@ -124,6 +124,7 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 .maker{margin:6px 0 0;color:var(--accent);font-weight:600;letter-spacing:.3px}
 .thanks{border-color:var(--accent);background:linear-gradient(180deg,#221d10,var(--panel))}.thanks h3{margin:0 0 6px;color:var(--accent)}.thanks p{margin:6px 0}
 .thanks .ithaf{margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);font-style:italic}
+.thanks{text-align:center;padding:22px 18px}.thanks h2{margin:0 0 12px;color:var(--accent);font-size:28px;letter-spacing:.5px}.thanks p{margin:6px 0;font-size:19px;line-height:1.45}.thanks .ithaf{font-size:22px;font-weight:700;color:var(--accent);font-style:normal;border:0;margin:10px 0 0;padding:0}.thanks .altin{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-style:italic;font-size:20px}.thanks .imza{font-size:16px;color:var(--dim);margin-top:10px}
 </style></head>
 <body><main id="app"></main>
 <noscript>Bu oyun için JavaScript gereklidir.</noscript>
@@ -2095,7 +2096,14 @@ function warnGate(){
   let ok = false; try { ok = sessionStorage.getItem('tccc_uyari') === '1'; } catch(e){}
   if (ok) return home();
   go(`<div class="hero"><svg class="cross" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d2622" stroke="#d9a93a" stroke-width="3"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#ef5b5b"/></svg><h1>Altın Dakikalar</h1><p>Başlamadan önce lütfen oku</p><p class="maker">Hazırlayan: Berat Hayta</p></div>
-  <div class="card thanks"><h3>🇹🇷 Teşekkür</h3><p>Bu oyun; tüm <b>muharip sıhhiyelerimize</b> ve sahada, soğukta, sıcakta, gece gündüz <b>görevinin başında olan herkese</b> teşekkür olarak hazırlandı.</p><p>Emeğiniz, cesaretiniz ve fedakârlığınız için minnettarız.</p><p class="ithaf">Hocam <b>Hakan Çalışkan</b>’a ve hayat kurtarmak için hayatını tehlikeye atan herkese ithaf olunur.</p></div>
+  <div class="card thanks"><h2>İthaf</h2>
+<p>Hocam <b>Hakan Çalışkan</b>’a,</p>
+<p>yaralı bir silah arkadaşına ulaşmak için ateşin altına koşan tüm <b>muharip sıhhiyelerimize</b>,</p>
+<p>dondurucu soğukta, kavurucu sıcakta, gece gündüz <b>görevinin başında</b> bekleyenlere</p>
+<p>ve bir hayat kurtarmak için <b>kendi hayatını ortaya koyan</b> herkese</p>
+<p class="ithaf">ithaf olunur.</p>
+<p class="altin">Sizin verdiğiniz altın dakikalar,<br>başkalarına bir ömür oldu.</p>
+<p class="imza">Berat Hayta</p></div>
   <div class="card lesson warn"><h3>⚠️ Önemli uyarı</h3><div class="body nogloss"><ul>
     <li>Bu oyun bir <b>eğitim simülasyonudur</b>. Uygulamalı TCCC eğitiminin, eğitmenin ve sağlık personelinin yerini <b>tutmaz</b>.</li>
     <li>Oyundaki <b>ilaçlar, dozlar, damar yolu ve iğne uygulamaları</b> yalnızca bu konuda eğitim almış ve <b>yetkilendirilmiş kişiler</b> içindir. Eğitimin yoksa bunları gerçek bir yaralıya uygulama.</li>
