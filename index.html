@@ -121,10 +121,55 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 .term{border-bottom:2px dotted var(--accent2);cursor:help}
 .tip{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:#132029;border:1px solid #2d5a73;border-radius:14px;padding:14px;z-index:40;font-size:15.5px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .tip b{color:var(--accent2);display:block;margin-bottom:4px;font-size:16.5px}
+
 .maker{margin:6px 0 0;color:var(--accent);font-weight:600;letter-spacing:.3px}
 .thanks{border-color:var(--accent);background:linear-gradient(180deg,#221d10,var(--panel))}.thanks h3{margin:0 0 6px;color:var(--accent)}.thanks p{margin:6px 0}
+
 .thanks .ithaf{margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);font-style:italic}
+
 .thanks{text-align:center;padding:22px 18px}.thanks h2{margin:0 0 12px;color:var(--accent);font-size:28px;letter-spacing:.5px}.thanks p{margin:6px 0;font-size:19px;line-height:1.45}.thanks .ithaf{font-size:22px;font-weight:700;color:var(--accent);font-style:normal;border:0;margin:10px 0 0;padding:0}.thanks .altin{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-style:italic;font-size:20px}.thanks .imza{font-size:16px;color:var(--dim);margin-top:10px}
+
+/* ---- yaralı kartı ---- */
+.ck-note h3{font-size:16px;margin-bottom:6px}
+.ck-log{font-size:14.5px;padding-left:1.1em;margin-top:8px}
+.ck-hint{font-size:13px;color:#6b5a2e;margin-top:4px}
+.tcard{background:#efe6cf;color:#1f1d16;border-radius:14px;padding:0 12px 14px;margin:12px 0;border:2px solid #b49a55;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tc-head{margin:0 -12px 10px;padding:10px 14px;background:#2f4a3a;color:#f3e7c4;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:4px dashed #b49a55}
+.tc-head span{font-weight:800;letter-spacing:.12em;font-size:17px}
+.tc-head small{font-size:11.5px;opacity:.8}
+.tc-sec{padding:10px 0;border-bottom:1px solid #cdbd92}
+.tc-sec:last-of-type{border-bottom:0}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.tc-span{grid-column:1/-1}
+.tcard label,.tc-lb{display:block;font-size:12.5px;font-weight:700;color:#4a4330;text-transform:uppercase;letter-spacing:.04em}
+.tcard input,.tcard select{font:inherit;font-size:16px;color:#1f1d16;background:#fffaf0;border:1px solid #a99868;border-radius:8px;padding:8px;width:100%;margin-top:3px;min-height:40px;text-transform:none;letter-spacing:0;font-weight:400}
+.tcard button{background:#fffaf0;border-color:#a99868;color:#1f1d16;min-height:40px;padding:6px 10px}
+.tcard button.pri{background:#2f4a3a;border-color:#2f4a3a;color:#f3e7c4}
+.seg{display:flex;gap:6px;margin-top:3px}
+.seg button{flex:1;text-align:center;font-size:15px}
+.seg button.on{background:#2f4a3a;color:#f3e7c4;border-color:#2f4a3a;font-weight:700}
+.pri3 button{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:6px 4px}
+.pri3 button small{font-size:10.5px;opacity:.85;font-weight:400}
+.pri3 .p-r.on{background:#b3261e;border-color:#b3261e;color:#fff}
+.pri3 .p-y.on{background:#c9921a;border-color:#c9921a;color:#1f1d16}
+.pri3 .p-g.on{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{font-size:14px;min-height:36px;padding:4px 10px;border-radius:99px}
+.chips button.on{background:#2f4a3a;color:#f3e7c4;border-color:#2f4a3a}
+.tc-body svg{display:block;width:230px;max-width:80%;margin:6px auto}
+.tc-body .sd{font-size:7px;font-weight:700;fill:#6b5a2e}
+.tc-body .zn{cursor:pointer}
+.tc-body .zn circle{fill:rgba(255,255,255,.01);stroke:#8a7d60;stroke-width:.6;stroke-dasharray:1.5 1.5}
+.tc-body .zn path{stroke:none;stroke-width:2.4;stroke-linecap:round}
+.tc-body .zn.on circle{fill:rgba(179,38,30,.18);stroke:#b3261e;stroke-dasharray:none}
+.tc-body .zn.on path{stroke:#b3261e}
+.tcard table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.tcard th{font-size:11.5px;text-transform:uppercase;color:#4a4330;text-align:left;padding:2px 4px}
+.tcard td{padding:3px 4px;border-top:1px solid #d9cba4;vertical-align:middle}
+.tcard td:first-child{font-weight:600;white-space:nowrap;font-size:13.5px}
+.tcard td input,.tcard td select{margin:0;padding:6px;font-size:15px;min-height:36px}
+.tc-tq td:nth-child(2){width:52%}
+.tcard .err{outline:2px solid #b3261e;outline-offset:3px;border-radius:8px}
 </style></head>
 <body><main id="app"></main>
 <noscript>Bu oyun için JavaScript gereklidir.</noscript>
@@ -722,8 +767,9 @@ scen:[{title:'Er Can’ın bacağı', phase:'tfc', drain:0.9,
       Y('Kalıcı kalemle turnikenin üzerine ve yaralı kartına (DD 1380)','Doğru. Takan, yeniden uygulayan ve çıkaran saatler kaydedilir.'),
       N('Aklımda tutarım','Bakım devredildiğinde bilgi kaybolur.'),
       N('Yazmaya gerek yok','Turnike süresi uzuv ve yaşam için kritik bilgidir.'),
-      N('Kurşun kalemle koluna','Silinebilir; kalıcı kalem ve kart kullanılır.')], {learn:'Tüm turnikeleri açıkta bırak; saatini turnikeye ve yaralı kartına kalıcı kalemle yaz.'})
-  ], end:'Kan taraması, kavşak için gazlı bez ve 3 dakika bası, önce yeni sonra eski turnike, saat kaydı.'}]
+      N('Kurşun kalemle koluna','Silinebilir; kalıcı kalem ve kart kullanılır.')], {learn:'Tüm turnikeleri açıkta bırak; saatini turnikeye ve yaralı kartına kalıcı kalemle yaz.'}),
+    {t:'card', id:'can'}
+  ], end:'Kan taraması, kavşak için gazlı bez ve 3 dakika bası, önce yeni sonra eski turnike, saat kaydı ve eksiksiz yaralı kartı.'}]
 });
 
 /* ---------- 5. A ve R ---------- */
@@ -1144,7 +1190,8 @@ scen:[
         Y('Sefadroksil','Doğru.'), N('Seftriakson','Ağızdan alamayanlar için.'), N('Moksifloksasin','2026’da çıkarıldı.'), N('Meloksikam','Ağrı kesici.')]),
       G('Yol','Yutabiliyor: ağızdan.', [Y('Ağızdan','Doğru.'), N('IV','Gerek yok; yutabiliyor.'), N('IM','Gerek yok.'), N('IO','Gerek yok.')], 'Hangi yolla?'),
       G('Doz','1 g, günde bir.', [Y('1 g, günde bir','Doğru.'), N('500 mg, 6 saatte bir','Bu sefaleksin dozu.'), N('2 g, günde bir','Bu seftriakson dozu.'), N('100 mg','Yetersiz.')], 'Kaç doz?')
-    ], {after:'Tüm açık muharebe yaralarında antibiyotik önerilir.'})
+    ], {after:'Tüm açık muharebe yaralarında antibiyotik önerilir.'}),
+    {t:'card', id:'selin'}
   ], end:'Görev yapabilen: CWMP + ağızdan antibiyotik. Silahını bırakmaz.'},
  {title:'Ozan’ın kırık bacağı', phase:'tfc', drain:0.2,
   story:'<b>Çavuş Ozan</b>’ın sol uyluğunda açık kırık var; kemik yaradan görünüyor. Kanama gazlı bez ve bandajla kontrol altında, şokta değil. Ağrıdan kıvranıyor, yürüyemiyor, görev yapamaz durumda.',
@@ -1188,7 +1235,8 @@ scen:[
       Y('Atellerim ve sonra ayakta nabzı kontrol ederim','Doğru.'),
       N('Kemiği zorla yerine iterim','Sahada yapılmaz; damar ve sinir zedelenir.'),
       N('Hiçbir şey','Atel ağrıyı ve hasarı azaltır.'),
-      N('Turnike takarım','Kanama kontrol altında; turnike gereksiz.')], {learn:'Kırıkları atelle ve nabızları tekrar kontrol et.', fx:{drain:0}})
+      N('Turnike takarım','Kanama kontrol altında; turnike gereksiz.')], {learn:'Kırıkları atelle ve nabızları tekrar kontrol et.', fx:{drain:0}}),
+    {t:'card', id:'ozan'}
   ], end:'Görev yapamayan: AVPU kaydı → ketamin → silahsızlandır → ondansetron → antibiyotik → atel.'}
 ]});
 
@@ -1196,6 +1244,7 @@ scen:[
 CH.push({id:'tahliye', title:'Kart, iletişim ve tahliye', sub:'DD 1380, MIST, 9 satır, pnömatik turnike, devir',
 lessons:[
   L('Yaralı kartı (DD 1380)','Yaptığın her şey kaydedilmezse sonraki bakım seviyesi bilemez. Kart kalıcı kalemle doldurulur ve yaralının üzerine (bilek, kemer halkası) takılır. Başlıca bölümler:<ul><li>Kimlik, tarih ve saat, birlik, alerji</li><li>Yaralanma mekanizması (patlayıcı, kurşun, yanık…) ve vücut şemasında yaralar</li><li><b>Turnikeler:</b> yeri ve <b>uygulama saati</b> (yeniden uygulama, rotasyon, çıkarma saatleri de)</li><li><b>Yaşam bulguları</b> zaman sırasıyla: nabız, solunum, SpO₂, <b>AVPU</b>, ağrı</li><li><b>Tedaviler (MARCH):</b> pansuman türü, hava yolu, göğüs bandı, iğne dekompresyonu, sıvı ve kan (adı, hacmi, yolu, saati)</li><li><b>İlaçlar:</b> adı, dozu, yolu, saati (ağrı kesici, antibiyotik, TXA…)</li><li>Diğer: göz kalkanı, atel, hipotermi önlemi; notlar; uygulayan kişi</li></ul>'),
+  L('Kartta tahliye önceliği','Kartın en üstündeki öncelik, tahliye ekibine bu yaralıyı <b>ne kadar hızlı</b> götürmesi gerektiğini söyler:<ul><li><b>Acil:</b> hayat, uzuv veya göz tehdidi; turnikeli uzuv, şok, solunum sorunu, büyük ampütasyon. En kısa sürede (hedef 1 saat).</li><li><b>Öncelikli:</b> şu an stabil ama cerrahi gerekir ya da kötüleşebilir (örn. şoksuz açık kırık). 4 saat içinde.</li><li><b>Rutin:</b> stabil, hafif yaralı. 24 saat içinde.</li></ul>Turnike saati de kartın en kritik bilgisidir: 2 saat ve 6 saat kuralları bu saate göre işler. Alerji yoksa alan boş bırakılmaz, <b>“Yok”</b> yazılır.<br><br>Ana menüdeki <b>🏷️ Yaralı Kartı</b> bölümünde kart doldurmayı ayrıca çalışabilirsin.', 'warn'),
   L('İletişim','<ul><li><b>Yaralıyla:</b> konuş, cesaret ver, ne yaptığını açıkla.</li><li><b>Komutayla:</b> en kısa sürede yaralının durumunu ve tahliye ihtiyacını bildir.</li><li><b>Tahliye sistemiyle:</b> tahliyeyi iste; mekanizma, yaralanmalar, bulgular ve tedavileri bildir.</li></ul>'),
   L('MIST devir raporu','Yaralıyı tahliye ekibine kısa ve net teslim etmek için:<ul><li><b>M – Mekanizma:</b> nasıl yaralandı? (örn. patlayıcı, 08:40)</li><li><b>I – Yaralanmalar:</b> neler var? (sağ bacak diz altı ampütasyon)</li><li><b>S – Bulgular:</b> yaşam bulguları ve değişimi (nabız, solunum, SpO₂, AVPU)</li><li><b>T – Tedavi:</b> ne yapıldı, saatleriyle (turnike 08:42, TXA 2 g 09:05, tam kan 1 ünite)</li></ul>MIST, yaralının durumu ve müdahaleler değiştikçe güncellenir.'),
   L('9 satırlık tahliye isteği','Tahliye aracını çağırmak için telsizle verilen standart liste. <b>İlk 5 satır</b> araç kalkışı için yeterlidir.<ol><li><b>Alım noktasının yeri</b> (koordinat)</li><li><b>Telsiz frekansı</b> ve çağrı işareti</li><li><b>Önceliğe göre yaralı sayısı:</b> A acil, B acil-cerrahi, C öncelikli (4 saat içinde), D rutin (24 saat içinde), E kolaylık</li><li><b>Özel ekipman:</b> A yok, B vinç, C kurtarma ekipmanı, D solunum cihazı</li><li><b>Türüne göre yaralı sayısı:</b> L sedyeli, A yürüyebilen</li><li><b>Alım noktası güvenliği:</b> N düşman yok, P olası düşman, E düşman var (dikkatli yaklaş), X düşman var (silahlı refakat gerekli)</li><li><b>Alım noktası işaretleme:</b> A panel, B piroteknik, C duman, D yok, E diğer</li><li><b>Yaralının uyruğu ve statüsü</b></li><li><b>KBRN kirlenmesi</b></li></ol>'),
@@ -1256,6 +1305,7 @@ scen:[{title:'Tahliye noktası', phase:'tfc', drain:0,
       N('"İlaç verildi"','Hangi ilaç, ne kadar, ne zaman bilinmez.'),
       N('TXA – 09:05','Doz ve yol eksik.'),
       N('Yazmaya gerek yok, söylerim','Sözlü bilgi kaybolabilir; kart yaralıyla gider.')], {learn:'Her ilaç için: adı, dozu, yolu, saati.'}),
+    {t:'card', id:'burak'},
     S('Komutaya 9 satırlık tahliye isteğini geçiyorsun. Satır 3 (öncelik) için Burak hangi kategori?', [
       Y('A – Acil (büyük ampütasyon, kan aldı, cerrahi gerekiyor)','Doğru. Hayat ve uzuv için en kısa sürede.'),
       N('D – Rutin','24 saat beklemez.'),
@@ -1617,6 +1667,7 @@ function home(){
     <button class="pri" onclick="chapters()"><span class="ic">📘</span><span class="tx">Bölümler<small style="color:#3a2e0c">${n} / ${CH.length} bölüm tamamlandı</small></span></button>
     <button onclick="drugs()"><span class="ic">💉</span><span class="tx">Sıvı ve İlaç Kartları<small>Ne işe yarar, ne zaman, kaç doz</small></span></button>
     <button onclick="finalIntro()"><span class="ic">${finalUnlocked()?'🎖️':'🔒'}</span><span class="tx">Final Sınavı<small>${P.final ? 'Geçildi: %'+P.final.score+' · '+P.final.date : (finalUnlocked() ? 'Hazırsın, zamanlı sınav' : 'Tüm bölümleri bitirince açılır')}</small></span></button>
+    <button onclick="cardMenu()"><span class="ic">🏷️</span><span class="tx">Yaralı Kartı<small>Tedavi sonunda kartı doldurmayı çalış</small></span></button>
     <button onclick="errs()"><span class="ic">📒</span><span class="tx">Hata defterim<small>${P.err.length ? P.err.length+' konu tekrar bekliyor' : 'Yanlışların burada toplanır'}</small></span></button>
     <button onclick="glossary()"><span class="ic">🔤</span><span class="tx">Sözlük<small>Terimlerin kısa açıklamaları</small></span></button>
     <button onclick="help()"><span class="ic">❓</span><span class="tx">Nasıl oynanır?</span></button>
@@ -1835,6 +1886,7 @@ function step(){
     ${ex ? `<div class="life"><div class="lbl"><span>Durum</span><span id="lifeTx">${Math.ceil(R.life)}</span></div><div class="bar"><i id="lifeBar" style="width:${R.life}%;background:${lifeColor()}"></i></div></div>` : ''}</div>
     <div class="card" style="padding:10px"><div class="pt">${bodySVG(R.marks)}<div>${vitHTML(R.vit)}</div></div></div>`;
   const back = R.ci === 'final' ? 'home()' : `chapter(${R.ci})`;
+  if (st.t === 'card'){ cardStep(st, head, back); return; }
   if (st.t === 'info'){
     go(topBar(R.sc.title, back) + head + `<div class="card lesson ${st.k||''}"><div class="body">${st.text}</div></div>
       <div class="row"><button class="pri" onclick="infoNext()">${st.btn||'Devam ›'}</button></div>`);
@@ -2111,6 +2163,217 @@ function warnGate(){
     <li>Gerçek bir acil durumda önce kendi güvenliğini sağla ve <b>112</b>'yi ara ya da birliğinin sağlık ekibine haber ver.</li>
   </ul></div></div>
   <div class="row"><button class="pri" onclick="try{sessionStorage.setItem('tccc_uyari','1')}catch(e){};home()">Okudum, anladım</button></div>`);
+}
+
+/* ================= Yaralı kartı (TCCC kartı) ================= */
+const CARD_MECH = ['Topçu','Künt','Yanık','Düşme','El bombası','Kurşun yarası','EYP','Mayın','Trafik kazası','RPG','Diğer'];
+const CARD_LIMB = [['sag-kol','Sağ kol'],['sol-kol','Sol kol'],['sag-bacak','Sağ bacak'],['sol-bacak','Sol bacak']];
+const CARD_TQT = ['—','Uzuv (CAT vb.)','Pnömatik','Kavşak'];
+const CARD_ZONE = {
+  'bas':['Baş',50,13],'boyun':['Boyun',50,30],'sag-omuz':['Sağ omuz',36,38],'sol-omuz':['Sol omuz',64,38],
+  'gogus-sag':['Göğüs sağ',43,50],'gogus-sol':['Göğüs sol',57,50],'karin':['Karın',50,72],
+  'kasik-sag':['Sağ kasık',42,95],'kasik-sol':['Sol kasık',58,95],
+  'sag-kol':['Sağ üst kol',28,57],'sol-kol':['Sol üst kol',72,57],'sag-onkol':['Sağ önkol',22,88],'sol-onkol':['Sol önkol',78,88],
+  'sag-uyluk':['Sağ uyluk',42,118],'sol-uyluk':['Sol uyluk',58,118],'sag-baldir':['Sağ baldır',43,160],'sol-baldir':['Sol baldır',57,160]
+};
+const CARD_PRI = [['Acil','r','1 saat içinde · hayat, uzuv, göz tehdidi'],['Öncelikli','y','4 saat içinde · stabil ama kötüleşebilir'],['Rutin','g','24 saat içinde · stabil, hafif']];
+
+const CARDS = {
+ can:{title:'Er Can’ın kartı', no:'Y-01', tarih:'2026-05-14', saat:'14:05',
+  kunye:{ad:'Can Aydın', tc:'520861 47315', cins:'Erkek', birlik:'1. Piyade Taburu, 2. Bölük', bkey:['1','piyade'], alerji:'Penisilin'},
+  mech:['Kurşun yarası'], yara:['sag-uyluk','kasik-sol'], tq:{limb:'sag-bacak', tip:1, saat:'14:06'},
+  vit:{saat:'14:30', nab:'108', ta:'110/70', sol:'22', spo:'97', avpu:'A', agri:'7'}, onc:'Acil',
+  log:['<b>14:05</b> Devriyede ateş açıldı. Can sağ uyluğundan <b>kurşunla</b> vuruldu.',
+       '<b>14:06</b> Arkadaşı sağ uyluğa üniforma üstünden <b>CAT turnike</b> taktı. Kanama durdu.',
+       '<b>14:18</b> Sol kasıkta atlanmış kanama: hemostatik gazlı bez + 3 dk bası + basınçlı bandaj.',
+       '<b>14:24</b> Sağ uyluğa yaranın 5–7 cm üstüne, cilde ikinci CAT takıldı; ilk turnike gevşetildi, yerinde bırakıldı.',
+       '<b>14:30</b> Ölçüm: radyal nabız 108/dk, tansiyon 110/70, solunum 22/dk, SpO₂ %97, uyanık (A), ağrı 7/10.'],
+  why:{onc:'Uzuvda turnike var ve kavşak bölgede kanama oldu: uzuv ve hayat tehdidi. Bu yaralı <b>Acil</b> tahliye edilir.',
+       tq:'Uzuvdaki dolaşım <b>ilk turnikeyle 14:06’da</b> kesildi. 2 saat ve 6 saat kuralları bu saate göre işler; bu yüzden karta ilk uygulama saati yazılır. Yeniden konumlandırma saati (14:24) notlara eklenir.'}},
+ burak:{title:'Er Burak’ın kartı', no:'Y-02', tarih:'2026-03-08', saat:'08:40',
+  kunye:{ad:'Burak Demir', tc:'318470 24821', cins:'Erkek', birlik:'3. Komando Taburu, 1. Bölük', bkey:['3','komando'], alerji:'Yok'},
+  mech:['EYP'], yara:['sag-baldir'], tq:{limb:'sag-bacak', tip:1, saat:'08:42'},
+  vit:{saat:'09:35', nab:'96', ta:'104/66', sol:'18', spo:'96', avpu:'A', agri:'4'}, onc:'Acil',
+  log:['<b>08:40</b> Yolda <b>el yapımı patlayıcı (EYP)</b> infilak etti. Burak’ın sağ bacağı dizin altından koptu.',
+       '<b>08:42</b> Arkadaşı sağ uyluğa <b>CAT turnike</b> taktı.',
+       '<b>08:58</b> Pelvis kemeri takıldı. IO yol açıldı.',
+       '<b>09:05</b> TXA 2 g IO. Ardından 2 ünite tam kan ve 1 g kalsiyum.',
+       '<b>09:35</b> Ölçüm: radyal nabız 96/dk, tansiyon 104/66, solunum 18/dk, SpO₂ %96, uyanık (A), ağrı 4/10.'],
+  why:{onc:'Büyük ampütasyon, şok geçirdi, kan aldı ve cerrahi gerekiyor: <b>Acil</b>.',
+       tq:'Sağ bacak, uzuv turnikesi, <b>08:42</b>. Patlama saatini (08:40) turnike saatiyle karıştırma.'}},
+ selin:{title:'Er Selin’in kartı', no:'Y-01', tarih:'2026-09-21', saat:'16:10',
+  kunye:{ad:'Selin Kaya', tc:'274015 92964', cins:'Kadın', birlik:'5. Mekanize Tabur, Karargâh Bölüğü', bkey:['5','mekanize'], alerji:'Yok'},
+  mech:['El bombası'], yara:['sol-onkol'], tq:null,
+  vit:{saat:'16:25', nab:'84', ta:'124/78', sol:'16', spo:'98', avpu:'A', agri:'5'}, onc:'Rutin',
+  log:['<b>16:10</b> Mevziye atılan bir <b>el bombasının</b> parçası Selin’in sol önkoluna girdi.',
+       '<b>16:12</b> Basınçlı bandaj; kanama durdu. <b>Turnike takılmadı.</b>',
+       '<b>16:20</b> CWMP ve sefadroksil 1 g ağızdan.',
+       '<b>16:25</b> Ölçüm: radyal nabız 84/dk, tansiyon 124/78, solunum 16/dk, SpO₂ %98, uyanık (A), ağrı 5/10.'],
+  why:{onc:'Hafif yara, kanama durdu, görevine devam ediyor. Tahliye gerekirse <b>Rutin</b>.',
+       tq:'Turnike takılmadı; turnike satırları <b>boş</b> kalır. Boş satıra bir şey yazmak sonraki ekibi yanıltır.'}},
+ ozan:{title:'Çavuş Ozan’ın kartı', no:'Y-02', tarih:'2026-09-21', saat:'16:10',
+  kunye:{ad:'Ozan Çelik', tc:'609213 85530', cins:'Erkek', birlik:'5. Mekanize Tabur, Karargâh Bölüğü', bkey:['5','mekanize'], alerji:'Lateks'},
+  mech:['Topçu'], yara:['sol-uyluk'], tq:null,
+  vit:{saat:'16:40', nab:'92', ta:'130/82', sol:'20', spo:'97', avpu:'A', agri:'8'}, onc:'Öncelikli',
+  log:['<b>16:10</b> Mevziye düşen <b>havan mermisinin</b> (topçu) parçası Ozan’ın sol uyluğunda açık kırık yaptı.',
+       '<b>16:13</b> Gazlı bez ve bandajla kanama kontrol altına alındı. <b>Turnike gerekmedi.</b>',
+       '<b>16:40</b> Ölçüm (ketamin ÖNCESİ): radyal nabız 92/dk, tansiyon 130/82, solunum 20/dk, SpO₂ %97, uyanık (A), ağrı 8/10.',
+       '<b>16:42</b> Ketamin 50 mg IN, ardından ondansetron, seftriakson 2 g IM, atel.'],
+  why:{onc:'Açık kırık, yürüyemez ama şokta değil ve kanama kontrol altında: cerrahi gerekir, kötüleşebilir. <b>Öncelikli</b>.',
+       tq:'Turnike takılmadı; turnike satırları <b>boş</b> kalır.'}}
+};
+
+let CF = null;   // açık kart formunun durumu
+const nrm = s => String(s||'').toLocaleLowerCase('tr').replace(/[^0-9a-zçğıöşü]+/g,' ').trim();
+const nrmN = s => String(s||'').replace(/[^0-9/]/g,'');
+
+function cardForm(c){
+  const t = tut();
+  const hint = s => t ? `<div class="ck-hint">${s}</div>` : '';
+  let h = `<div class="card ck-note"><h3>📓 Not defterin ve künye</h3>
+    <dl class="kv nogloss"><dt>Künye</dt><dd>${c.kunye.ad} · ${c.kunye.cins}</dd><dt>Kimlik no</dt><dd>${c.kunye.tc}</dd><dt>Birlik</dt><dd>${c.kunye.birlik}</dd><dt>Alerji</dt><dd>${c.kunye.alerji === 'Yok' ? 'Bilinen alerjisi yok' : c.kunye.alerji+' alerjisi var'}</dd><dt>Yaralı no</dt><dd>Olay yerinde <b>${c.no}</b> verildi</dd><dt>Tarih</dt><dd>${new Date(c.tarih+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}</dd></dl>
+    <ul class="ck-log">${c.log.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+  if (t) h += `<div class="guide"><b class="t">Öğrenelim</b>Kart yaralıyla birlikte gider; sonraki ekip senin yaptıklarını buradan öğrenir. Bilgileri not defterinden kartla eşleştir. En kritik iki alan: <b>turnike saati</b> ve <b>tahliye önceliği</b>.<div class="row end" style="margin-top:8px"><button class="sm" onclick="cardAuto()">Geç (benim yerime doldur)</button></div></div>`;
+  h += `<form class="tcard nogloss" onsubmit="cardCheck();return false" autocomplete="off">
+  <div class="tc-head"><span>YARALI KARTI</span><small>Altın Dakikalar · eğitim kartı</small></div>
+  <div class="tc-sec"><div class="tc-grid">
+    <label data-f="no">Yaralı no<input id="c_no" placeholder="örn. Y-03"></label>
+    <div data-f="onc" class="tc-span"><span class="tc-lb">Tahliye önceliği</span><div class="seg pri3">${CARD_PRI.map(p => `<button type="button" class="p-${p[1]}" data-v="${p[0]}" onclick="cardSeg(this)"><b>${p[0]}</b><small>${p[2]}</small></button>`).join('')}</div>
+    ${hint('Acil: hayat/uzuv/göz tehdidi, turnike, şok. Öncelikli: stabil ama cerrahi gerekir. Rutin: hafif.')}</div>
+    <label data-f="ad" class="tc-span">Ad soyad<input id="c_ad" autocapitalize="words"></label>
+    <label data-f="tc">Kimlik son 4 hane<input id="c_tc" inputmode="numeric" maxlength="4" pattern="[0-9]*"></label>
+    <div data-f="cins"><span class="tc-lb">Cinsiyet</span><div class="seg" id="c_cins"><button type="button" data-v="Erkek" onclick="cardSeg(this)">Erkek</button><button type="button" data-v="Kadın" onclick="cardSeg(this)">Kadın</button></div></div>
+    <label data-f="tarih">Tarih<input id="c_tarih" type="date"></label>
+    <label data-f="saat">Saat (yaralanma)<input id="c_saat" type="time"></label>
+    <label data-f="birlik" class="tc-span">Birlik<input id="c_birlik"></label>
+    <label data-f="alerji" class="tc-span">Alerjiler<input id="c_alerji" placeholder="Yoksa “Yok” yaz"></label>
+  </div></div>
+  <div class="tc-sec" data-f="mech"><span class="tc-lb">Yaralanma şekli</span>
+    <div class="chips">${CARD_MECH.map(m => `<button type="button" data-v="${m}" onclick="this.classList.toggle('on')">${m}</button>`).join('')}</div>
+    ${hint('EYP: el yapımı patlayıcı. Topçu: havan, top mermisi parçası.')}</div>
+  <div class="tc-sec" data-f="yara"><span class="tc-lb">Yaraları şemada işaretle</span>
+    <div class="tc-body">${cardBody()}</div>
+    <div class="dim" id="c_yl" style="font-size:13.5px;text-align:center">Yaraya dokun. Yaralı sana bakıyor: <b>sağı şemada solda</b>.</div></div>
+  <div class="tc-sec" data-f="tq"><span class="tc-lb">Turnike</span>
+    <table class="tc-tq"><tr><th>Uzuv</th><th>Tipi</th><th>Saati</th></tr>
+    ${CARD_LIMB.map(([k,n]) => `<tr><td>${n}</td><td><select id="tq_t_${k}">${CARD_TQT.map((x,i) => `<option value="${i}">${x}</option>`).join('')}</select></td><td><input type="time" id="tq_s_${k}"></td></tr>`).join('')}</table>
+    ${hint('Sadece turnike takılan uzvun satırını doldur. Saat: dolaşımı ilk kesen turnikenin takıldığı saat.')}</div>
+  <div class="tc-sec" data-f="vit"><span class="tc-lb">Belirtiler</span>
+    <table class="tc-vit"><tr><th></th><th>1. ölçüm</th><th>2. ölçüm</th></tr>
+    ${[['saat','Saat','time'],['nab','Nabız /dk','num'],['ta','Tansiyon','ta'],['sol','Solunum /dk','num'],['spo','SpO₂ %','num'],['avpu','AVPU','avpu'],['agri','Ağrı (0–10)','num']].map(([k,n,ty]) => `<tr><td>${n}</td>${[1,2].map(j => ty==='avpu'
+      ? `<td><select id="v_${k}_${j}"><option value="">—</option><option>A</option><option>V</option><option>P</option><option>U</option></select></td>`
+      : `<td><input id="v_${k}_${j}" ${ty==='time'?'type="time"':(ty==='ta'?'inputmode="numeric" placeholder="120/80"':'inputmode="numeric"')}></td>`).join('')}</tr>`).join('')}</table>
+    ${hint('Not defterindeki ölçümü 1. sütuna yaz. 2. sütun sonraki ölçüm içindir, şimdilik boş kalabilir.')}</div>
+  <button class="pri" type="submit" style="width:100%;margin-top:8px">Kartı kontrol et ve yaralıya tak</button>
+  </form>`;
+  return h;
+}
+function cardBody(){
+  let z = '';
+  Object.entries(CARD_ZONE).forEach(([k,[n,x,y]]) => {
+    z += `<g class="zn" data-z="${k}" onclick="cardZone('${k}')" role="button" aria-label="${n}"><circle cx="${x}" cy="${y}" r="7"/><path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8"/></g>`;
+  });
+  return `<svg viewBox="0 0 100 190" aria-label="Vücut şeması, ön">
+    <text x="3" y="10" class="sd">SAĞ</text><text x="97" y="10" class="sd" text-anchor="end">SOL</text>
+    <g fill="#d8ccb0" stroke="#8a7d60" stroke-width="1">
+    <circle cx="50" cy="16" r="10"/><rect x="45" y="25" width="10" height="8" rx="2"/>
+    <rect x="34" y="33" width="32" height="58" rx="9"/>
+    <rect x="23" y="35" width="11" height="40" rx="5" transform="rotate(8 28 35)"/><rect x="66" y="35" width="11" height="40" rx="5" transform="rotate(-8 72 35)"/>
+    <rect x="17" y="72" width="10" height="34" rx="5" transform="rotate(8 22 72)"/><rect x="73" y="72" width="10" height="34" rx="5" transform="rotate(-8 78 72)"/>
+    <rect x="36" y="88" width="13" height="52" rx="6"/><rect x="51" y="88" width="13" height="52" rx="6"/>
+    <rect x="37" y="138" width="11" height="44" rx="5"/><rect x="52" y="138" width="11" height="44" rx="5"/>
+    </g>${z}</svg>`;
+}
+function cardSeg(b){ b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+function cardZone(k){
+  CF.yara.has(k) ? CF.yara.delete(k) : CF.yara.add(k);
+  document.querySelectorAll('.tc-body .zn').forEach(g => g.classList.toggle('on', CF.yara.has(g.dataset.z)));
+  const l = $('#c_yl'); if (l) l.innerHTML = CF.yara.size ? 'İşaretli: <b>' + [...CF.yara].map(z => CARD_ZONE[z][0]).join(', ') + '</b>' : 'Yaraya dokun. Yaralı sana bakıyor: <b>sağı şemada solda</b>.';
+}
+const segVal = sel => { const b = document.querySelector(sel + ' button.on'); return b ? b.dataset.v : ''; };
+const val = id => { const e = $('#'+id); return e ? e.value.trim() : ''; };
+function cardRead(){
+  const r = {no:val('c_no'), onc:segVal('.pri3'), ad:val('c_ad'), tc:val('c_tc'), cins:segVal('#c_cins'), tarih:val('c_tarih'), saat:val('c_saat'),
+    birlik:val('c_birlik'), alerji:val('c_alerji'), mech:[...document.querySelectorAll('.chips button.on')].map(b => b.dataset.v), yara:[...CF.yara], tq:{}, vit:{}};
+  CARD_LIMB.forEach(([k]) => { r.tq[k] = {tip:+val('tq_t_'+k), saat:val('tq_s_'+k)}; });
+  ['saat','nab','ta','sol','spo','avpu','agri'].forEach(k => { r.vit[k] = val('v_'+k+'_1'); });
+  return r;
+}
+function cardErrs(c, r){
+  const E = [], add = (f, m, crit) => E.push({f, m, crit});
+  const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+  if (r.onc !== c.onc) add('onc', r.onc ? `Tahliye önceliği <b>${r.onc}</b> değil. ${c.why.onc}` : `Tahliye önceliği seçilmedi. ${c.why.onc}`, true);
+  CARD_LIMB.forEach(([k,n]) => {
+    const g = r.tq[k], want = c.tq && c.tq.limb === k;
+    if (want){
+      if (g.tip !== c.tq.tip) add('tq', `${n}: turnike tipi eksik ya da yanlış (doğrusu: ${CARD_TQT[c.tq.tip]}).`, true);
+      if (g.saat !== c.tq.saat) add('tq', `${n}: turnike saati ${g.saat ? '<b>'+g.saat+'</b> değil' : 'yazılmadı'}. ${c.why.tq}`, true);
+    } else if (g.tip || g.saat) add('tq', `${n}: bu uzuvda turnike yok, satır boş kalmalı. ${c.tq ? '' : c.why.tq}`, true);
+  });
+  if (nrm(r.no) !== nrm(c.no)) add('no', `Yaralı numarası: olay yerinde verilen numara <b>${c.no}</b>.`);
+  if (nrm(r.ad) !== nrm(c.kunye.ad)) add('ad', 'Ad soyad künyedekiyle aynı olmalı.');
+  if (r.tc !== c.kunye.tc.slice(-4)) add('tc', 'Kimlik numarasının <b>son 4 hanesi</b> yazılır.');
+  if (r.cins !== c.kunye.cins) add('cins', 'Cinsiyet seçilmedi ya da yanlış.');
+  if (r.tarih !== c.tarih) add('tarih', 'Tarih: yaralanma günü.');
+  if (r.saat !== c.saat) add('saat', 'Saat: <b>yaralanma</b> saati (not defterindeki ilk kayıt).');
+  if (!c.kunye.bkey.every(w => nrm(r.birlik).split(' ').includes(w))) add('birlik', 'Birlik bilgisi künyedekiyle uyuşmuyor.');
+  const al = nrm(r.alerji);
+  if (c.kunye.alerji === 'Yok' ? !/^(yok|bilinen alerji yok|alerji yok|yoktur)$/.test(al) : !al.includes(nrm(c.kunye.alerji))) add('alerji', c.kunye.alerji === 'Yok' ? 'Alerji yoksa boş bırakma, <b>“Yok”</b> yaz. Boş alan “sorulmadı” anlamına gelir.' : `Künyede <b>${c.kunye.alerji}</b> alerjisi var. Alerji, sonraki ekibin vereceği ilacı ya da kullanacağı malzemeyi değiştirir.`);
+  if (!sameSet(r.mech, c.mech)) add('mech', `Yaralanma şekli: <b>${c.mech.join(', ')}</b>.`);
+  if (!sameSet(r.yara, c.yara)) add('yara', `Şemada işaretlenecek yaralar: <b>${c.yara.map(z => CARD_ZONE[z][0]).join(', ')}</b>. Yaralının sağı şemanın solundadır.`);
+  const v = r.vit, w = c.vit;
+  const vbad = v.saat !== w.saat || nrmN(v.nab) !== w.nab || nrmN(v.ta) !== w.ta || nrmN(v.sol) !== w.sol || nrmN(v.spo) !== w.spo || v.avpu !== w.avpu || nrmN(v.agri) !== w.agri;
+  if (vbad) add('vit', `Belirtiler (1. ölçüm): saat ${w.saat}, nabız ${w.nab}, tansiyon ${w.ta}, solunum ${w.sol}, SpO₂ ${w.spo}, AVPU ${w.avpu}, ağrı ${w.agri}.`);
+  return E;
+}
+function cardCheck(){
+  const c = CARDS[CF.id], E = cardErrs(c, cardRead());
+  document.querySelectorAll('.tcard [data-f]').forEach(e => e.classList.toggle('err', E.some(x => x.f === e.dataset.f)));
+  if (!E.length){
+    CF.tries++;
+    const msg = `<p>Kart eksiksiz. Turnike: <b>${c.tq ? CARD_LIMB.find(l => l[0]===c.tq.limb)[1]+', '+c.tq.saat : 'yok'}</b> · Öncelik: <b>${c.onc}</b>.</p><p class="dim" style="font-size:14.5px">Kart kalıcı kalemle doldurulur ve yaralının üzerine takılır; yaralıyla birlikte gider.</p>`;
+    if (CF.scen){ applyFx(R.sc.steps[R.s].fx); sheet('', '✔ Kart tamam', msg, 'Devam ›', nextStep); }
+    else { P.card = P.card || {}; P.card[CF.id] = Math.max(P.card[CF.id] || 0, CF.miss ? 1 : 2); save(); sheet('', '✔ Kart tamam', msg, 'Kartlara dön', cardMenu); }
+    return;
+  }
+  CF.miss++; CF.tries++;
+  const where = CF.scen ? (R.ci==='final' ? 'Final · ' : CH[R.ci].title + ' · ') + R.sc.title : 'Yaralı kartı · ' + c.title;
+  E.filter(e => e.crit).forEach(e => logErr(where, e.f === 'onc' ? `${c.title}: tahliye önceliği` : `${c.title}: turnike satırı`, e.f === 'onc' ? c.onc : (c.tq ? `${CARD_LIMB.find(l => l[0]===c.tq.limb)[1]}, ${CARD_TQT[c.tq.tip]}, ${c.tq.saat}` : 'Turnike yok, satırlar boş'), 'Kartta yanlış/eksik', e.m));
+  if (CF.scen) R.mist++;
+  const crit = E.filter(e => e.crit), rest = E.filter(e => !e.crit);
+  const li = a => '<ul>' + a.map(e => `<li>${e.m}</li>`).join('') + '</ul>';
+  sheet('s-bad', 'Kartta düzeltilecekler', (crit.length ? `<p><b class="bad">Kritik:</b></p>${li(crit)}` : '') + (rest.length ? `<p><b>Diğer:</b></p>${li(rest)}` : '') + '<p class="dim" style="font-size:14px">Kırmızı çerçeveli alanları düzelt, sonra tekrar kontrol et.</p>', 'Düzelt', null);
+}
+function cardAuto(){
+  const c = CARDS[CF.id], set = (id, v) => { const e = $('#'+id); if (e) e.value = v; };
+  const pick = (sel, v) => document.querySelectorAll(sel + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  set('c_no', c.no); pick('.pri3', c.onc); set('c_ad', c.kunye.ad); set('c_tc', c.kunye.tc.slice(-4)); pick('#c_cins', c.kunye.cins);
+  set('c_tarih', c.tarih); set('c_saat', c.saat); set('c_birlik', c.kunye.birlik); set('c_alerji', c.kunye.alerji);
+  document.querySelectorAll('.chips button').forEach(b => b.classList.toggle('on', c.mech.includes(b.dataset.v)));
+  CF.yara = new Set(); c.yara.forEach(cardZone);
+  CARD_LIMB.forEach(([k]) => { set('tq_t_'+k, c.tq && c.tq.limb===k ? c.tq.tip : 0); set('tq_s_'+k, c.tq && c.tq.limb===k ? c.tq.saat : ''); });
+  Object.entries(c.vit).forEach(([k,v]) => set('v_'+k+'_1', v));
+  document.querySelectorAll('.tcard .err').forEach(e => e.classList.remove('err'));
+  const b = document.querySelector('.tcard button[type=submit]'); if (b) b.scrollIntoView({behavior:'smooth', block:'center'});
+}
+/* senaryo içinde: {t:'card', id:'can'} adımı */
+function cardStep(st, head, back){
+  CF = {id:st.id, yara:new Set(), miss:0, tries:0, scen:true};
+  go(topBar(R.sc.title, back) + head + `<div class="q">Tedavi bitti. Yaralı kartını doldur.</div>` + cardForm(CARDS[st.id]));
+}
+/* ana menüden pratik */
+function cardMenu(){
+  P.card = P.card || {};
+  let h = topBar('Yaralı Kartı') + `<div class="card lesson info"><h3>Yaralı kartı</h3><div class="body">Kart, yaralıyla birlikte giden tek yazılı kayıttır. Tahliye ekibi ve hastane, turnikenin ne zaman takıldığını, hangi ilacın verildiğini ve yaralının ne kadar acil olduğunu buradan öğrenir. Her vakada not defterindeki bilgileri kartla eşleştir.</div></div><div class="stack">`;
+  Object.entries(CARDS).forEach(([k,c]) => {
+    const s = P.card[k];
+    h += `<button onclick="cardPractice('${k}')"><span class="ic">${s===2?'✅':(s?'☑️':'🏷️')}</span><span class="tx">${c.title}<small>${c.mech.join(', ')} · ${c.tq ? 'turnikeli' : 'turnikesiz'}${s ? (s===2?' · ilk denemede tam':' · tamamlandı') : ''}</small></span></button>`;
+  });
+  go(h + '</div>');
+}
+function cardPractice(id){
+  CF = {id, yara:new Set(), miss:0, tries:0, scen:false};
+  go(topBar(CARDS[id].title, 'cardMenu()') + cardForm(CARDS[id]));
 }
 
 warnGate();
