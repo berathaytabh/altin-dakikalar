@@ -7,7 +7,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Altın Dakikalar">
-
 <title>Altın Dakikalar · TCCC Eğitimi</title>
 <meta name="claude:search" content="Türkçe bir TCCC (Taktik Muharebe Yaralı Bakımı) eğitim oyunu. Bölüm bölüm dersler, testler ve yaralı senaryolarında turnike, hava yolu, göğüs yarası, şok, sıvı ve ilaç dozlarını öğrenip öğretici veya zamanlı sınav modunda uygularsın. Koyu, askerî yeşil-altın tonlarda, telefonda dikey oynanan bir muharebe ilk yardım simülasyonu.">
 <meta name="description" content="Türkçe TCCC (Taktik Muharebe Yaralı Bakımı) eğitim oyunu: sıfırdan dersler, testler, öğretici ve zamanlı sınav modlu yaralı senaryoları, sıvı ve ilaç kartları.">
@@ -170,6 +169,8 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 .tcard td input,.tcard td select{margin:0;padding:6px;font-size:15px;min-height:36px}
 .tc-tq td:nth-child(2){width:52%}
 .tcard .err{outline:2px solid #b3261e;outline-offset:3px;border-radius:8px}
+
+video::cue{font-size:17px;line-height:1.35;background:rgba(0,0,0,.78);color:#fff}
 </style></head>
 <body><main id="app"></main>
 <noscript>Bu oyun için JavaScript gereklidir.</noscript>
@@ -1667,6 +1668,7 @@ function home(){
     <button class="pri" onclick="chapters()"><span class="ic">📘</span><span class="tx">Bölümler<small style="color:#3a2e0c">${n} / ${CH.length} bölüm tamamlandı</small></span></button>
     <button onclick="drugs()"><span class="ic">💉</span><span class="tx">Sıvı ve İlaç Kartları<small>Ne işe yarar, ne zaman, kaç doz</small></span></button>
     <button onclick="finalIntro()"><span class="ic">${finalUnlocked()?'🎖️':'🔒'}</span><span class="tx">Final Sınavı<small>${P.final ? 'Geçildi: %'+P.final.score+' · '+P.final.date : (finalUnlocked() ? 'Hazırsın, zamanlı sınav' : 'Tüm bölümleri bitirince açılır')}</small></span></button>
+    <button onclick="videos()"><span class="ic">🎬</span><span class="tx">Eğitim Videoları<small>MARCH adımlarına göre, Türkçe altyazılı</small></span></button>
     <button onclick="cardMenu()"><span class="ic">🏷️</span><span class="tx">Yaralı Kartı<small>Tedavi sonunda kartı doldurmayı çalış</small></span></button>
     <button onclick="errs()"><span class="ic">📒</span><span class="tx">Hata defterim<small>${P.err.length ? P.err.length+' konu tekrar bekliyor' : 'Yanlışların burada toplanır'}</small></span></button>
     <button onclick="glossary()"><span class="ic">🔤</span><span class="tx">Sözlük<small>Terimlerin kısa açıklamaları</small></span></button>
@@ -1728,7 +1730,7 @@ function chapter(i){
     const st = s.stars[k];
     h += `<button class="${qOk&&!s.scen[k]?'pri':''}" ${qOk||P.all?'':'disabled'} onclick="scenIntro(${i},${k})"><span class="ic">${s.scen[k]?'✅':(qOk||P.all?'🩺':'🔒')}</span><span class="tx">${3+k}. Senaryo: ${sc.title}<small>${qOk||P.all ? (st?'★'.repeat(st)+'☆'.repeat(3-st)+' (sınav modu)':(s.scen[k]?'Tamamlandı':'Öğrendiğini uygula')) : 'Testi geçince açılır'}</small></span></button>`;
   });
-  h += `</div>`;
+  h += chapterVideoBtn(i) + `</div>`;
   if (chDone(i) && i+1 < CH.length) h += `<div class="row" style="margin-top:14px"><button class="pri" onclick="chapter(${i+1})">Sonraki bölüm ›</button></div>`;
   if (chDone(i) && i+1 === CH.length) h += `<div class="row" style="margin-top:14px"><button class="pri" onclick="finalIntro()">Final sınavına geç ›</button></div>`;
   go(h);
@@ -2376,6 +2378,83 @@ function cardPractice(id){
   go(topBar(CARDS[id].title, 'cardMenu()') + cardForm(CARDS[id]));
 }
 
+/* ================= Eğitim videoları (DVIDS, kamu malı, Türkçe altyazılı) ================= */
+const VID_SITE = 'https://berathaytabh.github.io/altin-dakikalar/';
+const VID_STEPS = {
+  M:{ad:'M – Masif kanama', ch:'kanama'},
+  A:{ad:'A – Hava yolu', ch:'solunum'},
+  R:{ad:'R – Solunum', ch:'solunum'},
+  C:{ad:'C – Dolaşım ve şok', ch:'dolasim'},
+  H:{ad:'H – Hipotermi ve kafa yarası', ch:'hipotermi'},
+  K:{ad:'Yaralı kartı (DD 1380)', ch:'tahliye'}
+};
+const VIDEOS = [
+  {id:'860463', s:'M', t:'Kanamayı kontrol et', sure:'4:42', yil:2022, kaynak:'ABD Kara Kuvvetleri, uzman piyade brövesi (EIB/ESB) istasyonu',
+   d:'Kan taraması, yara doldurma (2 gazlı bez), basınçlı bandaj, etkisiz turnikenin yanına ikinci turnike, distal nabız ve saat yazma.'},
+  {id:'886668', s:'M', t:'Turnike uygulaması (eğitim çekimi)', sure:'4:55', yil:2023, kaynak:'ABD Hava Kuvvetleri yedek kuvvetleri',
+   d:'Anlatımsız çekim: askerler turnike takmayı çalışıyor. Altyazı yalnızca kısa açıklamadır.'},
+  {id:'917651', s:'A', t:'Hava yolu yönetimi', sure:'18:02', yil:2024, kaynak:'ABD Ordusu Sağlık Eğitim Merkezi (MEDCoE), EFMB eğitim serisi',
+   d:'Baş geri–çene yukarı, NPA ölçme ve takma, i-gel, cerrahi krikotiroidotomi ve solunum kontrolü; önce anlatım, sonra muharebe hızında uygulama.'},
+  {id:'860482', s:'R', t:'Göğüs bandı ve iğne dekompresyonu', sure:'12:00', yil:2022, kaynak:'ABD Kara Kuvvetleri, EIB/ESB istasyonu',
+   d:'Giriş ve çıkış yarasına göğüs bandı, tansiyon pnömotoraks belirtileri, iğne dekompresyonu, kateteri sabitleme ve kartı doldurma.'},
+  {id:'917656', s:'C', t:'Dolaşım yönetimi', sure:'23:36', yil:2024, kaynak:'MEDCoE, EFMB eğitim serisi',
+   d:'Pelvis kemeri kararı, acele turnikeyi planlı turnikeye çevirme, şok değerlendirmesi, damar yolu (serum kilidi) ve TXA.'},
+  {id:'859935', s:'C', t:'Omurga yaralanması ve şok', sure:'12:34', yil:2022, kaynak:'ABD Kara Kuvvetleri, EIB/ESB istasyonu',
+   d:'Şokun 12 belirtisi, boyunluk, omurga tahtasına sabitleme, nabız ve solunum ölçümü, şok tedavisi ve battaniye.'},
+  {id:'917659', s:'H', t:'Hipotermi önleme ve ilaç verme', sure:'31:57', yil:2024, kaynak:'MEDCoE, EFMB eğitim serisi',
+   d:'HPMK ile sarma, yaşam bulguları, alerji, ağrı kesici seçenekleri (CWMP, ketamin) ve antibiyotik.'},
+  {id:'860483', s:'H', t:'KBRN ortamında açık kafa yarası', sure:'2:26', yil:2022, kaynak:'ABD Kara Kuvvetleri, EIB/ESB istasyonu',
+   d:'Bilinç soruları, yaraya bir şey koymama/çıkarmama, bası yapmadan sarma.'},
+  {id:'917683', s:'K', t:'TCCC kartını doldurma', sure:'17:21', yil:2024, kaynak:'MEDCoE, EFMB eğitim serisi',
+   d:'DD 1380 kartının 11 adımı, ardından üç yaralıda yaşam bulguları ve AMPLE öyküsü.'}
+];
+const vidBase = () => (['berathaytabh.github.io','localhost'].includes(location.hostname) ? '' : VID_SITE) + 'video/';
+const VID_UYARI = `<div class="card lesson warn"><div class="body nogloss" style="font-size:14px">
+  ⚠️ Videolar 2022–2024 tarihli ABD ordusu eğitim kayıtlarıdır. <b>1 Mayıs 2026 kılavuzuyla farklılık olabilir; eğitmeninize danışın.</b>
+  Altyazılar İngilizce otomatik altyazıdan çevrilmiştir, küçük hatalar olabilir.</div></div>`;
+const VID_NOT = `<p class="dim nogloss" style="font-size:12px;margin-top:16px">Kaynak: DVIDS (dvidshub.net), kamu malı. ABD Savunma Bakanlığı görüntülerinin kullanılması, bakanlığın onayı anlamına gelmez.<br><i>The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</i></p>`;
+
+function videos(step){
+  const list = step ? VIDEOS.filter(v => step.split('').includes(v.s)) : VIDEOS;
+  let h = topBar('Eğitim Videoları') + `<p class="dim">MARCH adımlarına göre gerçek eğitim videoları, Türkçe altyazılı. İzlemek için internet gerekir.</p>` + VID_UYARI;
+  if (!navigator.onLine) h += `<div class="card lesson warn"><div class="body">📶 Şu an çevrimdışısın. Videolar internetsiz oynatılamaz; bağlantı gelince tekrar dene.</div></div>`;
+  let grp = '';
+  list.forEach(v => {
+    if (v.s !== grp){ grp = v.s; h += `<h3 style="margin:18px 0 4px;font-size:15px;color:var(--accent)">${VID_STEPS[v.s].ad}</h3>`; }
+    h += `<div class="stack"><button onclick="videoPlay('${v.id}','${step||''}')"><span class="ic">🎬</span><span class="tx">${v.t}<small>${v.sure} · ${v.yil} · ${v.d}</small></span></button></div>`;
+  });
+  if (step) h += `<div class="row" style="margin-top:14px"><button onclick="videos()">Tüm videolar</button></div>`;
+  go(h + VID_NOT);
+}
+function videoPlay(id, step){
+  const v = VIDEOS.find(x => x.id === id), b = vidBase();
+  let h = topBar(v.t, `videos('${step}')`) + `<p class="dim" style="font-size:14px">${VID_STEPS[v.s].ad} · ${v.sure} · ${v.kaynak}, ${v.yil}</p>`;
+  if (!navigator.onLine){
+    h += `<div class="card lesson warn"><div class="body">📶 Bu video için internet gerekir. Bağlantı gelince tekrar dene.</div></div>`;
+  } else {
+    h += `<video id="vid" controls playsinline preload="metadata" crossorigin="anonymous" poster="${b}${id}.jpg" style="width:100%;border-radius:10px;background:#000;aspect-ratio:16/9">
+      <source src="${b}${id}.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="tr" label="Türkçe" src="${b}${id}.tr.vtt" default></video>
+      <div id="vidErr"></div>`;
+  }
+  h += `<div class="card">${v.d}</div>` + VID_UYARI +
+    `<p class="dim nogloss" style="font-size:13px">Orijinal sayfa: <a href="https://www.dvidshub.net/video/${id}" target="_blank" rel="noopener" style="color:var(--accent2)">dvidshub.net/video/${id}</a></p>` + VID_NOT;
+  go(h);
+  const el = $('#vid');
+  if (el){
+    const err = () => { $('#vidErr').innerHTML = `<div class="card lesson warn"><div class="body">Video yüklenemedi. İnternet bağlantını kontrol et; videolar internetsiz oynatılamaz.</div></div>`; };
+    el.querySelector('source').addEventListener('error', err);
+    el.addEventListener('error', err);
+    if (el.textTracks[0]) el.textTracks[0].mode = 'showing';
+  }
+}
+function chapterVideoBtn(i){
+  const id = CH[i].id, steps = Object.keys(VID_STEPS).filter(k => VID_STEPS[k].ch === id).join('');
+  if (!steps) return '';
+  const n = VIDEOS.filter(v => steps.includes(v.s)).length;
+  return `<button onclick="videos('${steps}')"><span class="ic">🎬</span><span class="tx">Eğitim videoları<small>${n} video, Türkçe altyazılı (internet gerekir)</small></span></button>`;
+}
+
 warnGate();
-</script><script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
-</body></html>
+</script>
+<script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){});}</script></body></html>
