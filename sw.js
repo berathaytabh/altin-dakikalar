@@ -1,6 +1,6 @@
 // Altın Dakikalar: çevrimdışı önbellek. Oyun güncellenince SURUM'u artır.
-const SURUM = 'ad-v9';
-const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const SURUM = 'ad-v10';
+const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
 });
