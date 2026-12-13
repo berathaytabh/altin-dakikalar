@@ -238,7 +238,7 @@ const GLOSS = {
   'DD 1380': 'TCCC Yaralı Kartı. Yaralanmalar, turnike saatleri, yaşam bulguları ve verilen ilaçlar yazılır, yaralının üzerine takılır.',
   'MIST': 'Devir raporu: Mekanizma (nasıl yaralandı), Injuries (yaralanmalar), Signs/Symptoms (bulgular), Treatment (yapılan tedaviler).',
   '9 satır': 'Dokuz satırlık tıbbi tahliye isteği (9-Line MEDEVAC). Tahliye aracını çağırmak için telsizle verilen standart bilgi listesi.',
-  'Triyaj': 'Birden çok yaralı olduğunda kimin önce tedavi ve tahliye edileceğine karar verme.',
+  'Triyaj': 'Birden çok yaralı olduğunda kimin önce tedavi ve tahliye edileceğine karar verme. Renkler: kırmızı acil, sarı gecikebilir, yeşil hafif, gri/mavi beklentisiz, siyah ölü.',
   'Ampütasyon': 'Kol veya bacağın kopması (travmatik ampütasyon).',
   'Pelvis kemeri': 'Leğen kemiği kırığında kalçaya sarılıp kemiği sabitleyerek iç kanamayı azaltan kemer.',
   'Ekstremite': 'Kol veya bacak.',
@@ -1479,12 +1479,14 @@ scen:[
 ]});
 
 /* ---------- 11. Triyaj ---------- */
-CH.push({id:'triyaj', title:'Triyaj ve çoklu yaralı', sub:'İki turlu triyaj, öncelik, sınırlı malzeme',
+CH.push({id:'triyaj', title:'Triyaj ve çoklu yaralı', sub:'İki turlu triyaj, renkler, öncelik, sınırlı malzeme',
 lessons:[
   L('Triyaj nedir?','Birden fazla yaralı olduğunda kaynaklar (kişi, malzeme, zaman, tahliye) yetmez. <b>Triyaj</b>, kime önce müdahale edileceğine ve kimin önce tahliye edileceğine karar vermektir.<br><br>Zamanın kendisi bir triyaj aracıdır: turnike dakikalar içinde hayat kurtarır; cerrahi veya kanın bir saatten fazla gecikmesi hayatta kalmayı düşürür.'),
   L('Birinci tur','Acil hayat kurtarıcı bakım yapılır ve yaralılar iki gruba ayrılır:<ul><li><b>Acil:</b> ölmek üzere, hemen hayat kurtarıcı girişime ihtiyacı var (örn. fışkıran kanama, tıkanan hava yolu).</li><li><b>Acil olmayan:</b> hemen girişim gerekmiyor ama bakım gerekiyor.</li></ul>Birinci turda hızlı ol: kanamayı durdur, hava yolunu aç, sıradakine geç.'),
   L('İkinci tur','Yaralılar tıbbi bakım ve tahliye önceliğine göre üç kategoriye ayrılır:<ul><li><b>Acil:</b> yalnızca acil cerrahi, hızlı hasar kontrol resüsitasyonu veya ileri tedaviyle yaşayabilecek, kritik yaralı.</li><li><b>Öncelikli:</b> gecikmeli cerrahi veya ileri tedavi gerektiren ciddi yaralı (uzuv veya görme kaybı tehdidi dahil).</li><li><b>Rutin:</b> hafif yaralı; ya da hayat kurtarıcı girişimlerin asgari tutulacağı <b>ölümü beklenen</b> yaralı.</li></ul>'),
-  L('Ölümü beklenen yaralı','Ölümü beklenen (expectant) yaralı da bakım alır: <b>konforu sağlanır</b> ve zaman içinde <b>yeniden triyaj</b> edilir. Kaynaklar artarsa kategorisi değişebilir.<br><br>Dikkat: penetran beyin hasarı veya açık kafatası kırığı olan yaralı <b>otomatik olarak ölümü beklenen sayılmaz</b>.', 'warn'),
+  L('Triyaj renkleri','Sahada yaralılar renkli etiketle işaretlenir; böylece herkes kime önce bakılacağını bir bakışta görür:<ul style="list-style:none;padding-left:0"><li><span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#d64545;color:#fff\">Kırmızı</span> <b>Acil</b>: dakikalar içinde hayat kurtaran müdahale gerekir (masif kanama, hava yolu tıkanması, ciddi solunum sorunu).</li><li><span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#e8b23a;color:#111\">Sarı</span> <b>Gecikebilir</b>: müdahale saatler bekleyebilir.</li><li><span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#3fa86f;color:#fff\">Yeşil</span> <b>Hafif</b>: yürüyebilir, kendine yardım edebilir; yine de takip edilir.</li><li><span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#7d8a99;color:#fff\">Gri/Mavi</span> <b>Beklentisiz</b>: eldeki kaynakla yaşama şansı çok düşük; ağrısı dindirilir, yalnız bırakılmaz, kaynak arttıkça yeniden değerlendirilir.</li><li><span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#000;color:#fff\">Siyah</span> <b>Ölü</b>.</li></ul><span class="dim">Kaynak: Tatlı M. Taktik Muharebe Yaralı Bakımı, 2026 (Bölüm 35).</span>'),
+  L('Renk ve tahliye önceliği','Renk, <b>tedavi önceliğini</b> gösterir. <b>Tahliye önceliği</b> ayrı bir sıralamadır:<ul><li><b>Acil:</b> mümkün olan en kısa sürede (hedef 1 saat)</li><li><b>Öncelikli:</b> 4 saat içinde</li><li><b>Rutin:</b> 24 saat içinde</li></ul>Genellikle <span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#d64545;color:#fff\">Kırmızı</span> → Acil, <span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#e8b23a;color:#111\">Sarı</span> → Öncelikli, <span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#3fa86f;color:#fff\">Yeşil</span> → Rutin tahliye edilir; ama öncelik yaralının <b>anlık durumuna</b> göre değişir. Kötüleşen sarı yaralı kırmızıya geçer.<br><br>İki kural unutulmaz:<ul><li>Delici kafa yaralanması veya açık kafatası kırığı olan yaralı <b>kendiliğinden beklentisiz sayılmaz</b>.</li><li>Patlama veya delici yaralanma sonrası nabzı, solunumu ve başka yaşam belirtisi olmayan yaralı <span style=\"display:inline-block;min-width:64px;text-align:center;padding:1px 8px;border-radius:6px;font-weight:700;background:#000;color:#fff\">Siyah</span> <b>ölü</b> kabul edilir, KPR yapılmaz (gövde travması varsa önce iki taraflı iğne dekompresyonu).</li></ul>', 'warn'),
+  L('Ölümü beklenen yaralı','Ölümü beklenen (expectant; renkte gri/mavi, beklentisiz) yaralı da bakım alır: <b>konforu sağlanır</b> ve zaman içinde <b>yeniden triyaj</b> edilir. Kaynaklar artarsa kategorisi değişebilir.<br><br>Dikkat: penetran beyin hasarı veya açık kafatası kırığı olan yaralı <b>otomatik olarak ölümü beklenen sayılmaz</b>.', 'warn'),
   L('Triyaj kuralları','<ul><li>Aciliyete ve yaralı türüne göre sayıyı belirle; kaynakları buna göre dağıt.</li><li>Yaralı durumunu ve olay raporlarını komuta ve tıbbi ekiplerle paylaş.</li><li>Tahliye kategorilerini <b>sürekli yeniden değerlendir</b>.</li><li>Yaralanma, hastalık veya ağrı kesici nedeniyle bilinci değişmiş yaralıların <b>silahları ve telsizleri alınır</b>.</li></ul>'),
   L('Yürüyebilenleri kullan','Yürüyebilen, hafif yaralılar ("rutin") hem kendilerine yardım edebilir hem de ekibe destek olabilir: kendi yarasına bası yapmak, bir arkadaşının turnikesini tutmak, güvenliğe katılmak.')
 ],
@@ -1496,7 +1498,7 @@ quiz:[
     N('Sadece en ağır yaralıyla 30 dakika ilgilenmek','Diğerleri ölebilir; hızlı ol.')]},
   {q:'İkinci tur triyaj kategorileri?', o:[
     Y('Acil, öncelikli, rutin','Kılavuzun Ek A’sı.'),
-    N('Kırmızı, mavi, mor','Bu oyunda kılavuzun terimleri kullanılır.'),
+    N('Kırmızı, mavi, mor','Triyaj renkleri kırmızı, sarı, yeşil, gri/mavi ve siyahtır; mor yoktur. İkinci tur ise tahliye önceliğidir: acil, öncelikli, rutin.'),
     N('Sadece yaşayacak/ölecek','Çok kaba bir ayrım.'),
     N('Subay, astsubay, er','Rütbe triyaj ölçütü değildir.')]},
   {q:'Açık kafatası kırığı olan yaralı için doğru olan?', o:[
@@ -1509,6 +1511,26 @@ quiz:[
     N('Kendini savunsun diye bırakılır','Tehlikeli.'),
     N('Şarjörü çıkarılıp bırakılır','Silah alınır.'),
     N('Fark etmez','Fark eder.')]},
+  {q:'Sarı etiketli yaralı ne demektir?', o:[
+    Y('Gecikebilir: müdahale saatler bekleyebilir','Kırmızı acil, sarı gecikebilir, yeşil hafif.'),
+    N('Dakikalar içinde hayat kurtaran müdahale gerekir','Bu kırmızıdır.'),
+    N('Yürüyebilen hafif yaralı','Bu yeşildir.'),
+    N('Ölü','Bu siyahtır.')]},
+  {q:'Gri veya mavi etiketli (beklentisiz) yaralıya ne yapılır?', o:[
+    Y('Ağrısı dindirilir, yalnız bırakılmaz, kaynak arttıkça yeniden değerlendirilir','Beklentisiz yaralı da bakım alır.'),
+    N('Hiç bakılmaz','Yalnız bırakılmaz; konforu sağlanır.'),
+    N('İlk o tahliye edilir','Tahliyede önce kurtarılabilir acil yaralılar gider.'),
+    N('Siyah etiketle aynıdır','Siyah ölü demektir; beklentisiz yaralı yaşıyor.')]},
+  {q:'Kırmızı etiketli yaralı genellikle hangi tahliye önceliğini alır?', o:[
+    Y('Acil: mümkün olan en kısa sürede (hedef 1 saat)','Sarı genellikle öncelikli (4 saat), yeşil rutin (24 saat).'),
+    N('Öncelikli: 4 saat içinde','Bu genellikle sarı yaralıdır.'),
+    N('Rutin: 24 saat içinde','Bu genellikle yeşil yaralıdır.'),
+    N('Tahliye edilmez','Kırmızı yaralı en önce tahliye edilir.')]},
+  {q:'Patlama sonrası nabzı, solunumu ve başka yaşam belirtisi olmayan yaralı?', o:[
+    Y('Siyah (ölü); muharebe alanında KPR yapılmaz','Gövde travması varsa önce iki taraflı iğne dekompresyonu yapılır.'),
+    N('Kırmızı; hemen KPR','Travmatik arrestte KPR başarılı olmaz.'),
+    N('Sarı','Yaşam belirtisi yok.'),
+    N('Gri/mavi','Gri/mavi yaşayan ama şansı çok düşük yaralıdır.')]},
   {q:'Ölümü beklenen yaralıya ne yapılır?', o:[
     Y('Konforu sağlanır ve zaman içinde yeniden triyaj edilir','Kaynaklar artarsa kategorisi değişebilir.'),
     N('Hiçbir şey, bırakılır','Konfor ve yeniden triyaj kılavuzda vurgulanır.'),
@@ -1550,6 +1572,11 @@ scen:[{title:'Dört yaralı', phase:'tfc', drain:0.8,
       N('Rutin, turnike var','Turnike kanamayı durdurdu ama kan kaybı ve şok sürüyor.'),
       N('Ölümü beklenen','Kurtarılabilir.'),
       N('Öncelikli','Şok gelişen yaralı acil kategoridedir.')], {learn:'Durum değiştikçe kategoriler sürekli yeniden değerlendirilir.', fx:{v:{nab:'Zayıf'}}}),
+    S('Ekip arkadaşın etiketleri hazırladı. Dört yaralının renkleri hangisinde doğru?', [
+      Y('Ali kırmızı, Cem kırmızı, Doruk sarı, Barış yeşil','Doğru. Şoktaki iki yaralı kırmızı (acil), kırık sarı (gecikebilir), sıyrık yeşil (hafif).'),
+      N('Ali yeşil, Cem kırmızı, Doruk sarı, Barış yeşil','Turnike kanamayı durdurdu ama Ali şoka giriyor: kırmızı.'),
+      N('Ali kırmızı, Cem gri/mavi, Doruk sarı, Barış yeşil','Cem kurtarılabilir; beklentisiz değil, kırmızı.'),
+      N('Ali kırmızı, Cem kırmızı, Doruk kırmızı, Barış sarı','Doruk saatler bekleyebilir (sarı), Barış yürüyor (yeşil).')], {learn:'Renk: kırmızı acil, sarı gecikebilir, yeşil hafif, gri/mavi beklentisiz, siyah ölü. Kırmızı genellikle acil, sarı öncelikli, yeşil rutin tahliye edilir.'}),
     S('Tek bir ünite tam kanın var. İki acil yaralı: Ali ve Cem. Doğru yaklaşım?', [
       Y('En kötü durumdakinden başlar, ikisini de sık yeniden değerlendiririm; durumu komutaya bildirip ek kan ve tahliye isterim','Doğru. Kaynakları paylaştır, bildir, yeniden değerlendir.'),
       N('Kimseye vermem, eşit olsun','Kaynak kullanılmazsa iki kişi de kaybedilebilir.'),
@@ -1565,7 +1592,7 @@ scen:[{title:'Dört yaralı', phase:'tfc', drain:0.8,
       N('A4','Herkes acil değil.'),
       N('D4','Acil yaralılar var.'),
       N('Sadece A1','İki acil yaralı var.')], {learn:'Satır 3: önceliğe göre sayı. A acil, C öncelikli, D rutin. Kategoriler arasında "break".'})
-  ], end:'Birinci tur: hayat kurtar ve ayır. İkinci tur: acil, öncelikli, rutin. Sürekli yeniden değerlendir, bildir.'}]
+  ], end:'Birinci tur: hayat kurtar ve ayır. İkinci tur: acil, öncelikli, rutin. Renkler: kırmızı, sarı, yeşil, gri/mavi, siyah. Sürekli yeniden değerlendir, bildir.'}]
 });
 
 /* ================= Final ================= */
