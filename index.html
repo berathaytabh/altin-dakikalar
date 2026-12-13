@@ -229,7 +229,7 @@ const GLOSS = {
   'TBH': 'Travmatik beyin hasarı. Kafa travmasına bağlı beyin yaralanması.',
   'Herniasyon': 'Şişen beynin kafatası içinde yer değiştirip sıkışması. Belirtisi: asimetrik, sabit/geniş göz bebeği veya anormal duruş.',
   'Hipertonik salin': 'Yüksek tuzlu serum. Beyin dokusundaki suyu çekerek kafa içi basıncı düşürür. Kan kaybını yerine koymaz.',
-  'CWMP': 'Combat Wound Medication Pack: Muharebe Yarası İlaç Paketi. Görevine devam edebilen yaralının kendisinin aldığı ağızdan ilaçlar (parasetamol, meloksikam, suzetrigin).',
+  'CWMP': 'Combat Wound Medication Pack: Muharebe Yarası İlaç Paketi. Görevine devam edebilen yaralının kendisinin aldığı ağızdan ilaçlar. Türkiye’de: parasetamol ve meloksikam (kılavuzdaki suzetrigin Türkiye’de ruhsatlı değil).',
   'Ketamin': 'Güçlü ağrı kesici. Solunumu ve tansiyonu az baskıladığı için şoktaki yaralıda da kullanılabilir.',
   'Nistagmus': 'Gözlerde istemsiz, ritmik titreme. Ketaminde yeterli doza ulaşıldığını gösterir.',
   'Eviserasyon': 'Karın yarasından iç organların (bağırsakların) dışarı çıkması.',
@@ -327,24 +327,30 @@ const DRUGS = [
       N('400 mL/saat','80 kg üstündeki her 10 kg için +100 mL/saat eklenmeli.'),
       N('1000 mL/saat','Hesap: 400 + 200 = 600.'),
       N('4000 mL/saat','Çok fazla.')]}]},
-  {g:'Antibiyotikler', n:'Sefadroksil', kisa:'Ağızdan alabilen yaralıda tercih',
-   ne:'Antibiyotik: savaş yaralarına giren mikropların enfeksiyon yapmasını önler.',
+  {g:'Antibiyotikler', n:'Sefaleksin', kisa:'Türkiye’de ağızdan tercih',
+   ne:'Antibiyotik: savaş yaralarına giren mikropların enfeksiyon yapmasını önler. Ağızdan alınır.',
    ne_zaman:'Tüm açık muharebe yaralarında ve invaziv girişimlerde, yaralı ağızdan ilaç alabiliyorsa. Delici göz yaralanmasında da seçenek.',
-   doz:'1 g ağızdan, günde bir.',
-   dikkat:'Alternatif: sefaleksin 500 mg ağızdan, 6 saatte bir.',
-   qs:[{q:'Bilinci açık, yutabilen, bacağında açık şarapnel yarası olan yaralıya hangi antibiyotik?', o:[
-      Y('Sefadroksil 1 g ağızdan, günde bir','Ağızdan alabilen yaralıda tercih edilen antibiyotik.'),
+   doz:'500 mg ağızdan, 6 saatte bir (günde dört kez).',
+   dikkat:'Ülkemizde: kılavuzun ilk seçeneği sefadroksil Türkiye’de düzenli bulunmadığından ağızdan antibiyotik olarak sefaleksin kullanılır (Tatlı 2026).',
+   qs:[{q:'Bilinci açık, yutabilen, bacağında açık şarapnel yarası olan yaralıya (Türkiye’de) hangi antibiyotik?', o:[
+      Y('Sefaleksin 500 mg ağızdan, 6 saatte bir','Türkiye’de ağızdan alabilen yaralıda kullanılan antibiyotik.'),
       N('Seftriakson 2 g IV','Ağızdan alamayan (şok, bilinç kaybı) yaralı içindir.'),
-      N('Moksifloksasin 400 mg','2026 kılavuzunda yerini sefadroksile bıraktı.'),
-      N('Antibiyotik gerekmez','Tüm açık muharebe yaralarında antibiyotik önerilir.')]}]},
-  {g:'Antibiyotikler', n:'Sefaleksin', kisa:'Ağızdan alternatif',
-   ne:'Sefadroksil ile aynı aileden antibiyotik.',
-   ne_zaman:'Sefadroksil yoksa, ağızdan alabilen yaralıda.',
-   doz:'500 mg ağızdan, 6 saatte bir (günde dört kez).', dikkat:'',
-   qs:[{q:'Sefadroksil yok. Ağızdan alternatif ve dozu?', o:[
-      Y('Sefaleksin 500 mg, 6 saatte bir','Kılavuzdaki alternatif.'),
-      N('Sefaleksin 1 g, günde bir','Bu sefadroksilin dozudur.'),
+      N('Moksifloksasin 400 mg','2026 kılavuzundan çıkarıldı.'),
+      N('Antibiyotik gerekmez','Tüm açık muharebe yaralarında antibiyotik önerilir.')]},
+     {q:'Sefaleksin dozu?', o:[
+      Y('500 mg ağızdan, 6 saatte bir','Günde dört kez.'),
+      N('1 g, günde bir','Bu sefadroksilin dozudur; sefadroksil Türkiye’de düzenli bulunmaz.'),
+      N('2 g IV, günde bir','Bu seftriakson dozudur.'),
+      N('15 mg, günde bir','Bu meloksikam dozudur.')]}]},
+  {g:'Antibiyotikler', n:'Sefadroksil (Türkiye’de düzenli yok)', kisa:'Kılavuzun seçeneği · müttefik kitinde',
+   ne:'Sefaleksin ile aynı aileden antibiyotik. TCCC 2026 kılavuzunda ağızdan ilk seçenek.',
+   ne_zaman:'Türkiye’de düzenli bulunmadığı için yerine sefaleksin kullanılır.',
+   doz:'Kılavuz dozu: 1 g ağızdan, günde bir.',
+   dikkat:'Müttefik kitinde görülür ve verilirse yaralı kartına yazılır.',
+   qs:[{q:'Kılavuzdaki sefadroksil Türkiye’de düzenli bulunmaz. Yutabilen yaralıya yerine ne verilir?', o:[
+      Y('Sefaleksin 500 mg ağızdan, 6 saatte bir','Ülkemizde kullanılan ağızdan antibiyotik.'),
       N('Seftriakson 2 g ağızdan','Seftriakson ağızdan verilmez.'),
+      N('Antibiyotik verilmez','Tüm açık muharebe yaralarında antibiyotik önerilir.'),
       N('Meloksikam 15 mg','Meloksikam ağrı kesicidir, antibiyotik değil.')]}]},
   {g:'Antibiyotikler', n:'Seftriakson', kisa:'Ağızdan alamayan yaralıda',
    ne:'Damar, kemik veya kas içine verilen antibiyotik. Yaralı yutamıyorsa veya şokta mideden emilim zayıfsa kullanılır.',
@@ -353,7 +359,7 @@ const DRUGS = [
    dikkat:'Kalsiyum içeren solüsyonlarla karıştırılmaz veya aynı anda verilmez.',
    qs:[{q:'Şoktaki, yutamayan yaralıya hangi antibiyotik?', o:[
       Y('Seftriakson 2 g IV/IO/IM, günde bir','Ağızdan alamayan yaralıda kılavuzun önerisi.'),
-      N('Sefadroksil 1 g ağızdan','Şoktaki yaralı yutamaz ve mideden emilim zayıftır.'),
+      N('Sefaleksin 500 mg ağızdan','Şoktaki yaralı yutamaz ve mideden emilim zayıftır.'),
       N('Ertapenem 1 g','2026 kılavuzunda yerini seftriaksona bıraktı.'),
       N('Antibiyotik şokta verilmez','Açık yarası varsa verilir; yol IV/IO/IM olur.')]}]},
   {g:'Ağrı ve bulantı', n:'Parasetamol (asetaminofen)', kisa:'CWMP · hafif-orta ağrı',
@@ -371,18 +377,18 @@ const DRUGS = [
    doz:'15 mg ağızdan, günde bir.', dikkat:'',
    qs:[{q:'Meloksikam dozu?', o:[
       Y('15 mg ağızdan, günde bir','CWMP içinde.'),
-      N('100 mg ağızdan, 12 saatte bir','Bu suzetriginin başlangıç dozuna benziyor.'),
-      N('1 g ağızdan','Bu sefadroksilin dozudur.'),
+      N('400 mg ağızdan, 8 saatte bir','Meloksikam dozu 15 mg’dır.'),
+      N('500 mg ağızdan, 6 saatte bir','Bu sefaleksinin dozudur.'),
       N('50 mg IN','IN ketamin dozudur.')]}]},
-  {g:'Ağrı ve bulantı', n:'Suzetrigin', kisa:'CWMP · 2026’da eklendi',
+  {g:'Ağrı ve bulantı', n:'Suzetrigin (Türkiye’de ruhsatsız)', kisa:'Kılavuzda CWMP · müttefik kitinde',
    ne:'Sinirlerde ağrı sinyalini taşıyan bir kanalı engelleyerek ağrıyı keser. Opioid değildir, bilinci bulandırmaz.',
-   ne_zaman:'Görevine devam edebilen yaralı (CWMP).',
-   doz:'Başlangıçta 100 mg ağızdan (2 × 50 mg), ardından 12 saatte bir 50 mg.', dikkat:'',
-   qs:[{q:'2026 kılavuzunda CWMP’ye eklenen ilaç ve başlangıç dozu?', o:[
-      Y('Suzetrigin, 100 mg ağızdan; sonra 12 saatte bir 50 mg','Görevine devam edebilen yaralı için.'),
-      N('Fentanil pastil','2026’da ana algoritmadan çıkarıldı.'),
+   ne_zaman:'TCCC 2026 kılavuzu CWMP’ye ekledi. Türkiye’de ruhsatlı olmadığından ülkemizde CWMP iki ilaçtır: parasetamol ve meloksikam.',
+   doz:'Kılavuz dozu: başlangıçta 100 mg ağızdan, ardından 12 saatte bir 50 mg.', dikkat:'Müttefik kitinde görülür ve verilirse yaralı kartına yazılır.',
+   qs:[{q:'Türkiye’de görevine devam edebilen yaralının ilaç paketi (CWMP) hangi ilaçlardan oluşur?', o:[
+      Y('Parasetamol 1000–1300 mg (8 saatte bir) ve meloksikam 15 mg (günde bir)','Kılavuzdaki suzetrigin Türkiye’de ruhsatlı değil; paket iki ilaçtır.'),
+      N('Parasetamol, meloksikam ve suzetrigin','Suzetrigin Türkiye’de ruhsatlı değil.'),
       N('Ketamin 100 mg IM','Ketamin görev yapamayan yaralı için sağlık personelince verilir.'),
-      N('Morfin 10 mg','CWMP’de yer almaz.')]}]},
+      N('Fentanil pastil','Kılavuzdan çıkarıldı.')]}]},
   {g:'Ağrı ve bulantı', n:'Ketamin', kisa:'Şiddetli ağrı · görev yapamayan yaralı',
    ne:'Güçlü ağrı kesicidir. Solunumu ve tansiyonu çok az baskıladığı için şoktaki yaralıda da güvenlidir.',
    ne_zaman:'Muharebeye devam edemeyen, şiddetli ağrısı olan yaralı (sağlık personeli uygular).',
@@ -403,15 +409,15 @@ const DRUGS = [
       N('Göz bebeklerinde tek taraflı genişleme','Bu herniasyon belirtisi olabilir; acil durumdur.'),
       N('Gözlerin kızarması','Bitiş noktası değil.'),
       N('Hiçbir değişiklik','Nistagmus bitiş noktalarındandır.')]}]},
-  {g:'Ağrı ve bulantı', n:'Esketamin', kisa:'Burundan, 2026’da eklendi',
-   ne:'Ketaminin burundan verilen, iğnesiz seçeneği.',
-   ne_zaman:'Muharebeye devam edemeyen, şiddetli ağrısı olan yaralı.',
-   doz:'14 veya 28 mg IN, tek doz.', dikkat:'Benzodiazepinle birlikte verilmez.',
-   qs:[{q:'Esketamin dozu ve yolu?', o:[
-      Y('14 veya 28 mg, burundan (IN)','2026 kılavuzunda eklenen iğnesiz seçenek.'),
-      N('100 mg IM','Bu ketamin IM dozudur.'),
-      N('250 mL IV','Bu hipertonik salin hacmi.'),
-      N('15 mg ağızdan','Meloksikam dozu.')]}]},
+  {g:'Ağrı ve bulantı', n:'Esketamin (Türkiye’de sahada yok)', kisa:'Kılavuzda burundan · yerine ketamin',
+   ne:'Ketaminin burundan verilen, iğnesiz seçeneği. TCCC 2026 kılavuzunda var.',
+   ne_zaman:'Türkiye’de sahada bulunmaz; ülkemizde yerine ketamin kullanılır (100 mg IM, 50 mg IN veya 25 mg IV/IO).',
+   doz:'Kılavuz dozu: 14 veya 28 mg IN, tek doz.', dikkat:'Müttefik kitinde görülür ve verilirse yaralı kartına yazılır. Benzodiazepinle birlikte verilmez.',
+   qs:[{q:'Esketamin Türkiye’de sahada yok. Görev yapamayan, damar yolu olmayan yaralıya burundan ağrı kesici?', o:[
+      Y('Ketamin 50 mg burundan (IN)','Ülkemizde esketamin yerine ketamin kullanılır.'),
+      N('Esketamin 28 mg IN','Türkiye’de sahada bulunmaz.'),
+      N('Meloksikam 15 mg burundan','Meloksikam ağızdan alınır ve şiddetli ağrıda yetersizdir.'),
+      N('Midazolam','Ağrı kesici değildir; ketaminle önerilmez.')]}]},
   {g:'Ağrı ve bulantı', n:'Ondansetron', kisa:'Bulantı ve kusma',
    ne:'Bulantı ve kusmayı keser. Kusma yaralının hava yolunu tıkayabilir.',
    ne_zaman:'Ağrı kesici sonrası veya travmaya bağlı bulantı/kusma.',
@@ -686,20 +692,20 @@ CH.push({id:'kanama', title:'M – Masif kanama', sub:'Turnike, yara doldurma, k
 lessons:[
   L('Taktik Saha Bakımına geçiş','Ateş baskılandı. Sıra:<ol><li>Güvenlik çemberi, durum farkındalığı</li><li>Gerekirse triyaj</li><li><b>MARCH</b>, önce masif kanama</li></ol>'),
   L('Fark edilmemiş kanama','Yaralının tüm vücudunu (koltuk altları, kasık, sırt, kalça) eldivenli ellerinle tara ve ellerine bak: kan var mı? Buna <b>kan taraması</b> denir.<br><br>Kılavuz: <i>"Fark edilmemiş herhangi bir kanama olup olmadığını değerlendirin ve tüm kanama kaynaklarını kontrol altına alın."</i>'),
-  L('Turnike: Taktik Saha Bakımında','Turnikeye uygun, hayatı tehdit eden kanamada veya travmatik ampütasyonda:<ul><li>Kanama bölgesinin <b>5–7 cm üstüne</b></li><li><b>Doğrudan cilde</b> (üniforma üzerine değil)</li><li>İlk turnike kanamayı durdurmazsa, ilkinin <b>hemen yanına ikinci turnike</b>.</li></ul>'),
-  L('Turnike adımları','<ol><li>Yarayı aç ve değerlendir.</li><li>Uzvu ilmekten geçir, yaranın 5–7 cm üstüne, cilde yerleştir.</li><li>Kayışı olabildiğince sıkı çek, kendi üzerine yapıştır.</li><li>Çubuğu kanama durana kadar çevir.</li><li>Çubuğu klipse kilitle, güvenlik kayışını tak.</li><li>Uygulama saatini yaz.</li></ol>Kanama durmalı ve turnikenin altında <b>distal nabız</b> alınmamalıdır.'),
+  L('Turnike: Taktik Saha Bakımında','Turnikeye uygun, hayatı tehdit eden kanamada veya travmatik ampütasyonda:<ul><li>Kanama bölgesinin <b>5–8 cm (2–3 inç) üstüne</b></li><li><b>Doğrudan cilde</b> (üniforma üzerine değil)</li><li>İlk turnike kanamayı durdurmazsa, ilkinin <b>hemen yanına ikinci turnike</b>.</li></ul>'),
+  L('Turnike adımları','<ol><li>Yarayı aç ve değerlendir.</li><li>Uzvu ilmekten geçir, yaranın 5–8 cm üstüne, cilde yerleştir.</li><li>Kayışı olabildiğince sıkı çek, kendi üzerine yapıştır.</li><li>Çubuğu kanama durana kadar çevir.</li><li>Çubuğu klipse kilitle, güvenlik kayışını tak.</li><li>Uygulama saatini yaz.</li></ol>Kanama durmalı ve turnikenin altında <b>distal nabız</b> alınmamalıdır.'),
   L('Turnike takılamayan yerler','Kasık, koltuk altı ve boyun <b>kavşak bölgeleridir</b>; buralara klasik turnike takılamaz.<br><br>Çözüm: <b>hemostatik gazlı bez</b>. CoTCCC’nin tercihi <b>Combat Gauze</b>; alternatifler Celox Gauze, ChitoGauze, derin ve dar yaralar için <b>XStat</b>.'),
   L('Yara doldurma','<ol><li>En aktif kanayan noktayı bul, hemen bastır.</li><li>Hemostatik gazlı bezi kanayan noktanın üstüne, yaranın içine sıkıca doldur.</li><li><b>En az 3 dakika</b> kesintisiz bastır.</li><li>Kanama durmazsa bezi çıkarıp yenisini (aynı veya farklı tür) uygula.</li><li>Basınçlı bandajla sabitle, altında nabız kontrol et.</li></ol>XStat sahada <b>çıkarılmaz</b>.'),
   L('Kavşak turnike ve iTClamp','Kanama bölgesi kavşak turnikeye uygunsa, cihaz hazır olur olmaz <b>hemen</b> uygula. Hazırlanırken gazlı bezle bastırmaya devam et.<br><br>Baş ve boyunda yara kenarları kolayca yaklaştırılabiliyorsa <b>iTClamp</b> kullanılabilir (önce yarayı doldur). Göze 1 cm’den yakın uygulanmaz; boyunda şişen hematom ve hava yolu izlenir.'),
-  L('Turnikeyi yeniden konumlandırma (2026)','Ateş altında üniforma üstüne takılan turnike, güvenli alanda yeniden değerlendirilir:<ol><li>Yarayı aç, turnike gerekli mi bak.</li><li>Gerekliyse yaranın <b>5–7 cm üstüne, cilde ikinci turnikeyi</b> tak.</li><li><b>Sonra</b> ilk turnikeyi gevşet.</li><li>Kanamanın durduğunu, distal nabzın olmadığını kontrol et.</li></ol>Sıra önemlidir: önce yenisi, sonra eskisi. Böylece kanama kontrolü hiç kaybedilmez.', 'warn'),
+  L('Turnikeyi yeniden konumlandırma (2026)','Ateş altında üniforma üstüne takılan turnike, güvenli alanda yeniden değerlendirilir:<ol><li>Yarayı aç, turnike gerekli mi bak.</li><li>Gerekliyse yaranın <b>5–8 cm üstüne, cilde ikinci turnikeyi</b> tak.</li><li><b>Sonra</b> ilk turnikeyi gevşet.</li><li>Kanamanın durduğunu, distal nabzın olmadığını kontrol et.</li></ol>Sıra önemlidir: önce yenisi, sonra eskisi. Böylece kanama kontrolü hiç kaybedilmez.', 'warn'),
   L('Turnikeyi dönüştürme ve süreler','Üç koşul birlikteyse turnike hemostatik veya basınçlı pansumana çevrilir: yaralı <b>şokta değil</b>, yara <b>yakından izlenebiliyor</b>, turnike <b>ampütasyon için değil</b>.<ul><li>Mümkünse <b>2 saatten kısa</b> sürede dönüştür.</li><li>Temel seviye personel (ASM/CLS), sağlık personeli yönlendirmezse <b>2 saatten sonra</b> rotasyon denemez; turnike yerinde kalır ve izlenir.</li><li><b>6 saatten uzun</b> kalmış turnike, yakın izlem ve laboratuvar yoksa sahada çıkarılmaz.</li></ul>'),
   L('Turnikeyi işaretle','Tüm turnikeleri açıkta bırak; <b>uygulama saatini</b> kalıcı kalemle turnikenin üzerine ve yaralı kartına (DD 1380) yaz. Yeniden uygulama, rotasyon ve çıkarma saatleri de yazılır.')
 ],
 quiz:[
   {q:'Taktik Saha Bakımında turnike nereye takılır?', o:[
-    Y('Kanamanın 5–7 cm üstüne, doğrudan cilde','Kılavuzun TFC kuralı.'),
+    Y('Kanamanın 5–8 cm (2–3 inç) üstüne, doğrudan cilde','Kılavuzun TFC kuralı: 2–3 inç, yani yaklaşık 5–8 cm.'),
     N('Üniforma üzerine, yüksek ve sıkı','Bu ateş altındaki kuraldır.'),
-    N('Yaranın tam üstüne','Yaranın üstüne değil, 5–7 cm proksimaline.'),
+    N('Yaranın tam üstüne','Yaranın üstüne değil, 5–8 cm proksimaline.'),
     N('Yaranın altına','Kanama kalpten gelir; turnike yaranın üstüne (proksimale) takılır.')]},
   {q:'Kasıktan şiddetli kanama var. İlk tercih?', o:[
     Y('Hemostatik gazlı bezle yarayı doldurup en az 3 dakika bastırmak','Kasık kavşak bölgedir; klasik turnike takılamaz.'),
@@ -712,7 +718,7 @@ quiz:[
     N('1 dakika','1 dakika turnike standardıdır; gazlı bez en az 3 dakika.'),
     N('Bastırmaya gerek yok','Bası şarttır (XStat dışında).')]},
   {q:'Üniforma üstündeki turnikeyi yeniden konumlandırmanın doğru sırası?', o:[
-    Y('Önce yeni turnikeyi 5–7 cm üstte cilde tak, sonra eskisini gevşet','Kanama kontrolü hiç kaybedilmez (2026 kılavuzu).'),
+    Y('Önce yeni turnikeyi 5–8 cm üstte cilde tak, sonra eskisini gevşet','Kanama kontrolü hiç kaybedilmez (2026 kılavuzu).'),
     N('Önce eskisini çıkar, sonra yenisini tak','Arada kanama yeniden başlar.'),
     N('Eskisini gevşet, kanamaya bak, sonra karar ver','Kontrolsüz kanamaya yol açar.'),
     N('Hiç dokunma, öyle kalsın','Kılavuz yeniden değerlendirmeyi ister.')]},
@@ -754,10 +760,10 @@ scen:[{title:'Er Can’ın bacağı', phase:'tfc', drain:0.9,
       N('Kavşak turnikeyi de mutlaka takarım','Kanama kontrol altındaysa gerek yok; kavşak turnike kanama devam ederse veya uygunsa hemen kullanılır.')], {learn:'Kanama durunca basınçlı bandajla sabitle; bandajın altında dolaşımı kontrol et.',
       fx:{v:{kan:'Kontrol altında'}, add:[{at:'kasik-sol',k:'band'}], drain:0.1}}),
     S('Şimdi sağ uyluktaki, üniforma üstüne takılmış turnikeye dönüyorsun. Doğru yaklaşım?', [
-      Y('Yarayı açarım; gerekliyse 5–7 cm üstüne cilde ikinci turnike takıp sonra ilkini gevşetirim','Doğru. 2026 kılavuzunun yeniden konumlandırma kuralı.'),
+      Y('Yarayı açarım; gerekliyse 5–8 cm üstüne cilde ikinci turnike takıp sonra ilkini gevşetirim','Doğru. 2026 kılavuzunun yeniden konumlandırma kuralı.'),
       N('İlk turnikeyi hemen çıkarırım','Kanama kontrolü kaybolur.'),
       N('İlkini gevşetir, sonra yenisini takarım','Arada kanama başlar; sıra önce yenisi, sonra eskisi.'),
-      N('Hiç dokunmam','Kılavuz turnikenin yeniden değerlendirilmesini ister.')], {learn:'Yeniden konumlandırma: önce yeni turnike yaranın 5–7 cm üstüne, cilde; sonra eski turnikeyi gevşet.',
+      N('Hiç dokunmam','Kılavuz turnikenin yeniden değerlendirilmesini ister.')], {learn:'Yeniden konumlandırma: önce yeni turnike yaranın 5–8 cm üstüne, cilde; sonra eski turnikeyi gevşet.',
       fx:{add:[{at:'sag-uyluk',k:'tq'}]}}),
     S('Yeni turnikeyi sıktın ama ayak bileğinde hâlâ nabız alıyorsun ve yaradan sızıntı var. Ne yaparsın?', [
       Y('Turnikeyi daha fazla sıkarım veya hemen yanına bir turnike daha takarım','Doğru. Kanama durmalı, distal nabız kaybolmalı.'),
@@ -1126,20 +1132,21 @@ scen:[{title:'Er Deniz’in kafası', phase:'tfc', drain:0.6,
 CH.push({id:'paws', title:'PAWS – Ağrı, antibiyotik, yaralar', sub:'CWMP, ketamin, antibiyotikler, göz, karın, yanık, atel',
 lessons:[
   L('Ağrı tedavisinin amacı','Muharebede amaç ağrıyı tamamen yok etmek veya yaralıyı bayıltmak değildir. Amaç: <b>hava yolu, solunum ve zihinsel durumu koruyarak</b> ağrıyı katlanılabilir düzeye indirmek.'),
-  L('Görevine devam edebilen yaralı: CWMP','Muharebe Yarası İlaç Paketi (CWMP) yaralının kendisi tarafından alınır:<ul><li><b>Parasetamol</b> 1000–1300 mg ağızdan, 8 saatte bir</li><li><b>Meloksikam</b> 15 mg ağızdan, günde bir</li><li><b>Suzetrigin</b> 100 mg ağızdan, sonra 12 saatte bir 50 mg (2026’da eklendi)</li></ul>Bu ilaçlar bilinci bulandırmaz; yaralı silahını kullanmaya devam edebilir.'),
-  L('CWMP ilaçları ne işe yarar?','<b>Parasetamol:</b> ağrı ve ateşi azaltır, kanamayı artırmaz.<br><b>Meloksikam:</b> ağrı ve iltihabı azaltır.<br><b>Suzetrigin:</b> sinirdeki ağrı sinyalini taşıyan bir kanalı engeller; opioid değildir, bilinci bulandırmaz.', 'info'),
-  L('Görev yapamayan yaralı: ketamin','CWMP’ye ek olarak taktik sağlık personeli şunlardan birini verir:<ul><li><b>Ketamin 100 mg IM</b></li><li><b>Ketamin 50 mg IN</b> (yüksek konsantrasyonlu 100 mg/mL form)</li><li><b>Ketamin 25 mg IV/IO</b>, 1 dakikada yavaş</li><li><b>Esketamin 14 veya 28 mg IN</b>, tek doz</li></ul>Gerekirse <b>30 dakikada bir</b> tekrar. Bitiş noktası: ağrının azalması veya <b>nistagmus</b>.'),
+  L('Görevine devam edebilen yaralı: CWMP','Muharebe Yarası İlaç Paketi (CWMP) yaralının kendisi tarafından alınır:<ul><li><b>Parasetamol</b> 1000–1300 mg ağızdan, 8 saatte bir</li><li><b>Meloksikam</b> 15 mg ağızdan, günde bir</li></ul>Kılavuz pakete <b>suzetrigini</b> de ekledi; Türkiye’de ruhsatlı olmadığından ülkemizde paket bu iki ilaçtır.<br><br>Bu ilaçlar bilinci bulandırmaz; yaralı silahını kullanmaya devam edebilir.'),
+  L('CWMP ilaçları ne işe yarar?','<b>Parasetamol:</b> ağrı ve ateşi azaltır, kanamayı artırmaz.<br><b>Meloksikam:</b> ağrı ve iltihabı azaltır.', 'info'),
+  L('Görev yapamayan yaralı: ketamin','CWMP’ye ek olarak taktik sağlık personeli şunlardan birini verir:<ul><li><b>Ketamin 100 mg IM</b></li><li><b>Ketamin 50 mg IN</b> (yüksek konsantrasyonlu 100 mg/mL form)</li><li><b>Ketamin 25 mg IV/IO</b>, 1 dakikada yavaş</li></ul>Kılavuzdaki <b>esketamin</b> (14 veya 28 mg IN) Türkiye’de sahada bulunmaz; ülkemizde ketamin kullanılır.<br>Gerekirse <b>30 dakikada bir</b> tekrar. Bitiş noktası: ağrının azalması veya <b>nistagmus</b>.'),
   L('Ketamin ne işe yarar?','Güçlü bir ağrı kesicidir. Solunumu ve tansiyonu çok az baskıladığı için <b>şoktaki yaralıda da güvenlidir</b>. Gözlerde ritmik titreme (nistagmus) yeterli dozun işaretidir.', 'info'),
   L('Ketamin güvenlik kuralları','<ul><li>Vermeden önce <b>AVPU</b>’yu yaralı kartına yaz.</li><li>Yaralının <b>silahını al</b>, telsizini devre dışı bırakmayı düşün.</li><li>Hava yolu, solunum ve dolaşımı yakından izle.</li><li>Solunum azalırsa başı "koklama pozisyonuna" getir; yetmezse solutma desteği.</li><li><b>Benzodiazepinler</b> (örn. midazolam) ketamin/esketaminle birlikte <b>önerilmez</b>; kısmi dissosiyasyonda benzodiazepin yerine daha fazla ketamin daha güvenlidir.</li><li>TBH ve göz yaralanması ketamine engel değildir, ama dikkatli kullan.</li><li>Bulantı/kusma için <b>ondansetron 4 mg</b>, 8 saatte bir.</li></ul>', 'warn'),
-  L('Antibiyotikler','Savaş yaraları toprak, kumaş ve metal parçalarıyla kirlenir. <b>Tüm açık muharebe yaralarında</b> ve invaziv girişimlerde antibiyotik önerilir.<ul><li>Ağızdan alabiliyorsa: <b>sefadroksil 1 g</b> ağızdan, günde bir (alternatif: sefaleksin 500 mg, 6 saatte bir)</li><li>Ağızdan alamıyorsa (şok, bilinç kaybı): <b>seftriakson 2 g IV/IO/IM</b>, günde bir</li></ul>Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır; bu yüzden iğneyle verilir.'),
-  L('Delici göz yaralanması','<ul><li>Görmeyi hızlı alan testiyle değerlendir, kaydet.</li><li>Gözü <b>sert göz kalkanıyla</b> kapat; <b>baskılı pansuman değil</b> (göze bası içeriğini dışarı itebilir).</li><li>En kısa sürede <b>seftriakson 2 g IV/IM</b> veya <b>sefadroksil 1 g</b> ağızdan.</li></ul>'),
+  L('Antibiyotikler','Savaş yaraları toprak, kumaş ve metal parçalarıyla kirlenir. <b>Tüm açık muharebe yaralarında</b> ve invaziv girişimlerde antibiyotik önerilir.<ul><li>Ağızdan alabiliyorsa: <b>sefaleksin 500 mg</b> ağızdan, 6 saatte bir</li><li>Ağızdan alamıyorsa (şok, bilinç kaybı): <b>seftriakson 2 g IV/IO/IM</b>, günde bir</li></ul>Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır; bu yüzden iğneyle verilir.'),
+  L('Delici göz yaralanması','<ul><li>Görmeyi hızlı alan testiyle değerlendir, kaydet.</li><li>Gözü <b>sert göz kalkanıyla</b> kapat; <b>baskılı pansuman değil</b> (göze bası içeriğini dışarı itebilir).</li><li>En kısa sürede <b>seftriakson 2 g IV/IM</b> veya yutabiliyorsa <b>sefaleksin 500 mg</b> ağızdan, 6 saatte bir.</li></ul>'),
+  L('Ülkemizdeki ilaçlar','Kılavuz ABD ve müttefik kitlerine göre yazılmıştır. Üç ilacı Türkiye’de sahada bulamazsın; yerlerine şunlar kullanılır:<ul><li><b>Sefadroksil</b> (ağızdan antibiyotik) Türkiye’de düzenli bulunmaz → <b>sefaleksin 500 mg</b> ağızdan, 6 saatte bir.</li><li><b>Suzetrigin</b> (CWMP’nin üçüncü ilacı) Türkiye’de ruhsatlı değil → yerine bir ilaç konmaz; CWMP <b>parasetamol 1000–1300 mg</b> (8 saatte bir) ve <b>meloksikam 15 mg</b> (günde bir) olarak iki ilaçtır.</li><li><b>Esketamin</b> (burundan ağrı kesici) Türkiye’de sahada bulunmaz → <b>ketamin</b> 100 mg IM, 50 mg IN veya 25 mg IV/IO.</li></ul>Bu üç ilaç müttefik kitinde görülür ve verilirse <b>yaralı kartına yazılır</b>.<br><br><span class="dim">Kaynak: Tatlı M. Taktik Muharebe Yaralı Bakımı: Muharip Sıhhiye İçin Taktik Tıp. Özgür Yayınları, 2026. CC BY 4.0.</span>', 'warn'),
   L('Karın yarası: eviserasyon','Bağırsaklar dışarı çıktıysa:<ul><li>Kanamayı kontrol et; kirliyse temiz (ılık) sıvıyla durula.</li><li>Organları nemli steril pansuman veya su geçirmez örtüyle ört.</li><li>Sızıntı yoksa ve kanama kontrol altındaysa <b>tek, kısa (60 saniyeden kısa)</b> yerine koyma denemesi yapılabilir.</li><li>Olmazsa şeffaf, su geçirmez, yapışmayan malzemeyle (IV torbası, streç film) ört ve yapışkan pansumanla sabitle.</li><li>Organları zorla geri <b>itme</b>. Yaralıya ağızdan <b>hiçbir şey verme</b>.</li></ul>'),
   L('Yanıklar','<ul><li>Yanık hastası değil, <b>yanığı olan bir travma yaralısı</b> gibi tedavi et (önce MARCH).</li><li>Kapalı alanda yüz yanığı → solunum yolu yanığı olabilir; hava yolunu ve SpO₂’yi yakından izle.</li><li>Yüzdeyi <b>dokuzlar kuralı</b>yla en yakın %10’a yuvarla: baş %9, her kol %9, gövde önü %18, arkası %18, her bacak %18.</li><li>Kuru, steril pansumanla ört; %20 üstünde ısı yansıtıcı örtüye sar.</li><li><b>%20 TBSA üstü</b>: ringer laktat/serum fizyolojik, <b>%TBSA × 10 mL/saat</b> (40–80 kg); 80 kg üstü her 10 kg için +100 mL/saat.</li><li>Hemorajik şok varsa önce o. Sadece yanık için antibiyotik gerekmez. Yanıklılar hipotermiye çok hassastır.</li></ul>'),
   L('Atel ve KPR','<b>Kırıkları atelle</b> ve atelden sonra nabzı tekrar kontrol et.<br><br><b>KPR:</b> Nabzı, solunumu ve başka yaşam belirtisi olmayan patlama veya penetran travma yaralısına muharebe alanında KPR başarılı olmaz, denenmez. Ancak gövde travması olan ve nabzı/solunumu olmayan yaralıya, bakım sonlandırılmadan önce tansiyon pnömotoraksı dışlamak için <b>çift taraflı iğne dekompresyonu</b> yapılır.')
 ],
 quiz:[
   {q:'Görevine devam edebilen, kolunda şarapnel yarası olan asker ağrı için ne alır?', o:[
-    Y('CWMP: parasetamol, meloksikam, suzetrigin (ağızdan)','Bilinci bulandırmaz, görevine devam eder.'),
+    Y('CWMP: parasetamol ve meloksikam (ağızdan)','Bilinci bulandırmaz, görevine devam eder. Suzetrigin Türkiye’de ruhsatlı değil.'),
     N('Ketamin 100 mg IM','Bilinci etkiler; görev yapamayan yaralı içindir.'),
     N('Fentanil pastil','2026’da ana algoritmadan çıkarıldı.'),
     N('Hiçbir şey','Ağrı tedavi edilir.')]},
@@ -1150,7 +1157,7 @@ quiz:[
     N('Parasetamol','CWMP ile birlikte kullanılır.')]},
   {q:'Şoktaki yaralının açık yarası için antibiyotik?', o:[
     Y('Seftriakson 2 g IV/IO/IM','Ağızdan alamayan yaralı için.'),
-    N('Sefadroksil 1 g ağızdan','Şokta yutamaz, emilim zayıf.'),
+    N('Sefaleksin 500 mg ağızdan','Şokta yutamaz, emilim zayıf.'),
     N('Antibiyotik gerekmez','Tüm açık muharebe yaralarında önerilir.'),
     N('Meloksikam','Antibiyotik değil.')]},
   {q:'Delici göz yaralanmasında göz nasıl kapatılır?', o:[
@@ -1178,19 +1185,19 @@ scen:[
       Y('Kendisi CWMP’yi alsın (ağızdan)','Doğru. Görev yapabilen yaralı için.'),
       N('Ketamin 100 mg IM','Bilinci etkiler, silah taşıyamaz; görev yapamayan yaralı içindir.'),
       N('Hiçbir şey, dayanır','Ağrı tedavi edilir; performansı etkiler.'),
-      N('Midazolam','Kılavuzun ağrı önerilerinde yok.')], {learn:'Muharebeye devam edebilen yaralı: CWMP (parasetamol, meloksikam, suzetrigin), kendisi alır.'}),
-    D('CWMP’deki 2026’da eklenen ilacın başlangıç dozu?', [
-      G('İlaç','2026’da CWMP’ye eklenen, opioid olmayan ağrı kesici suzetrigindir.', [
-        Y('Suzetrigin','Doğru.'), N('Fentanil','Ana algoritmadan çıkarıldı.'), N('Ketamin','CWMP’de yok.'), N('Morfin','CWMP’de yok.')]),
+      N('Midazolam','Kılavuzun ağrı önerilerinde yok.')], {learn:'Muharebeye devam edebilen yaralı: CWMP (Türkiye’de parasetamol ve meloksikam), kendisi alır.'}),
+    D('Selin paketten ilk olarak ağrı kesiciyi alıyor. Hangisi, nasıl?', [
+      G('İlaç','Türkiye’de CWMP: parasetamol ve meloksikam. Önce parasetamol.', [
+        Y('Parasetamol','Doğru.'), N('Suzetrigin','Türkiye’de ruhsatlı değil; müttefik kitinde görülürse karta yazılır.'), N('Ketamin','CWMP’de yok.'), N('Fentanil','Kılavuzdan çıkarıldı.')]),
       G('Yol','CWMP ilaçlarının hepsi ağızdan alınır.', [Y('Ağızdan','Doğru.'), N('IM','CWMP ağızdan.'), N('IV','CWMP ağızdan.'), N('Burundan','CWMP ağızdan.')], 'Hangi yolla?'),
-      G('Doz','Başlangıçta 100 mg (2 × 50 mg), sonra 12 saatte bir 50 mg.', [
-        Y('100 mg, sonra 12 saatte bir 50 mg','Doğru.'), N('15 mg günde bir','Meloksikam dozu.'), N('1000 mg 8 saatte bir','Parasetamol dozu.'), N('50 mg tek doz','Başlangıç dozu 100 mg.')], 'Kaç doz?')
-    ], {after:'Selin parasetamol 1000–1300 mg ve meloksikam 15 mg’ı da paketten aldı.'}),
+      G('Doz','1000–1300 mg, 8 saatte bir.', [
+        Y('1000–1300 mg, 8 saatte bir','Doğru.'), N('15 mg günde bir','Meloksikam dozu.'), N('100 mg, sonra 12 saatte bir 50 mg','Suzetrigin dozu; Türkiye’de ruhsatlı değil.'), N('500 mg 6 saatte bir','Sefaleksin dozu.')], 'Kaç doz?')
+    ], {after:'Selin meloksikam 15 mg’ı da paketten aldı.'}),
     D('Selin’in açık şarapnel yarası var, yutabiliyor. Antibiyotik?', [
-      G('İlaç','Ağızdan alabilen yaralıda tercih: sefadroksil.', [
-        Y('Sefadroksil','Doğru.'), N('Seftriakson','Ağızdan alamayanlar için.'), N('Moksifloksasin','2026’da çıkarıldı.'), N('Meloksikam','Ağrı kesici.')]),
+      G('İlaç','Türkiye’de ağızdan alabilen yaralıda: sefaleksin.', [
+        Y('Sefaleksin','Doğru.'), N('Sefadroksil','Kılavuzun seçeneği ama Türkiye’de düzenli bulunmaz.'), N('Seftriakson','Ağızdan alamayanlar için.'), N('Meloksikam','Ağrı kesici.')]),
       G('Yol','Yutabiliyor: ağızdan.', [Y('Ağızdan','Doğru.'), N('IV','Gerek yok; yutabiliyor.'), N('IM','Gerek yok.'), N('IO','Gerek yok.')], 'Hangi yolla?'),
-      G('Doz','1 g, günde bir.', [Y('1 g, günde bir','Doğru.'), N('500 mg, 6 saatte bir','Bu sefaleksin dozu.'), N('2 g, günde bir','Bu seftriakson dozu.'), N('100 mg','Yetersiz.')], 'Kaç doz?')
+      G('Doz','500 mg, 6 saatte bir.', [Y('500 mg, 6 saatte bir','Doğru.'), N('1 g, günde bir','Bu sefadroksil dozu.'), N('2 g, günde bir','Bu seftriakson dozu.'), N('100 mg','Yetersiz.')], 'Kaç doz?')
     ], {after:'Tüm açık muharebe yaralarında antibiyotik önerilir.'}),
     {t:'card', id:'selin'}
   ], end:'Görev yapabilen: CWMP + ağızdan antibiyotik. Silahını bırakmaz.'},
@@ -1204,7 +1211,7 @@ scen:[
       N('Hiçbir şey, hemen veririm','Bilinç durumu önce kaydedilir.'),
       N('Su içiririm','Gerek yok.')], {learn:'Ketamin öncesi AVPU ile bilinç durumu kaydedilir.'}),
     D('Ozan görev yapamıyor, IV yolu yok. Ağrı için?', [
-      G('İlaç','Görev yapamayan, şiddetli ağrılı yaralı: ketamin (veya esketamin).', [
+      G('İlaç','Görev yapamayan, şiddetli ağrılı yaralı: ketamin (kılavuzdaki esketamin Türkiye’de sahada yok).', [
         Y('Ketamin','Doğru.'), N('Meloksikam tek başına','Şiddetli ağrıda yetersiz.'), N('Midazolam','Ağrı kesici değil.'), N('Hipertonik salin','İlgisiz.')]),
       G('Yol','IV yok. Burundan (IN) veya kas içi (IM) verilebilir.', [
         Y('IN, burundan','Doğru. Yüksek konsantrasyonlu form (100 mg/mL) kullanılır.'), N('IV','IV yol açık değil.'), N('Ağızdan','Ketamin ağızdan verilmez.'), N('Göze damla','Asla.')], 'Hangi yolla?'),
@@ -1228,9 +1235,9 @@ scen:[
       N('Bekleriz, başka bir şey verilmez','Tekrar doz verilebilir.')], {learn:'Gerekirse ketamin dozları 30 dakikada bir tekrarlanır.', cost:30}),
     D('Açık kırık bir açık muharebe yarasıdır. Ozan şokta değil ama kustuğu için ağızdan alamıyor. Antibiyotik?', [
       G('İlaç','Ağızdan alamayan yaralı: seftriakson.', [
-        Y('Seftriakson','Doğru.'), N('Sefadroksil','Kusuyor, ağızdan alamaz.'), N('Ondansetron','Bulantı ilacı.'), N('Ertapenem','2026’da yerini seftriaksona bıraktı.')]),
+        Y('Seftriakson','Doğru.'), N('Sefaleksin','Kusuyor, ağızdan alamaz.'), N('Ondansetron','Bulantı ilacı.'), N('Ertapenem','2026’da yerini seftriaksona bıraktı.')]),
       G('Yol','IV yok; kas içi (IM) uygun.', [Y('IM','Doğru. IV/IO da olurdu.'), N('Ağızdan','Kusuyor.'), N('Burundan','Olmaz.'), N('Deri altı','Kılavuz yolu değil.')], 'Hangi yolla?'),
-      G('Doz','2 g, günde bir.', [Y('2 g','Doğru.'), N('1 g','Bu sefadroksil dozu.'), N('500 mg','Yetersiz.'), N('20 g','Fazla.')], 'Kaç doz?')
+      G('Doz','2 g, günde bir.', [Y('2 g','Doğru.'), N('500 mg','Bu ağızdan sefaleksin dozu.'), N('1 g','Yetersiz.'), N('20 g','Fazla.')], 'Kaç doz?')
     ], {after:'Seftriakson kalsiyumlu solüsyonlarla aynı anda verilmez.'}),
     S('Son olarak kırık bacak için?', [
       Y('Atellerim ve sonra ayakta nabzı kontrol ederim','Doğru.'),
@@ -1356,7 +1363,7 @@ CH.push({id:'karma', title:'Karma senaryolar', sub:'Birden fazla sorunu olan yar
 lessons:[
   L('Sıra her şeydir','Gerçek yaralıların çoğunda birden fazla sorun vardır: yanık ve kanama, göz ve kafa, karın ve şok. Kural değişmez:<br><br><b>Ateş altında:</b> taktik, siper, hayatı tehdit eden kanama.<br><b>Saha bakımında:</b> M → A → R → C → H → PAWS.<br><br>Göze en çarpan yara her zaman en tehlikelisi değildir.'),
   L('Yanığı olan travma yaralısı','Yanık ne kadar korkutucu görünse de önce <b>kanamayı</b> kontrol et. Yanık hastası değil, <b>yanığı olan travma yaralısı</b>.<br><br>Tüm TCCC girişimleri yanmış derinin üzerinde veya içinden yapılabilir.'),
-  L('Hızlı tekrar: kim ne alır?','<ul><li>Şok → kan ürünleri, TXA, kalsiyum</li><li>Açık yara, yutabiliyor → sefadroksil 1 g</li><li>Açık yara, yutamıyor → seftriakson 2 g</li><li>Görev yapabilen ağrı → CWMP</li><li>Görev yapamayan ağrı → ketamin</li><li>Herniasyon → hipertonik salin</li><li>%20+ yanık → ringer laktat, %TBSA × 10 mL/saat</li></ul>')
+  L('Hızlı tekrar: kim ne alır?','<ul><li>Şok → kan ürünleri, TXA, kalsiyum</li><li>Açık yara, yutabiliyor → sefaleksin 500 mg, 6 saatte bir</li><li>Açık yara, yutamıyor → seftriakson 2 g</li><li>Görev yapabilen ağrı → CWMP</li><li>Görev yapamayan ağrı → ketamin</li><li>Herniasyon → hipertonik salin</li><li>%20+ yanık → ringer laktat, %TBSA × 10 mL/saat</li></ul>')
 ],
 quiz:[
   {q:'Hem kolundan fışkıran kanaması hem de yüzünde yanığı olan yaralıda ilk iş?', o:[
@@ -1366,7 +1373,7 @@ quiz:[
     N('Yanık yüzdesini hesaplamak','Önce MARCH.')]},
   {q:'Karnından organları çıkmış, şoktaki yaralıya antibiyotik?', o:[
     Y('Seftriakson 2 g IV/IO/IM','Ağızdan hiçbir şey verilmez ve şokta.'),
-    N('Sefadroksil ağızdan','Eviserasyonda ağızdan hiçbir şey verilmez.'),
+    N('Sefaleksin ağızdan','Eviserasyonda ağızdan hiçbir şey verilmez.'),
     N('Antibiyotik gerekmez','Açık muharebe yarası.'),
     N('Ondansetron','Antibiyotik değil.')]},
   {q:'Patlama yaralısında nabız yok, solunum yok, hiçbir yaşam belirtisi yok. KPR?', o:[
@@ -1438,9 +1445,9 @@ scen:[
       N('Gözü suyla yıkayıp açık bırakırım','Korunmalı.')], {learn:'Delici göz yaralanması: görme testi, sert göz kalkanı (baskılı pansuman değil), antibiyotik.', fx:{add:[{at:'goz',k:'band'}]}}),
     D('Şokta, ağızdan hiçbir şey alamaz; göz ve karın açık yaraları var. Antibiyotik?', [
       G('İlaç','Ağızdan alamayan yaralı: seftriakson. Göz yaralanmasında da önerilen ilaçtır.', [
-        Y('Seftriakson','Doğru.'), N('Sefadroksil','Eviserasyonda ağızdan hiçbir şey verilmez.'), N('Sefaleksin','Ağızdan.'), N('Meloksikam','Ağrı kesici.')]),
+        Y('Seftriakson','Doğru.'), N('Sefaleksin','Eviserasyonda ağızdan hiçbir şey verilmez.'), N('Parasetamol','Ağrı kesici.'), N('Meloksikam','Ağrı kesici.')]),
       G('Yol','IV/IO/IM.', [Y('IV/IO/IM','Doğru.'), N('Ağızdan','Verilmez.'), N('Göze damla','Kılavuz önerisi değil.'), N('Burundan','Olmaz.')], 'Hangi yolla?'),
-      G('Doz','2 g, günde bir.', [Y('2 g','Doğru.'), N('1 g','Sefadroksil dozu.'), N('500 mg','Sefaleksin dozu.'), N('200 mg','Yetersiz.')], 'Kaç doz?')
+      G('Doz','2 g, günde bir.', [Y('2 g','Doğru.'), N('1 g','Yetersiz.'), N('500 mg','Ağızdan sefaleksin dozu.'), N('200 mg','Yetersiz.')], 'Kaç doz?')
     ], {after:'Yaralı ağızdan hiçbir şey almamalıdır.'}),
     D('Penetran gövde travması ve şok var, yaralanmadan 40 dakika geçti. Pıhtıyı koruyan ilaç?', [
       G('İlaç','Penetran gövde travması + şok: TXA.', [Y('TXA','Doğru.'), N('Kalsiyum, tek başına','Kalsiyum kan ürünüyle birlikte verilir.'), N('Ketamin','Ağrı kesici.'), N('Ondansetron','Bulantı.')]),
@@ -1570,7 +1577,7 @@ const FIN = {nq:15, scen:[
     S('İlk adım?', [Y('Ateşe karşılık ver, siper al','Doğru.'), N('Emre’ye koş','Sen de vurulursun.'), N('Hava yolunu aç','Ertelenir.'), N('9 satır geç','Önce ateş üstünlüğü.')], {lim:10}),
     S('Emre bilinçli, sol eli çalışıyor. Sağ kolundaki kanama için?', [Y('Kendi turnikesini tek elle kolunun en üstüne takmasını söyle','Doğru.'), N('Beklemesini söyle','Kan kaybeder.'), N('Gazlı bez doldurmasını söyle','Kol kanamasında ateş altında turnike.'), N('Silahını bırakıp yatmasını söyle','Siper alıp kendine yardım etmeli.')], {lim:12, fx:{add:[{at:'sag-kol',k:'tq'}], drain:1.2}}),
     S('Ateş baskılandı. Kasık kanaması devam ediyor. Ne yaparsın?', [Y('Hemostatik gazlı bezle doldur, en az 3 dakika bastır','Doğru.'), N('Uyluğa turnike','Kanama turnikenin üstünde.'), N('Sadece bandaj','Yetmez.'), N('Bekle','Kavşak kanaması öldürür.')], {phase:'tfc', lim:15, cost:3, fx:{v:{kan:'Kontrol altında'}, add:[{at:'kasik-sol',k:'band'}], drain:0.6}}),
-    S('Kol turnikesi üniforma üstünde. Yeniden konumlandırma?', [Y('Önce 5–7 cm üstüne cilde yeni turnike, sonra eskisini gevşet','Doğru.'), N('Önce eskisini çıkar','Kanama başlar.'), N('Dokunma','Değerlendirilmeli.'), N('Eskisini gevşet, sonra karar ver','Kontrol kaybolur.')], {lim:20}),
+    S('Kol turnikesi üniforma üstünde. Yeniden konumlandırma?', [Y('Önce 5–8 cm üstüne cilde yeni turnike, sonra eskisini gevşet','Doğru.'), N('Önce eskisini çıkar','Kanama başlar.'), N('Dokunma','Değerlendirilmeli.'), N('Eskisini gevşet, sonra karar ver','Kontrol kaybolur.')], {lim:20}),
     S('Radyal nabız zayıf, sersem. Değerlendirme ve ilk adım?', [Y('Hemorajik şok; IV/IO aç','Doğru.'), N('Korkmuş, bekle','Şok bulguları.'), N('Ağızdan su ver','Şokta değil.'), N('Ketamin ver','Önce dolaşım.')], {lim:20, fx:{v:{nab:'Zayıf', bil:Vs}}}),
     D('Yaralanmadan 25 dakika geçti. Pıhtıyı koru.', [
       G('İlaç','', [Y('TXA','Doğru.'), N('Seftriakson','Antibiyotik.'), N('Hipertonik salin','Herniasyon için.'), N('Ondansetron','Bulantı.')]),
@@ -1694,6 +1701,7 @@ function about(){
   <div class="card lesson warn"><h3>Önemli uyarı</h3><div class="body">Bu oyun bilgi ve karar vermeyi öğretir. Turnike takmak, yara doldurmak gibi el becerileri mutlaka gerçek, uygulamalı eğitimde pratik edilmelidir. İlaç ve damar yolu uygulamaları yalnızca yetkili ve eğitimli personel tarafından yapılır.</div></div>
   <div class="card"><b>İçerik kaynakları</b><ul>
     <li>TCCC Kılavuzu, CoTCCC, 1 Mayıs 2026 (Taktik Sağlık Türkçe çevirisi)</li>
+    <li>Tatlı M. Taktik Muharebe Yaralı Bakımı: Muharip Sıhhiye İçin Taktik Tıp. Özgür Yayınları, 2026. doi:10.58830/ozgur.pub1474. CC BY 4.0 (Türkiye ilaç uyarlamaları, turnike mesafesi)</li>
     <li>TCCC CLS ve ASM beceri değerlendirme kartları (turnike 1 dakika, gazlı bez 3 dakika standartları)</li>
     <li>Deployed Medicine / JTS TCCC ders materyalleri ve Ek A: Triyaj</li>
     <li>Kragh ve ark., Annals of Surgery 2009 (turnike ve hayatta kalma)</li>
@@ -2188,7 +2196,7 @@ const CARDS = {
   log:['<b>14:05</b> Devriyede ateş açıldı. Can sağ uyluğundan <b>kurşunla</b> vuruldu.',
        '<b>14:06</b> Arkadaşı sağ uyluğa üniforma üstünden <b>CAT turnike</b> taktı. Kanama durdu.',
        '<b>14:18</b> Sol kasıkta atlanmış kanama: hemostatik gazlı bez + 3 dk bası + basınçlı bandaj.',
-       '<b>14:24</b> Sağ uyluğa yaranın 5–7 cm üstüne, cilde ikinci CAT takıldı; ilk turnike gevşetildi, yerinde bırakıldı.',
+       '<b>14:24</b> Sağ uyluğa yaranın 5–8 cm üstüne, cilde ikinci CAT takıldı; ilk turnike gevşetildi, yerinde bırakıldı.',
        '<b>14:30</b> Ölçüm: radyal nabız 108/dk, tansiyon 110/70, solunum 22/dk, SpO₂ %97, uyanık (A), ağrı 7/10.'],
   why:{onc:'Uzuvda turnike var ve kavşak bölgede kanama oldu: uzuv ve hayat tehdidi. Bu yaralı <b>Acil</b> tahliye edilir.',
        tq:'Uzuvdaki dolaşım <b>ilk turnikeyle 14:06’da</b> kesildi. 2 saat ve 6 saat kuralları bu saate göre işler; bu yüzden karta ilk uygulama saati yazılır. Yeniden konumlandırma saati (14:24) notlara eklenir.'}},
@@ -2209,7 +2217,7 @@ const CARDS = {
   vit:{saat:'16:25', nab:'84', ta:'124/78', sol:'16', spo:'98', avpu:'A', agri:'5'}, onc:'Rutin',
   log:['<b>16:10</b> Mevziye atılan bir <b>el bombasının</b> parçası Selin’in sol önkoluna girdi.',
        '<b>16:12</b> Basınçlı bandaj; kanama durdu. <b>Turnike takılmadı.</b>',
-       '<b>16:20</b> CWMP ve sefadroksil 1 g ağızdan.',
+       '<b>16:20</b> CWMP (parasetamol + meloksikam) ve sefaleksin 500 mg ağızdan.',
        '<b>16:25</b> Ölçüm: radyal nabız 84/dk, tansiyon 124/78, solunum 16/dk, SpO₂ %98, uyanık (A), ağrı 5/10.'],
   why:{onc:'Hafif yara, kanama durdu, görevine devam ediyor. Tahliye gerekirse <b>Rutin</b>.',
        tq:'Turnike takılmadı; turnike satırları <b>boş</b> kalır. Boş satıra bir şey yazmak sonraki ekibi yanıltır.'}},
