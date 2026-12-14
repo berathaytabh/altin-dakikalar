@@ -1949,7 +1949,7 @@ let forceExam = false;          // final sınavında öğretici kapalı
 let timerId = null;
 
 function load(){
-  const d = {mode:'ogr', ch:{}, all:false, name:'', final:null, seenHelp:false, err:[]};
+  const d = {mode:'ogr', ch:{}, all:false, name:'', final:null, seenHelp:false, err:[], snd:true};
   try { return Object.assign(d, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){ return d; }
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} }
@@ -1979,6 +1979,42 @@ function sheet(kind, title, body, btn, cb){
 }
 function closeSheet(){ const s = $('#sheet'); if (s) s.remove(); sheetCb = null; }
 const sheetOpen = () => !!$('#sheet');
+// iki düğmeli soru: üstteki (vurgulu) kalmak, alttaki çıkmak
+function ask(kind, title, body, stay, leave, onLeave){
+  sheet(kind, title, body, stay, null);
+  const b = document.createElement('button'); b.className = 'ghost'; b.style.cssText = 'width:100%;margin-top:8px'; b.textContent = leave;
+  b.onclick = () => { closeSheet(); onLeave(); };
+  $('#sheet .sheet').appendChild(b);
+}
+/* ---------------- uyarı sesi (kapatılabilir) ---------------- */
+let AC = null;
+function snd(kind){
+  if (P.snd === false) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const seq = kind === 'ok' ? [[660,.07],[880,.11]] : kind === 'crit' ? [[196,.14],[0,.05],[196,.14],[0,.05],[147,.24]] : [[247,.12],[0,.04],[185,.16]];
+    let t = AC.currentTime;
+    seq.forEach(([f,d]) => {
+      if (f){
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = kind === 'ok' ? 'sine' : 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'ok' ? 0.12 : 0.07, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+      }
+      t += d;
+    });
+  } catch(e){}
+}
+function toggleSnd(){ P.snd = P.snd === false; save(); if (P.snd) snd('ok'); home(); }
+// senaryonun ortasında Geri: ilerleme kaybolmadan önce sor
+function scQuit(){
+  const out = () => { if (R.ci === 'final'){ forceExam = false; home(); } else chapter(R.ci); };
+  if (R.s === 0 && R.stage === 0 && !R.mist) return out();
+  ask('s-warn', 'Senaryodan çıkılsın mı?', R.ci === 'final'
+    ? 'Final sınavından çıkarsan bu deneme geçersiz olur; finale baştan başlaman gerekir.'
+    : 'Çıkarsan bu senaryodaki ilerlemen kaybolur. Tekrar girdiğinde baştan başlarsın.', 'Devam et', 'Çık', out);
+}
 
 /* ---------------- ana ekran ---------------- */
 function home(){
@@ -1997,6 +2033,10 @@ function home(){
     <div><b>Öğretici mod ${P.mode==='ogr'?'açık':'kapalı'}</b><br><span class="dim" style="font-size:14px">${P.mode==='ogr'
       ? 'Her adımda ne yapacağını anlatır, doğru seçeneği gösterir. Süre baskısı yok.'
       : 'Sınav modu: ipucu yok, süre işler, yaralının durumu zamanla kötüleşir.'}</span></div>
+  </div>
+  <div class="card toggle">
+    <button class="sw" role="switch" aria-checked="${P.snd!==false}" onclick="toggleSnd()" aria-label="Uyarı sesi"></button>
+    <div><b>Uyarı sesi ${P.snd!==false?'açık':'kapalı'}</b><br><span class="dim" style="font-size:14px">Doğru ve yanlış cevapta kısa bir ses çalar.</span></div>
   </div>
   <div class="stack">
     <button class="pri" onclick="chapters()"><span class="ic">📘</span><span class="tx">Bölümler<small style="color:#3a2e0c">${n} / ${CH.length} bölüm tamamlandı</small></span></button>
@@ -2118,11 +2158,11 @@ function quizA(j){
   if (j >= 0 && q.o[j].ok){
     stopTimer(); Q.answered = true;
     if (Q.first) Q.right++;
-    btn.classList.add('right');
+    btn.classList.add('right'); snd('ok');
     sheet('', '✔ Doğru', q.o[j].w || '', Q.i+1 < Q.list.length ? 'Sonraki soru ›' : 'Sonucu gör', quizNext);
     return;
   }
-  Q.first = false;
+  Q.first = false; snd('bad');
   logErr(Q.opt.title, q.q, q.o[okIdx].l, j >= 0 ? q.o[j].l : 'Süre doldu', q.o[okIdx].w || '');
   if (ex){
     stopTimer(); Q.answered = true;
@@ -2223,7 +2263,7 @@ function step(){
   let head = `<div class="scbar"><span class="phase ${ph[1]}">${ph[0]}</span><span class="clock">⏱ Yaralanmadan beri: ${fmtSim(R.sim)}</span><span class="adim">Adım ${R.s+1}/${R.sc.steps.length}</span>
     ${ex ? `<div class="life"><div class="lbl"><span>Durum</span><span id="lifeTx">${Math.ceil(R.life)}</span></div><div class="bar"><i id="lifeBar" style="width:${R.life}%;background:${lifeColor()}"></i></div></div>` : ''}</div>
     <div class="card" style="padding:10px">${scPhoto(R.sc,1)}<div class="pt">${bodySVG(R.marks)}<div>${vitHTML(R.vit)}</div></div></div>`;
-  const back = R.ci === 'final' ? 'home()' : `chapter(${R.ci})`;
+  const back = 'scQuit()';
   if (st.t === 'card'){ cardStep(st, head, back); return; }
   if (st.t === 'info'){
     go(topBar(R.sc.title, back) + head + `<div class="card lesson ${st.k||''}"><div class="body">${st.text}</div></div>
@@ -2259,7 +2299,7 @@ function runTimer(lim){
     updLife();
     if (R.life <= 0){ stopTimer(); return lost(); }
     if (left <= 0){
-      stopTimer(); R.mist++; R.life -= 15; R.sim += 1; updLife();
+      stopTimer(); R.mist++; R.life -= 15; R.sim += 1; updLife(); snd('bad');
       if (R.life <= 0) return lost();
       sheet('s-bad', '⏱ Süre doldu', 'Gerçek hayatta tereddüt eden her saniye yaralıya kan kaybettirir. Durum düştü. Doğru adımı seçmeye devam et.', 'Devam', () => runTimer(lim));
     }
@@ -2279,7 +2319,7 @@ function scA(j){
   const st = R.sc.steps[R.s], cs = curStage(), o = cs.opts[j], ex = !tut();
   const btn = document.querySelector(`.opt[data-j="${j}"]`);
   if (o.ok){
-    R.answered = true; stopTimer();
+    R.answered = true; stopTimer(); snd('ok');
     if (btn) btn.classList.add('right');
     if (st.t === 'drug' && R.stage < st.stages.length - 1){
       sheet('', '✔ Doğru', o.w || '', 'Devam ›', () => { R.stage++; step(); });
@@ -2291,6 +2331,7 @@ function scA(j){
   } else {
     R.mist++; if (o.crit) R.crit = (R.crit||0) + 1;
     try { navigator.vibrate && navigator.vibrate(o.crit ? [90,60,90] : 60); } catch(e){}
+    snd(o.crit ? 'crit' : 'bad');
     { const okO = cs.opts.find(x => x.ok); logErr(R.ci==='final' ? 'Final · '+R.sc.title : `${CH[R.ci].title} · ${R.sc.title}`, (st.ctx ? st.ctx+' ' : '') + (st.t==='drug' ? st.q+' ('+cs.n+')' : st.q), okO.l, o.l, o.w + ' ' + (okO.w||'')); }
     if (btn){ btn.classList.add('wrong'); btn.disabled = true; }
     if (ex){
@@ -2303,7 +2344,14 @@ function scA(j){
 function infoNext(){ const st = R.sc.steps[R.s]; applyFx(st.fx); R.sim += st.cost || 0; nextStep(); }
 function nextStep(){ R.s++; R.stage = 0; if (R.s < R.sc.steps.length) step(); else won(); }
 function lost(){
-  closeSheet();
+  closeSheet(); snd('crit');
+  if (R.ci === 'final'){
+    FS.fail = true; forceExam = false;
+    go(topBar(R.sc.title, 'home()') + `<div class="card lesson warn" style="text-align:center"><div style="font-size:44px">✖</div><h3>Yaralı kaybedildi</h3>
+      <div class="body">Final sınavında her yaralının hayatta kalması gerekir. Bu deneme geçersiz sayıldı.<br><br>Zorlandığın bölümü öğretici modda tekrar çalış, sonra finale baştan başla.</div></div>
+      <div class="stack"><button class="pri" onclick="finalIntro()">Finale baştan başla</button><button onclick="home()">Ana ekran</button></div>`);
+    return;
+  }
   const back = R.ci === 'final' ? 'finalIntro()' : `chapter(${R.ci})`;
   go(topBar(R.sc.title, back) + `<div class="card lesson warn" style="text-align:center"><div style="font-size:44px">✖</div><h3>Yaralı kaybedildi</h3>
     <div class="body">Önlenebilir ölümlerin çoğu ilk dakikalarda olur. Zaman ve hatalar bu yaralının kanamasını, solunumunu ya da dolaşımını kurtarılamaz hâle getirdi.<br><br><b>Sırayı hatırla:</b> önce tehlike, sonra hayatı tehdit eden kanama, sonra M-A-R-C-H.<br><br>Öğretici modda adımları tekrar çalışıp yeniden dene.</div></div>
