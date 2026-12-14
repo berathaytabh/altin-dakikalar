@@ -1949,7 +1949,7 @@ let forceExam = false;          // final sınavında öğretici kapalı
 let timerId = null;
 
 function load(){
-  const d = {mode:'ogr', ch:{}, all:false, name:'', final:null, seenHelp:false, err:[], snd:true};
+  const d = {mode:'ogr', ch:{}, all:false, name:'', final:null, seenHelp:false, err:[], snd:true, dq:null, seri:{n:0, last:''}, hiz:0};
   try { return Object.assign(d, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){ return d; }
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} }
@@ -2040,6 +2040,8 @@ function home(){
   </div>
   <div class="stack">
     <button class="pri" onclick="chapters()"><span class="ic">📘</span><span class="tx">Bölümler<small style="color:#3a2e0c">${n} / ${CH.length} bölüm tamamlandı</small></span></button>
+    <button onclick="daily()"><span class="ic">🗓️</span><span class="tx">Günün sorusu<small>${dailyDone() ? (P.dq.ok ? '✔ Bugün tamam' : '✖ Bugün kaçtı, yarın yeni soru') : 'Bugünkü soru seni bekliyor'}${P.seri.n && seriLive() ? ' · 🔥 '+P.seri.n+' günlük seri' : ''}</small></span></button>
+    <button onclick="hizIntro()"><span class="ic">⚡</span><span class="tx">Hızlı tur: 60 saniye<small>${P.hiz ? 'Rekorun: '+P.hiz+' doğru' : 'Süre bitmeden kaç soru bilirsin?'}</small></span></button>
     <button onclick="drugs()"><span class="ic">💉</span><span class="tx">Sıvı ve İlaç Kartları<small>Ne işe yarar, ne zaman, kaç doz</small></span></button>
     <button onclick="finalIntro()"><span class="ic">${finalUnlocked()?'🎖️':'🔒'}</span><span class="tx">Final Sınavı<small>${P.final ? 'Geçildi: %'+P.final.score+' · '+P.final.date : (finalUnlocked() ? 'Hazırsın, zamanlı sınav' : 'Tüm bölümleri bitirince açılır')}</small></span></button>
     <button onclick="videos()"><span class="ic">🎬</span><span class="tx">Eğitim Videoları<small>MARCH adımlarına göre, Türkçe altyazılı</small></span></button>
@@ -2158,12 +2160,13 @@ function quizA(j){
   if (j >= 0 && q.o[j].ok){
     stopTimer(); Q.answered = true;
     if (Q.first) Q.right++;
+    if (Q.first && Q.opt.redo){ P.err = P.err.filter(e => e.q !== stripT(q.q)); save(); }
     btn.classList.add('right'); snd('ok');
     sheet('', '✔ Doğru', q.o[j].w || '', Q.i+1 < Q.list.length ? 'Sonraki soru ›' : 'Sonucu gör', quizNext);
     return;
   }
   Q.first = false; snd('bad');
-  logErr(Q.opt.title, q.q, q.o[okIdx].l, j >= 0 ? q.o[j].l : 'Süre doldu', q.o[okIdx].w || '');
+  if (Q.opt.redo){ P.err.forEach(e => { if (e.q === stripT(q.q)) e.n++; }); save(); } else logErr(Q.opt.title, q.q, q.o[okIdx].l, j >= 0 ? q.o[j].l : 'Süre doldu', q.o[okIdx].w || '');
   if (ex){
     stopTimer(); Q.answered = true;
     if (btn) btn.classList.add('wrong');
@@ -2403,6 +2406,84 @@ function drugQuiz(){
   }});
 }
 
+/* ---------------- günün sorusu ---------------- */
+const stripT = t => String(t).replace(/<[^>]+>/g, '');
+function dayKey(off){ const d = new Date(Date.now() + (off||0)*864e5); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function seriLive(){ return P.seri.last === dayKey() || P.seri.last === dayKey(-1); }
+function dailyDone(){ return !!(P.dq && P.dq.k === dayKey() && P.dq.ok !== undefined); }
+function allQs(){ return CH.flatMap(c => c.quiz).concat(DRUGS.flatMap(d => d.qs || [])); }
+function dailyQ(){
+  if (!P.dq || P.dq.k !== dayKey()){
+    const pool = CH.flatMap((c,i) => unlocked(i) ? c.quiz : []);
+    const [y,m,dd] = dayKey().split('-').map(Number), n = Math.round(Date.UTC(y,m-1,dd)/864e5);
+    const q = pool[(Math.imul(n, 2654435761) >>> 0) % pool.length];
+    P.dq = {k:dayKey(), q:stripT(q.q), o:shuffle(q.o.map((_,j) => j))}; save();
+  }
+  return allQs().find(q => stripT(q.q) === P.dq.q) || CH[0].quiz[0];
+}
+function daily(){
+  const q = dailyQ(), done = dailyDone(), okIdx = q.o.findIndex(o => o.ok);
+  let h = topBar('Günün sorusu') + `<div class="dim" style="font-size:14px">Her gün tek soru. Doğru bildiğin her gün serin büyür.${P.seri.n && seriLive() ? ` Şu an <b>🔥 ${P.seri.n} günlük seri</b>.` : ''}</div>
+    <div class="q">${q.q}</div><div class="opts">`;
+  h += P.dq.o.map(j => `<button class="opt ${done && j===okIdx ? 'right' : ''} ${done && j===P.dq.p && j!==okIdx ? 'wrong' : ''}" ${done?'disabled':''} onclick="dailyA(${j})">${q.o[j].l}</button>`).join('') + '</div>';
+  if (done) h += `<div class="card lesson ${P.dq.ok?'':'warn'}" style="margin-top:12px"><b>${P.dq.ok ? '✔ Doğru!' : '✖ Bu sefer olmadı.'}</b> ${q.o[okIdx].w || ''}
+    <p class="dim" style="font-size:14px;margin-bottom:0">${P.dq.ok ? (P.seri.n > 1 ? `🔥 ${P.seri.n} gündür üst üste bildin. Yarın görüşürüz.` : 'Seri başladı. Yarın yeni soru gelecek.') : 'Yarın yeni bir soruyla seri yeniden başlar. Bu soru hata defterine eklendi.'}</p></div>
+    <div class="row"><button class="pri" onclick="home()">Ana ekran</button></div>`;
+  go(h);
+}
+function dailyA(j){
+  if (dailyDone()) return;
+  const q = dailyQ(), ok = !!q.o[j].ok;
+  P.dq.ok = ok; P.dq.p = j;
+  if (ok){ P.seri = {n: P.seri.last === dayKey(-1) ? P.seri.n + 1 : 1, last: dayKey()}; snd('ok'); }
+  else { P.seri = {n:0, last:dayKey()}; snd('bad'); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} logErr('Günün sorusu', q.q, q.o.find(o => o.ok).l, q.o[j].l, q.o.find(o => o.ok).w || ''); }
+  save(); daily();
+}
+
+/* ---------------- hızlı tur: 60 saniye ---------------- */
+let HZ = null;
+function hizIntro(){
+  go(topBar('Hızlı tur') + `<div class="card"><p><b>60 saniye.</b> Açtığın bölümlerden sorular art arda gelir. Doğruya dokun, hemen sonraki soru gelsin.</p>
+    <p class="dim" style="font-size:15px">Gerçekte ilk dakikalarda düşünmeden doğru adımı atabilmek hayat kurtarır. Bu tur o refleksi çalıştırır.</p>
+    ${P.hiz ? `<p>Rekorun: <b>${P.hiz} doğru</b></p>` : ''}</div>
+    <div class="row"><button class="pri" onclick="hizStart()">Başla ›</button></div>`);
+}
+function hizStart(){
+  const pool = shuffle(CH.flatMap((c,i) => unlocked(i) ? c.quiz : []));
+  HZ = {pool, i:0, ok:0, miss:[], end:Date.now() + 60000, lock:false};
+  hizQ();
+  timerId = setInterval(() => {
+    const left = HZ.end - Date.now(), tb = $('#tb'), tx = $('#hzT');
+    if (tb) tb.style.width = Math.max(0, left/600) + '%';
+    if (tx) tx.textContent = Math.max(0, Math.ceil(left/1000));
+    if (left <= 0){ stopTimer(); hizEnd(); }
+  }, 100);
+}
+function hizQ(){
+  const q = HZ.pool[HZ.i % HZ.pool.length]; HZ.o = shuffle(q.o.map((_,j) => j)); HZ.lock = false;
+  const t = timerId; timerId = null;   // go() süreyi durdurmasın
+  go(topBar('Hızlı tur', 'stopTimer();hizIntro()') + `<div class="scbar"><span class="clock">⏱ <b id="hzT">${Math.max(0, Math.ceil((HZ.end-Date.now())/1000))}</b> sn</span><span class="adim">✔ ${HZ.ok}</span></div>
+    <div class="tbar"><i id="tb" style="width:${Math.max(0,(HZ.end-Date.now())/600)}%"></i></div>
+    <div class="q">${q.q}</div><div class="opts">${HZ.o.map(j => `<button class="opt" data-j="${j}" onclick="hizA(${j})">${q.o[j].l}</button>`).join('')}</div>`);
+  timerId = t;
+}
+function hizA(j){
+  if (HZ.lock || Date.now() > HZ.end) return; HZ.lock = true;
+  const q = HZ.pool[HZ.i % HZ.pool.length], okIdx = q.o.findIndex(o => o.ok);
+  document.querySelector(`.opt[data-j="${okIdx}"]`).classList.add('right');
+  if (j === okIdx){ HZ.ok++; snd('ok'); }
+  else { document.querySelector(`.opt[data-j="${j}"]`).classList.add('wrong'); snd('bad'); HZ.miss.push(q); logErr('Hızlı tur', q.q, q.o[okIdx].l, q.o[j].l, q.o[okIdx].w || ''); }
+  setTimeout(() => { if (!HZ || !timerId) return; HZ.i++; hizQ(); }, j === okIdx ? 250 : 900);
+}
+function hizEnd(){
+  const rec = HZ.ok > (P.hiz || 0); if (rec) P.hiz = HZ.ok; save();
+  if (rec && HZ.ok) snd('ok');
+  let h = topBar('Hızlı tur') + `<div class="card" style="text-align:center"><div style="font-size:48px;font-weight:800" class="ok">${HZ.ok}</div><p>doğru cevap · 60 saniye</p>
+    ${rec && HZ.ok ? '<p><b>🏆 Yeni rekor!</b></p>' : `<p class="dim">Rekorun: ${P.hiz} doğru</p>`}</div>`;
+  if (HZ.miss.length) h += '<div class="card" style="font-size:15px"><b>Kaçırdıkların</b>' + HZ.miss.map(q => `<p style="margin:.6em 0 0">${stripT(q.q)}<br><span class="ok">Doğrusu: ${q.o.find(o => o.ok).l}</span></p>`).join('') + '</div>';
+  go(h + '<div class="stack"><button class="pri" onclick="hizStart()">Tekrar oyna</button><button onclick="home()">Ana ekran</button></div>');
+}
+
 /* ---------------- final sınavı ---------------- */
 let FS = null;
 function finalIntro(){
@@ -2457,11 +2538,23 @@ function logErr(topic, q, right, picked, why){
   if (P.err.length > 120) P.err.length = 120;
   save();
 }
+function redoErrs(){
+  const pool = shuffle(allQs().filter(q => P.err.some(e => e.q === stripT(q.q))));
+  const n0 = P.err.length;
+  startQuiz(pool, {title:'Hata tekrarı', back:'errs()', redo:true, done:pct => {
+    const gone = n0 - P.err.length;
+    go(topBar('Hata tekrarı', 'errs()') + `<div class="card" style="text-align:center"><div style="font-size:48px;font-weight:800" class="${pct>=80?'ok':'bad'}">%${pct}</div>
+      <p>${gone ? `<b>${gone}</b> hata ilk denemede doğru bilindi ve defterden silindi.` : 'Bu turda defterden silinen olmadı; açıklamaları okuyup tekrar dene.'}</p></div>
+      <div class="stack"><button class="pri" onclick="errs()">Hata defterine dön</button><button onclick="home()">Ana ekran</button></div>`);
+  }});
+}
 function errs(){
   let h = topBar('Hata defterim');
   if (!P.err.length){ go(h + '<div class="card">Henüz kayıtlı hatan yok. Testlerde ve senaryolarda yaptığın yanlışlar açıklamalarıyla birlikte burada toplanır, böylece hangi konuları tekrar etmen gerektiğini görürsün.</div>'); return; }
   const by = {};
   P.err.forEach(e => { const t = e.topic.split(' · ')[0]; (by[t] = by[t] || []).push(e); });
+  const redo = allQs().filter(q => P.err.some(e => e.q === stripT(q.q)));
+  if (redo.length) h += `<div class="stack"><button class="pri" onclick="redoErrs()"><span class="ic">🎯</span><span class="tx">Hatalarımı tekrar çöz<small>${redo.length} soru · ilk denemede bildiğin defterden silinir</small></span></button></div>`;
   h += `<p class="dim">En çok yanıldığın konular üstte. Her kartta doğru cevap ve nedeni var.</p>`;
   Object.keys(by).sort((a,b) => by[b].reduce((s,e)=>s+e.n,0) - by[a].reduce((s,e)=>s+e.n,0)).forEach(t => {
     const n = by[t].reduce((s,e) => s+e.n, 0);
