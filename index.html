@@ -1778,6 +1778,7 @@ function lesson(i, k){
   go(topBar(`${i+1}. ${c.title}`, `chapter(${i})`) + `
     <div class="dim" style="font-size:14px">Ders ${k+1} / ${n}</div><div class="step-dots">${dots}</div>
     <div class="card lesson ${L.k||''}"><h3>${L.h}</h3><div class="body">${L.b}</div></div>
+    ${lessonVidBtn(i,k)}
     <div class="row">
       <button ${k===0?'disabled':''} onclick="lesson(${i},${k-1})">‹ Geri</button>
       <button class="pri" onclick="${k+1<n ? `lesson(${i},${k+1})` : `lessonDone(${i})`}">${k+1<n ? 'Geç ›' : 'Teste geç ›'}</button>
@@ -2461,14 +2462,15 @@ function videos(step){
   if (step) h += `<div class="row" style="margin-top:14px"><button onclick="videos()">Tüm videolar</button></div>`;
   go(h + VID_NOT);
 }
-function videoPlay(id, step){
+function videoPlay(id, step, t, back){
+  t = t || 0;
   const v = VIDEOS.find(x => x.id === id), b = vidBase();
-  let h = topBar(v.t, `videos('${step}')`) + `<p class="dim" style="font-size:14px">${VID_STEPS[v.s].ad} · ${v.sure} · ${v.kaynak}, ${v.yil}</p>`;
+  let h = topBar(v.t, back || `videos('${step}')`) + `<p class="dim" style="font-size:14px">${VID_STEPS[v.s].ad} · ${v.sure} · ${v.kaynak}, ${v.yil}</p>`;
   if (!navigator.onLine){
     h += `<div class="card lesson warn"><div class="body">📶 Bu video için internet gerekir. Bağlantı gelince tekrar dene.</div></div>`;
   } else {
     h += `<video id="vid" controls playsinline preload="metadata" crossorigin="anonymous" poster="${b}${id}.jpg" style="width:100%;border-radius:10px;background:#000;aspect-ratio:16/9">
-      <source src="${b}${id}.mp4" type="video/mp4">
+      <source src="${b}${id}.mp4${t?'#t='+t:''}" type="video/mp4">
       <track kind="subtitles" srclang="tr" label="Türkçe" src="${b}${id}.tr.vtt" default></video>
       <div id="vidErr"></div>`;
   }
@@ -2481,6 +2483,7 @@ function videoPlay(id, step){
     el.querySelector('source').addEventListener('error', err);
     el.addEventListener('error', err);
     if (el.textTracks[0]) el.textTracks[0].mode = 'showing';
+    if (t) el.addEventListener('loadedmetadata', () => { if (el.currentTime < t - 1) el.currentTime = t; }, {once:true});
   }
 }
 function chapterVideoBtn(i){
@@ -2488,6 +2491,58 @@ function chapterVideoBtn(i){
   if (!steps) return '';
   const n = VIDEOS.filter(v => steps.includes(v.s)).length;
   return `<button onclick="videos('${steps}')"><span class="ic">🎬</span><span class="tx">Eğitim videoları<small>${n} video, Türkçe altyazılı (internet gerekir)</small></span></button>`;
+}
+
+/* ---- Ders ekranı → videonun ilgili saniyesi ---- */
+const LESSON_VID = {
+  'vucut:2':[['859935',63,'Şokun 12 belirtisi']],
+  'vucut:3':[['859935',372,'Radyal ve karotis nabız']],
+  'vucut:4':[['859935',288,'AVPU ile bilinç kontrolü']],
+  'vucut:5':[['917651',366,'Solunum sayma ve SpO₂']],
+  'vucut:6':[['917659',41,'Hipotermiyi önleme adımları']],
+  'vucut:7':[['917656',383,'Damar yolu açma (IV)']],
+  'cuf:2':[['886668',0,'Turnike takma çalışması']],
+  'cuf:4':[['886668',0,'Turnike takma çalışması']],
+  'cuf:5':[['886668',0,'Turnike takma çalışması']],
+  'kanama:1':[['860463',29,'Baştan ayağa kan taraması']],
+  'kanama:2':[['860463',142,'Turnikeyi yeniden değerlendirme']],
+  'kanama:3':[['860463',150,'Etkisiz turnikenin yanına ikinci turnike'],['886668',0,'Turnike takma çalışması']],
+  'kanama:5':[['860463',69,'Yara doldurma ve basınçlı bandaj']],
+  'kanama:7':[['917656',216,'Aceleyle takılan turnikeyi cilde, planlı turnikeye çevirme']],
+  'kanama:8':[['917656',174,'Turnikeyi dönüştürme kararı']],
+  'kanama:9':[['860463',212,'Distal nabız ve saat yazma']],
+  'solunum:0':[['917651',41,'Hava yolunu açma ve değerlendirme']],
+  'solunum:1':[['917651',479,'Bilinci açık yaralı']],
+  'solunum:2':[['917651',63,'NPA ölçme ve takma']],
+  'solunum:3':[['917651',217,'Cerrahi krikotiroidotomi']],
+  'solunum:4':[['860482',103,'Göğüs bandı (giriş ve çıkış yarası)']],
+  'solunum:5':[['860482',254,'Tansiyon pnömotoraks belirtileri']],
+  'solunum:7':[['860482',369,'İğne dekompresyonu']],
+  'solunum:8':[['917651',366,'Kendiliğinden solunum ve SpO₂']],
+  'dolasim:0':[['917656',0,'Dolaşım yönetimi']],
+  'dolasim:1':[['917656',41,'Pelvis kemeri kararı']],
+  'dolasim:2':[['917656',348,'Şok değerlendirmesi ve damar yolu']],
+  'dolasim:9':[['917656',625,'TXA kararı ve dozu']],
+  'hipotermi:0':[['917659',0,'Hipotermi önleme']],
+  'hipotermi:1':[['917659',41,'HPMK ile sarma']],
+  'hipotermi:2':[['860483',8,'Bilinç soruları']],
+  'hipotermi:6':[['860483',47,'Açık kafa yarasını sarma']],
+  'paws:0':[['917659',287,'Ağrı tedavisi seçenekleri']],
+  'paws:1':[['917659',293,'CWMP']],
+  'paws:3':[['917659',334,'Ketamin']],
+  'paws:6':[['917659',388,'Antibiyotikler']],
+  'tahliye:0':[['917683',5,'TCCC kartının 11 adımı']],
+  'tahliye:1':[['917683',46,'Tahliye kategorisi']],
+  'tahliye:6':[['859935',439,'Sedyeye sabitleme, şok tedavisi, battaniye']]
+};
+const mmss = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+function lessonVidBtn(i, k){
+  const L = LESSON_VID[CH[i].id + ':' + k];
+  if (!L) return '';
+  return '<div class="stack" style="margin:-2px 0 10px">' + L.map(([id,t,lab]) => {
+    const v = VIDEOS.find(x => x.id === id);
+    return `<button onclick="videoPlay('${id}','',${t},'lesson(${i},${k})')"><span class="ic">🎬</span><span class="tx">Videoda izle: ${lab}<small>${v.t} · ${mmss(t)}'den başlar · Türkçe altyazılı</small></span></button>`;
+  }).join('') + '</div>';
 }
 
 warnGate();
