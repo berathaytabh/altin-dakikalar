@@ -34,7 +34,8 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 .top h2{font-size:18px;flex:1}
 .back{min-height:40px;padding:6px 12px}
 .hero{text-align:center;padding:22px 8px 10px}
-.hero .cross{width:64px;height:64px;margin:0 auto 10px}
+.hero .logo{display:block;width:72px;height:72px;margin:0 auto 10px}
+.hero .logo:empty{display:none}
 .hero h1{font-size:30px;letter-spacing:.01em}
 .hero p{color:var(--dim);margin:.3em 0 0}
 .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:#2b2412;color:var(--accent);border:1px solid #5a4a1c}
@@ -44,6 +45,7 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 .stack>button .ic{font-size:22px;width:30px;text-align:center;flex:none}
 .stack>button .tx{flex:1}
 .stack>button small{display:block;color:var(--dim);font-size:13px}
+.stack>button.pri small{color:#3a2e0c}
 .row{display:flex;gap:10px;align-items:center}
 .row.end{justify-content:flex-end}
 .row>button{flex:1}
@@ -172,8 +174,9 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 
 video::cue{font-size:17px;line-height:1.35;background:rgba(0,0,0,.78);color:#fff}
 
-.scphoto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-radius:12px;margin:0 0 12px;background:#2a2f2c}
-.scphoto.sm{aspect-ratio:16/7}
+.scphoto{display:block;height:min(52vh,460px);width:auto;max-width:100%;aspect-ratio:3/4;object-fit:contain;border-radius:12px;margin:0 auto 12px;background:#2a2f2c}
+.scphoto.sm{height:min(28vh,230px)}
+.scphoto.flip{transform:scaleX(-1)}
 .adim{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);background:#2a2412;border:1px solid #5a4818;border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
 </style></head>
 <body><main id="app"></main>
@@ -1925,13 +1928,16 @@ const SC_IMG = {'İlk temas':'bacak','Değerlendirme turu':'kol','Tek başına':
 const SC_END_IMG = {'İlk temas':'bacak-turnike','Yanan araç':'bacak-turnike','Dört yaralı':'bacak-turnike',
  'Er Kaan’ın göğsü':'gogus-yamasi','Araç yangını':'yanik','Göz ve karın':'goz-karin',
  'Er Volkan’ın boynu':'boyun','Patlama':'pelvis-kemeri','Final 3: Çoklu yaralı':'gogus-yamasi'};
+// görselde yara ters taraftaysa aynala (yeni görsel gerekmez)
+const SC_FLIP = ['Yanan araç','Dört yaralı','Ozan’ın kırık bacağı','Final 2: Geç kalan tahliye'];
+const SC_END_FLIP = ['Yanan araç','Dört yaralı','Göz ve karın'];
 function scPhoto(sc, small){
   const src = YIMG[SC_IMG[sc.title]]; if (!src) return '';
-  return `<img class="scphoto${small?' sm':''}" decoding="async" src="${src}" alt="Yaralı: ${sc.title}">`;
+  return `<img class="scphoto${small?' sm':''}${SC_FLIP.includes(sc.title)?' flip':''}" decoding="async" src="${src}" alt="Yaralı: ${sc.title}">`;
 }
 function scEndPhoto(sc){
   const src = YIMG[SC_END_IMG[sc.title]]; if (!src) return '';
-  return `<img class="scphoto" decoding="async" loading="lazy" src="${src}" alt="Doğru uygulama: ${sc.title}" style="margin-top:12px"><p class="dim" style="font-size:14px;margin-top:0">Doğru uygulama böyle görünür.</p>`;
+  return `<img class="scphoto${SC_END_FLIP.includes(sc.title)?' flip':''}" decoding="async" loading="lazy" src="${src}" alt="Doğru uygulama: ${sc.title}" style="margin-top:12px"><p class="dim" style="font-size:14px;margin-top:0">Doğru uygulama böyle görünür.</p>`;
 }
 
 "use strict";
@@ -1980,7 +1986,7 @@ function home(){
   const n = doneCount();
   go(`
   <div class="hero">
-    <svg class="cross" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d2622" stroke="#d9a93a" stroke-width="3"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#ef5b5b"/></svg>
+    <span class="logo" id="yama"></span>
     <span class="badge">TCCC · 1 MAYIS 2026 KILAVUZU</span>
     <h1>Altın Dakikalar</h1>
     <p>Taktik Muharebe Yaralı Bakımı eğitimi, sıfırdan</p>
@@ -2483,7 +2489,7 @@ function glossary(){
 function warnGate(){
   let ok = false; try { ok = sessionStorage.getItem('tccc_uyari') === '1'; } catch(e){}
   if (ok) return home();
-  go(`<div class="hero"><svg class="cross" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d2622" stroke="#d9a93a" stroke-width="3"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#ef5b5b"/></svg><h1>Altın Dakikalar</h1><p>Başlamadan önce lütfen oku</p><p class="maker">Hazırlayan: Berat Hayta</p></div>
+  go(`<div class="hero"><span class="logo" id="yama"></span><h1>Altın Dakikalar</h1><p>Başlamadan önce lütfen oku</p><p class="maker">Hazırlayan: Berat Hayta</p></div>
   <div class="card thanks"><h2>İthaf</h2>
 <p>Hocam <b>Hakan Çalışkan</b>’a;</p>
 <p>Silah arkadaşını yaşatmak için ateşin kalbine koşan tüm <b>muharip sıhhiyelerimize</b>…</p>
