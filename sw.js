@@ -1,6 +1,7 @@
 // Altın Dakikalar: çevrimdışı önbellek. Oyun güncellenince SURUM'u artır.
-const SURUM = 'ad-v17';
-const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
+const SURUM = 'ad-v18';
+const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
+  './img/kasik-kanamasi.jpg', './img/uyluk-kirigi.jpg', './img/bacak-kopmasi.jpg', './img/yanik.jpg', './img/goz-karin.jpg', './img/gogus-yamasi.jpg', './img/bacak.jpg', './img/bacak-turnike.jpg', './img/kol.jpg', './img/onkol.jpg', './img/bas.jpg', './img/gogus-tedavisiz.jpg', './img/goz-karin-tedavisiz.jpg', './img/yanik-tedavisiz.jpg', './img/boyun.jpg', './img/pelvis-kemeri.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
 });
