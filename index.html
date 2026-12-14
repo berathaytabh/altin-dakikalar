@@ -1300,7 +1300,7 @@ scen:[{title:'Er Deniz’in kafası', phase:'tfc', drain:0.6,
     S('SpO₂ %89. Hedef ve yapılacak?', [
       Y('Hedef ≥ %92; hava yolu/solunum adımlarını uygula, varsa oksijen ver','Doğru.'),
       N('%89 yeterli','TBH’de hedef ≥ %92.'),
-      N('Hedef %80, bir şey yapma','Düşük oksijen beyin hasarını büyütür.'),
+      K('Dakikada 30 kez hızlı solutup SpO₂’yi zorla yükseltirim','Gereksiz hızlı solutma beyne giden kanı azaltır ve beyin hasarını büyütür. Ölçüm yoksa 5–6 saniyede bir nefes verilir.'),
       N('Hemen krikotiroidotomi','Önce basit adımlar ve oksijen.')], {learn:'TBH’de hipoksemiyi önle: SpO₂ ≥ %92. Hava yolu ve solunum adımları, mümkünse oksijen.', fx:{v:{spo:94}}}),
     S('Yaralı ıslak zeminde, rüzgâr var. Hipotermiyi önlemenin doğru başlangıcı?', [
       Y('Altına yalıtım koy, ıslak giysileri değiştir, rüzgârdan koru','Doğru. Erken ve agresif.'),
@@ -1689,7 +1689,7 @@ scen:[
     ], {after:'Bilinçli ve yutabiliyorsa %30’a kadar ağızdan sıvı da düşünülebilirdi.'}),
     S('Yanık bölgelerini nasıl örtersin?', [
       Y('Kuru, steril pansuman; %20 üstü olduğu için ısı yansıtıcı örtüye sararım','Doğru. Yanıklılar hipotermiye çok hassastır.'),
-      N('Islak bezlerle sürekli soğuturum','Hipotermiye yol açar.'),
+      K('Islak, soğuk çarşafa sarıp öyle bırakırım','Geniş yanıkta yaralı hızla üşür. Hipotermi pıhtılaşmayı bozar ve kanamayı artırır.'),
       N('Yanık kremi ve yağ sürerim','Kılavuzda yok.'),
       N('Açık bırakırım','Kirlenir ve ısı kaybolur.')], {learn:'Kuru, steril pansuman. %20 üstü yanıkta ısı yansıtıcı örtü veya battaniye; ısı kaybına ekstra dikkat.', fx:{v:{isi:'Korunuyor'}, drain:0}}),
     S('Antibiyotik gerekli mi?', [
@@ -1714,7 +1714,7 @@ scen:[
       N('Kuru gazlı bezle sararım','Organlar kurur ve yapışır; nemli ya da su geçirmez örtü.')], {learn:'Bağırsak sızıntısı veya aktif kanama varsa redüksiyon denenmez. Şeffaf, su geçirmez, yapışmayan örtüyle (IV torbası, streç film) ört ve sabitle.', fx:{add:[{at:'karin',k:'band'}]}}),
     S('Gözdeki delici yaralanma için?', [
       Y('Hızlı görme testi yapıp kaydeder, sert göz kalkanıyla kapatırım','Doğru.'),
-      N('Baskılı pansumanla sıkıca kapatırım','Göz içeriğini dışarı iter.'),
+      K('Baskılı pansumanla sıkıca kapatırım','Bası göz içeriğini dışarı iter; göz kaybedilebilir. Sert kalkan göze değmeden korur.'),
       K('Parçayı çıkarırım','Asla.'),
       N('Gözü suyla yıkayıp açık bırakırım','Korunmalı.')], {learn:'Delici göz yaralanması: görme testi, sert göz kalkanı (baskılı pansuman değil), antibiyotik.', fx:{add:[{at:'goz',k:'band'}]}}),
     D('Şokta, ağızdan hiçbir şey alamaz; göz ve karın açık yaraları var. Antibiyotik?', [
@@ -1877,7 +1877,7 @@ const FIN = {nq:15, scen:[
   steps:[
     S('İlk adım?', [Y('Ateşe karşılık ver, siper al','Doğru.'), N('Emre’ye koş','Sen de vurulursun.'), N('Hava yolunu aç','Ertelenir.'), N('9 satır geç','Önce ateş üstünlüğü.')], {lim:10}),
     S('Emre bilinçli, sol eli çalışıyor. Sağ kolundaki kanama için?', [Y('Kendi turnikesini tek elle kolunun en üstüne takmasını söyle','Doğru.'), N('Beklemesini söyle','Kan kaybeder.'), N('Gazlı bez doldurmasını söyle','Kol kanamasında ateş altında turnike.'), N('Silahını bırakıp yatmasını söyle','Siper alıp kendine yardım etmeli.')], {lim:12, fx:{add:[{at:'sag-kol',k:'tq'}], drain:1.2}}),
-    S('Ateş baskılandı. Kasık kanaması devam ediyor. Ne yaparsın?', [Y('Hemostatik gazlı bezle doldur, en az 3 dakika bastır','Doğru.'), N('Uyluğa turnike','Kanama turnikenin üstünde.'), N('Sadece bandaj','Yetmez.'), N('Bekle','Kavşak kanaması öldürür.')], {phase:'tfc', lim:15, cost:3, fx:{v:{kan:'Kontrol altında'}, add:[{at:'kasik-sol',k:'band'}], drain:0.6}}),
+    S('Ateş baskılandı. Kasık kanaması devam ediyor. Ne yaparsın?', [Y('Hemostatik gazlı bezle doldur, en az 3 dakika bastır','Doğru.'), K('Uyluğa turnike','Kanama turnikenin üstünde; turnike bu kanamayı durdurmaz, kaybedilen dakikalar öldürür.'), N('Sadece bandaj','Yetmez.'), N('Bekle','Kavşak kanaması öldürür.')], {phase:'tfc', lim:15, cost:3, fx:{v:{kan:'Kontrol altında'}, add:[{at:'kasik-sol',k:'band'}], drain:0.6}}),
     S('Kol turnikesi üniforma üstünde. Yeniden konumlandırma?', [Y('Önce 5–8 cm üstüne cilde yeni turnike, sonra eskisini gevşet','Doğru.'), N('Önce eskisini çıkar','Kanama başlar.'), N('Dokunma','Değerlendirilmeli.'), N('Eskisini gevşet, sonra karar ver','Kontrol kaybolur.')], {lim:20}),
     S('Radyal nabız zayıf, sersem. Değerlendirme ve ilk adım?', [Y('Hemorajik şok; IV/IO aç','Doğru.'), N('Korkmuş, bekle','Şok bulguları.'), N('Ağızdan su ver','Şokta değil.'), N('Ketamin ver','Önce dolaşım.')], {lim:20, fx:{v:{nab:'Zayıf', bil:Vs}}}),
     D('Yaralanmadan 25 dakika geçti. Pıhtıyı koru.', [
@@ -2300,12 +2300,13 @@ function lost(){
   closeSheet();
   const back = R.ci === 'final' ? 'finalIntro()' : `chapter(${R.ci})`;
   go(topBar(R.sc.title, back) + `<div class="card lesson warn" style="text-align:center"><div style="font-size:44px">✖</div><h3>Yaralı kaybedildi</h3>
-    <div class="body">Zaman ve hatalar yaralının kanamasını, solunumunu ya da dolaşımını kurtarılamaz hâle getirdi. Gerçekte de önlenebilir ölümlerin çoğu ilk dakikalarda olur.<br><br>Öğretici modda adımları tekrar çalışıp yeniden dene.</div></div>
+    <div class="body">Önlenebilir ölümlerin çoğu ilk dakikalarda olur. Zaman ve hatalar bu yaralının kanamasını, solunumunu ya da dolaşımını kurtarılamaz hâle getirdi.<br><br><b>Sırayı hatırla:</b> önce tehlike, sonra hayatı tehdit eden kanama, sonra M-A-R-C-H.<br><br>Öğretici modda adımları tekrar çalışıp yeniden dene.</div></div>
     <div class="stack"><button class="pri" onclick="${R.ci==='final' ? 'finalScen(FS.k)' : `scenStart('${R.ci}',${R.k})`}">Tekrar dene</button>
     ${R.ci==='final' ? '' : `<button onclick="P.mode='ogr';save();scenStart('${R.ci}',${R.k})">Öğretici modda çalış</button>`}
     <button onclick="${back}">Geri dön</button></div>`);
   if (R.ci === 'final') FS.fail = true;
 }
+const STAR_MSG = {3:'Altın dakikaları doğru kullandın. Gerçekte bu yaralı büyük ihtimalle yaşardı.', 2:'Yaralı hayatta, ama kaybettiğin saniyeler ona kan kaybettirdi. Hata defterindeki adımları bir kez daha çalış.', 1:'Yaralı stabil, ama yaptığın hatalar gerçekte pahalıya mal olurdu. Öğretici modda tekrar dene.'};
 function won(){
   const ex = !tut(), secs = Math.round((Date.now() - R.t0)/1000);
   const stars = R.mist === 0 ? 3 : (R.mist <= 2 && !R.crit ? 2 : 1);
@@ -2316,7 +2317,7 @@ function won(){
   const more = R.k + 1 < CH[R.ci].scen.length;
   go(topBar(R.sc.title, `chapter(${R.ci})`) + `<div class="card" style="text-align:center">
     <div style="font-size:44px">✔</div><h3>Yaralı hayatta ve stabil</h3>
-    ${ex ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>` : ''}
+    ${ex ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>${STAR_MSG[stars]}</p>` : ''}
     <p>Hata: <b>${R.mist}</b> · Süre: <b>${Math.floor(secs/60)} dk ${secs%60} sn</b>${ex ? ` · Kalan durum: <b>${Math.max(0,Math.ceil(R.life))}</b>` : ''}</p>
     ${R.crit ? `<p style="color:#ef5b5b"><b>⛔ ${R.crit} kritik hata.</b> Gerçekte bu hatalar yaralıya pahalıya mal olurdu; üç yıldız için kritik hata yapmamalısın.</p>` : ''}
     ${R.sc.end ? `<p class="dim">${R.sc.end}</p>` : ''}
