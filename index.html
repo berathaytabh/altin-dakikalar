@@ -1917,19 +1917,28 @@ const FIN = {nq:15, scen:[
 ]};
 
 /* gerçekçi yaralı görselleri (Gemini ile üretildi, Berat Hayta) */
-const YIMG = {"kasik-kanamasi": "img/kasik-kanamasi.jpg", "uyluk-kirigi": "img/uyluk-kirigi.jpg", "bacak-kopmasi": "img/bacak-kopmasi.jpg", "yanik": "img/yanik.jpg", "goz-karin": "img/goz-karin.jpg", "gogus-yamasi": "img/gogus-yamasi.jpg", "bacak": "img/bacak.jpg", "bacak-turnike": "img/bacak-turnike.jpg", "kol": "img/kol.jpg", "onkol": "img/onkol.jpg", "bas": "img/bas.jpg", "gogus-tedavisiz": "img/gogus-tedavisiz.jpg", "goz-karin-tedavisiz": "img/goz-karin-tedavisiz.jpg", "yanik-tedavisiz": "img/yanik-tedavisiz.jpg", "boyun": "img/boyun.jpg", "pelvis-kemeri": "img/pelvis-kemeri.jpg"};
+const YIMG = {"kasik-kanamasi": "img/kasik-kanamasi.jpg", "uyluk-kirigi": "img/uyluk-kirigi.jpg", "bacak-kopmasi": "img/bacak-kopmasi.jpg", "yanik": "img/yanik.jpg", "goz-karin": "img/goz-karin.jpg", "gogus-yamasi": "img/gogus-yamasi.jpg", "bacak": "img/bacak.jpg", "bacak-turnike": "img/bacak-turnike.jpg", "kol": "img/kol.jpg", "onkol": "img/onkol.jpg", "bas": "img/bas.jpg", "gogus-tedavisiz": "img/gogus-tedavisiz.jpg", "goz-karin-tedavisiz": "img/goz-karin-tedavisiz.jpg", "yanik-tedavisiz": "img/yanik-tedavisiz.jpg", "boyun": "img/boyun.jpg", "pelvis-kemeri": "img/pelvis-kemeri.jpg", "kasik-tedavisiz": "img/kasik-tedavisiz.jpg", "kol-turnike": "img/kol-turnike.jpg", "bas-bakim": "img/bas-bakim.jpg", "boyun-tedavisiz": "img/boyun-tedavisiz.jpg", "kasik-doldurma": "img/kasik-doldurma.jpg", "kasik-kavsak-turnike": "img/kasik-kavsak-turnike.jpg", "derlenme-pozisyonu": "img/derlenme-pozisyonu.jpg", "isi-koruma": "img/isi-koruma.jpg", "cat-turnike-yakin": "img/cat-turnike-yakin.jpg", "pelvis-tedavisiz": "img/pelvis-tedavisiz.jpg"};
 // senaryo girişi: tedavi edilmemiş hâl
-const SC_IMG = {'İlk temas':'bacak','Değerlendirme turu':'kol','Tek başına':'kol','Yanan araç':'bacak','Er Can’ın bacağı':'bacak-turnike',
+const SC_IMG = {'İlk temas':'bacak','Değerlendirme turu':'kol-turnike','Tek başına':'kol','Yanan araç':'bacak','Er Can’ın bacağı':'bacak-turnike',
  'Er Kaan’ın göğsü':'gogus-tedavisiz','Patlama':'bacak-kopmasi','Er Deniz’in kafası':'bas','Selim görevine devam ediyor':'onkol','Ozan’ın kırık bacağı':'uyluk-kirigi',
- 'Tahliye noktası':'bacak-kopmasi','Araç yangını':'yanik-tedavisiz','Göz ve karın':'goz-karin-tedavisiz','Dört yaralı':'bacak','Final 1: Pusu':'kasik-kanamasi',
- 'Final 2: Geç kalan tahliye':'bacak-turnike','Final 3: Çoklu yaralı':'gogus-tedavisiz'};
+ 'Tahliye noktası':'bacak-kopmasi','Araç yangını':'yanik-tedavisiz','Göz ve karın':'goz-karin-tedavisiz','Dört yaralı':'bacak','Final 1: Pusu':'kasik-tedavisiz',
+ 'Final 2: Geç kalan tahliye':'bacak-turnike','Final 3: Çoklu yaralı':'gogus-tedavisiz',
+ 'Er Volkan’ın boynu':'boyun-tedavisiz'};
 // senaryo sonu: "doğrusu böyle"
 const SC_END_IMG = {'İlk temas':'bacak-turnike','Yanan araç':'bacak-turnike','Dört yaralı':'bacak-turnike',
  'Er Kaan’ın göğsü':'gogus-yamasi','Araç yangını':'yanik','Göz ve karın':'goz-karin',
- 'Er Volkan’ın boynu':'boyun','Patlama':'pelvis-kemeri','Final 3: Çoklu yaralı':'gogus-yamasi'};
+ 'Er Volkan’ın boynu':'boyun','Patlama':'pelvis-kemeri','Final 3: Çoklu yaralı':'gogus-yamasi',
+ 'Tek başına':'kol-turnike','Er Deniz’in kafası':'bas-bakim','Final 1: Pusu':'kasik-doldurma','Er Can’ın bacağı':'kasik-doldurma',
+ 'Göreve hazırlık ve ilk yaralı':'kasik-kavsak-turnike','Final 2: Geç kalan tahliye':'isi-koruma'};
 // görselde yara ters taraftaysa aynala (yeni görsel gerekmez)
 const SC_FLIP = ['Yanan araç','Dört yaralı','Ozan’ın kırık bacağı','Final 2: Geç kalan tahliye'];
-const SC_END_FLIP = ['Yanan araç','Dört yaralı','Göz ve karın'];
+const SC_END_FLIP = ['Yanan araç','Dört yaralı','Göz ve karın','Final 2: Geç kalan tahliye'];
+// derslerde görsel: 'bölüm:ders sırası' (0'dan)
+const LESSON_IMG = {'kanama:9':'cat-turnike-yakin','solunum:2':'derlenme-pozisyonu','dolasim:1':'pelvis-tedavisiz','hipotermi:1':'isi-koruma'};
+function lessonPhoto(i, k){
+  const src = YIMG[LESSON_IMG[CH[i].id + ':' + k]]; if (!src) return '';
+  return `<img class="scphoto sm" decoding="async" src="${src}" alt="${CH[i].lessons[k].h}" onerror="this.remove()">`;
+}
 function scPhoto(sc, small){
   const src = YIMG[SC_IMG[sc.title]]; if (!src) return '';
   return `<img class="scphoto${small?' sm':''}${SC_FLIP.includes(sc.title)?' flip':''}" decoding="async" src="${src}" alt="Yaralı: ${sc.title}" onerror="this.remove()">`;
@@ -2118,7 +2127,7 @@ function lesson(i, k){
   let dots = ''; for (let j = 0; j < n; j++) dots += `<i class="${j<=k?'on':''}"></i>`;
   go(topBar(`${i+1}. ${c.title}`, `chapter(${i})`) + `
     <div class="dim" style="font-size:14px">Ders ${k+1} / ${n}</div><div class="step-dots">${dots}</div>
-    <div class="card lesson ${L.k||''}"><h3>${L.h}</h3><div class="body">${L.b}</div></div>
+    <div class="card lesson ${L.k||''}"><h3>${L.h}</h3>${lessonPhoto(i,k)}<div class="body">${L.b}</div></div>
     ${lessonVidBtn(i,k)}
     <div class="row">
       <button ${k===0?'disabled':''} onclick="lesson(${i},${k-1})">‹ Geri</button>

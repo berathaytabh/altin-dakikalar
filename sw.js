@@ -1,7 +1,7 @@
 // Altın Dakikalar: çevrimdışı önbellek. Oyun güncellenince SURUM'u artır.
-const SURUM = 'ad-v19';
+const SURUM = 'ad-v20';
 const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
-  './img/yama.jpg', './img/kasik-kanamasi.jpg', './img/uyluk-kirigi.jpg', './img/bacak-kopmasi.jpg', './img/yanik.jpg', './img/goz-karin.jpg', './img/gogus-yamasi.jpg', './img/bacak.jpg', './img/bacak-turnike.jpg', './img/kol.jpg', './img/onkol.jpg', './img/bas.jpg', './img/gogus-tedavisiz.jpg', './img/goz-karin-tedavisiz.jpg', './img/yanik-tedavisiz.jpg', './img/boyun.jpg', './img/pelvis-kemeri.jpg'];
+  './img/yama.jpg', './img/kasik-kanamasi.jpg', './img/uyluk-kirigi.jpg', './img/bacak-kopmasi.jpg', './img/yanik.jpg', './img/goz-karin.jpg', './img/gogus-yamasi.jpg', './img/bacak.jpg', './img/bacak-turnike.jpg', './img/kol.jpg', './img/onkol.jpg', './img/bas.jpg', './img/gogus-tedavisiz.jpg', './img/goz-karin-tedavisiz.jpg', './img/yanik-tedavisiz.jpg', './img/boyun.jpg', './img/pelvis-kemeri.jpg', './img/kasik-tedavisiz.jpg', './img/kol-turnike.jpg', './img/bas-bakim.jpg', './img/boyun-tedavisiz.jpg', './img/kasik-doldurma.jpg', './img/kasik-kavsak-turnike.jpg', './img/derlenme-pozisyonu.jpg', './img/isi-koruma.jpg', './img/cat-turnike-yakin.jpg', './img/pelvis-tedavisiz.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
 });
