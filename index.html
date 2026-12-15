@@ -34,8 +34,7 @@ ul{margin:.4em 0;padding-left:1.25em} li{margin:.2em 0}
 .top h2{font-size:18px;flex:1}
 .back{min-height:40px;padding:6px 12px}
 .hero{text-align:center;padding:22px 8px 10px}
-.hero .logo{display:block;width:72px;height:72px;margin:0 auto 10px}
-.hero .logo:empty{display:none}
+.hero .logo{display:block;width:96px;height:96px;margin:0 auto 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .hero h1{font-size:30px;letter-spacing:.01em}
 .hero p{color:var(--dim);margin:.3em 0 0}
 .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:#2b2412;color:var(--accent);border:1px solid #5a4a1c}
@@ -2022,7 +2021,7 @@ function home(){
   const n = doneCount();
   go(`
   <div class="hero">
-    <span class="logo" id="yama"></span>
+    <img class="logo" id="yama" src="img/yama.jpg" alt="Muharip sıhhiye yaması" width="96" height="96" onerror="this.remove()">
     <span class="badge">TCCC · 1 MAYIS 2026 KILAVUZU</span>
     <h1>Altın Dakikalar</h1>
     <p>Taktik Muharebe Yaralı Bakımı eğitimi, sıfırdan</p>
@@ -2630,7 +2629,7 @@ function glossary(){
 function warnGate(){
   let ok = false; try { ok = sessionStorage.getItem('tccc_uyari') === '1'; } catch(e){}
   if (ok) return home();
-  go(`<div class="hero"><span class="logo" id="yama"></span><h1>Altın Dakikalar</h1><p>Başlamadan önce lütfen oku</p><p class="maker">Hazırlayan: Berat Hayta</p></div>
+  go(`<div class="hero"><img class="logo" id="yama" src="img/yama.jpg" alt="Muharip sıhhiye yaması" width="96" height="96" onerror="this.remove()"><h1>Altın Dakikalar</h1><p>Başlamadan önce lütfen oku</p><p class="maker">Hazırlayan: Berat Hayta</p></div>
   <div class="card thanks"><h2>İthaf</h2>
 <p>Hocam <b>Hakan Çalışkan</b>’a;</p>
 <p>Silah arkadaşını yaşatmak için ateşin kalbine koşan tüm <b>muharip sıhhiyelerimize</b>…</p>
