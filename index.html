@@ -223,7 +223,9 @@ const GLOSS = {
   'Tansiyon pnömotoraks': 'Göğüs boşluğunda biriken havanın akciğeri çökertip kalbi ve büyük damarları sıkıştırması. Hızla öldürebilir.',
   'Göğüs bandı': 'Açık (emici) göğüs yarasını kapatan yapışkan örtü. Valfli olanı içerdeki havanın çıkmasına izin verir.',
   'İğne dekompresyonu': 'Tansiyon pnömotoraksta göğse uzun bir iğne/kateter sokarak sıkışan havayı boşaltma işlemi.',
-  'IV': 'İntravenöz: damar içine. Kılavuzda 18 gauge (yeşil) kateter tercih edilir.',
+  'IV': 'İntravenöz: damar içine. Kılavuz 18 gauge (yeşil) kateter önerir; sahada kanamalı yaralıda çoğunlukla 16 gauge (gri) takılır.',
+  'Gauge': 'Kateter kalınlık numarası (G). Numara küçüldükçe kateter kalınlaşır, sıvı ve kan daha hızlı akar: 14 turuncu, 16 gri, 18 yeşil, 20 pembe, 22 mavi.',
+  'Dehidrasyon': 'Vücudun aşırı su kaybetmesi (susuz kalma). Damarlar boşalıp çöker, damar yolu açmak zorlaşır.',
   'IO': 'İntraosseöz: kemik içine. Damar yolu hızla açılamadığında kullanılır; ilaç ve sıvı kemik iliğinden dolaşıma geçer.',
   'IM': 'İntramüsküler: kas içine enjeksiyon (genelde uyluk veya omuz).',
   'IN': 'İntranazal: buruna püskürtülerek verilen ilaç.',
@@ -564,7 +566,10 @@ lessons:[
   L('AVPU bilinç ölçeği','<ul><li><b>A</b> – Uyanık (Alert): gözleri açık, konuşuyor</li><li><b>V</b> – Sese yanıt (Voice): seslenince tepki veriyor</li><li><b>P</b> – Ağrıya yanıt (Pain): sadece ağrılı uyaranla tepki veriyor</li><li><b>U</b> – Yanıtsız (Unresponsive)</li></ul>AVPU yaralı kartına yazılır; örneğin ketamin vermeden önce zorunludur.'),
   L('Solunum ve SpO₂','Parmağa takılan nabız oksimetresi kandaki oksijen doygunluğunu (SpO₂) gösterir.<ul><li><b>%90’ın altı</b> tehlikelidir.</li><li>Orta/şiddetli beyin hasarında hedef <b>%92 veya üstü</b>dür.</li></ul>Şokta ve soğukta ölçüm yanıltıcı olabilir; yaralının kendisine de bak: nefesi zor mu, hızlı mı?'),
   L('Hipotermi neden önemli?','Kan kaybeden yaralı çok hızlı üşür, sıcak bir günde bile. Vücut soğuyunca pıhtılaşma bozulur ve <b>kanama artar</b>.<br><br>Bu yüzden kılavuz, ısı kaybını önlemek için <b>erken ve agresif</b> adımlar ister.'),
-  L('İlaç nasıl verilir? (yollar)','<ul><li><b>Ağızdan (oral):</b> bilinci açık ve yutabilen yaralıda</li><li><b>IM, kas içi:</b> uyluk veya omuza iğne</li><li><b>IN, burundan:</b> burna püskürtme</li><li><b>IV, damar içi:</b> kılavuzda 18 gauge (yeşil) kateter tercih edilir</li><li><b>IO, kemik içi:</b> damar yolu hızlı açılamazsa; sıvı kemik iliğinden dolaşıma geçer</li></ul>Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır; bu yüzden ilaçlar IV, IO veya IM verilir.')
+  L('İlaç nasıl verilir? (yollar)','<ul><li><b>Ağızdan (oral):</b> bilinci açık ve yutabilen yaralıda</li><li><b>IM, kas içi:</b> uyluk veya omuza iğne</li><li><b>IN, burundan:</b> burna püskürtme</li><li><b>IV, damar içi:</b> kılavuz 18 gauge (yeşil) kateter veya serum kilidi önerir; sahada kanamalı yaralıda çoğunlukla daha kalın <b>16 gauge (gri)</b> takılır</li><li><b>IO, kemik içi:</b> IV açılamazsa, aşırı soğukta veya dehidrasyonda damar bulunamazsa; sıvı kemik iliğinden dolaşıma geçer</li></ul>Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır; bu yüzden ilaçlar IV, IO veya IM verilir.'),
+  L('Kateter numaraları ve renkleri','Damar yolu kateterinin kalınlığı <b>gauge (G)</b> ile söylenir. <b>Numara küçüldükçe kateter kalınlaşır</b>, sıvı ve kan daha hızlı akar. Renkler standarttır; kapağa bakıp numarayı anlarsın:<ul><li><b>14 G – turuncu:</b> en kalın. Büyük damar ister.</li><li><b>16 G – gri:</b> kalın. Sahada kanamalı yaralıda en sık seçilen.</li><li><b>18 G – yeşil:</b> TCCC kılavuzunun önerdiği. Kan vermeye yeter.</li><li><b>20 G – pembe:</b> orta. Rutin ilaç ve sıvı için.</li><li><b>22 G – mavi:</b> ince. Çocuk, yaşlı, ince damar.</li></ul>Pembe ve mavi kateterle kan çok yavaş akar; hemorajik şokta kullanılmaz.'),
+  L('16 G mi, 18 G mi?','<b>Kılavuz:</b> 18 G (yeşil) kateter veya serum kilidi. Kan ürünü vermeye yeter ve küçülmüş damara daha kolay girer.<br><br><b>Sahada:</b> kanamalı yaralıda çoğu muharip sıhhiye <b>16 G (gri)</b> takar. Amaç <b>hemorajik şoku önlemek için acil sıvı veya kan</b> vermek. Kateter kalınlaştıkça aynı sürede daha çok kan geçer; 16 G, 18 G’den belirgin şekilde hızlı akar.<br><br><b>Pratik kural:</b> damar elverişliyse gri (16 G). Damar ince veya büzülmüşse yeşil (18 G) ile dene. İkisi de olmuyorsa vakit kaybetme, IO’ya geç.', 'info'),
+  L('Ne zaman IO (kemik içi)?','Şu durumlarda damar yerine <b>kemik içi (IO)</b> yol açılır:<ul><li><b>IV yolu açılamıyor:</b> iki deneme başarısız oldu ya da damar hızla bulunamıyor</li><li><b>Aşırı soğuk:</b> vücut ısıyı korumak için kol ve bacak damarlarını büzer; damar görünmez, ele gelmez</li><li><b>Dehidrasyon (susuz kalma):</b> damarlar boşalıp çöker</li><li>Ağır şokta da damarlar çöker; aynı mantık</li></ul>Kemik iliğindeki damarlar çökmez; bu yüzden IO bu durumlarda hızlı ve güvenilir bir yoldur. Giriş yerleri: <b>sternum</b> (göğüs kemiği), <b>humerus</b> (pazu kemiği), <b>tibia</b> (kaval kemiği). Kırık olan kemiğe girilmez.', 'warn')
 ],
 quiz:[
   {q:'TCCC’de hemorajik şokun iki pratik belirtisi hangileridir?', o:[
@@ -591,7 +596,42 @@ quiz:[
     Y('Soğuk pıhtılaşmayı bozar ve kanamayı artırır','Bu yüzden hipotermi önleme erken başlar.'),
     N('Sadece rahatsızlık verir','Hipotermi ölümcül bir döngünün parçasıdır.'),
     N('Ağrıyı artırır','Asıl tehlike pıhtılaşmanın bozulmasıdır.'),
-    N('Tehlikeli değildir, yaralıyı sakinleştirir','Yanlış; ısı kaybı önlenmelidir.')]}
+    N('Tehlikeli değildir, yaralıyı sakinleştirir','Yanlış; ısı kaybı önlenmelidir.')]},
+  {q:'Kapağı gri olan IV kateter kaç gauge’dur?', o:[
+    Y('16 G','Gri = 16 G. Sahada kanamalı yaralıda en sık seçilen kalın kateter.'),
+    N('18 G','18 G yeşildir.'),
+    N('14 G','14 G turuncudur.'),
+    N('22 G','22 G mavidir.')]},
+  {q:'Bu kateterlerden hangisi en kalınıdır (en hızlı akıtır)?', o:[
+    Y('14 G (turuncu)','Numara küçüldükçe kateter kalınlaşır.'),
+    N('18 G (yeşil)','14 ve 16 G’den incedir.'),
+    N('20 G (pembe)','Orta kalınlıkta.'),
+    N('22 G (mavi)','İncedir; kan çok yavaş akar.')]},
+  {q:'Renk eşleşmelerinden hangisi doğru?', o:[
+    Y('18 G yeşil, 20 G pembe, 22 G mavi','Doğru. 14 turuncu, 16 gri.'),
+    N('18 G gri, 20 G mavi, 22 G pembe','Gri 16 G’dir; pembe 20, mavi 22.'),
+    N('16 G yeşil, 18 G turuncu, 22 G pembe','Yeşil 18, turuncu 14, pembe 20.'),
+    N('14 G mavi, 16 G pembe, 18 G gri','Turuncu 14, gri 16, yeşil 18.')]},
+  {q:'Kanamalı yaralıya sahada neden çoğunlukla 16 G (gri) kateter takılır?', o:[
+    Y('Kalın olduğu için kan ve sıvı hızlı gider; amaç hemorajik şoku önlemek','Kılavuz 18 G der; sahada hız için gri tercih edilir.'),
+    N('Daha az acıttığı için','Kalın kateter daha ince olandan daha az acıtmaz.'),
+    N('Sadece ağrı kesici vermek için','İlaç için ince kateter de yeterdi; amaç acil kan/sıvı.'),
+    N('Turnikenin yerine geçtiği için','Kateter kanamayı durdurmaz; kanama önce turnike ve doldurmayla durdurulur.')]},
+  {q:'TCCC kılavuzu damar yolu için hangi kateteri önerir?', o:[
+    Y('18 G (yeşil) kateter veya serum kilidi','Kılavuzun önerisi. Sahada kanamalı yaralıda 16 G (gri) de sık kullanılır.'),
+    N('22 G (mavi)','İnce; kan çok yavaş gider.'),
+    N('20 G (pembe)','Hemorajik şok için ince.'),
+    N('Kateter önerilmez, sadece IM','Şokta damar yolu gerekir.')]},
+  {q:'Kar altında saatlerce kalmış, susuz kalmış yaralıda kol damarları görünmüyor. Ne yaparsın?', o:[
+    Y('IO (kemik içi) yol açarım','Aşırı soğukta ve dehidrasyonda damarlar çöker; kemik iliğindeki damarlar çökmez.'),
+    N('Damar bulunana kadar denemeye devam ederim','Zaman kaybı; iki denemeden sonra IO.'),
+    N('Sıvıyı ağızdan veririm','Şoktaki yaralı yutamayabilir; kan ağızdan verilmez.'),
+    N('Kolu ısıtıp bir saat beklerim','Şok beklemeye dayanamaz.')]},
+  {q:'Hangisi IO (kemik içi) giriş yeri değildir?', o:[
+    Y('Kırık olan uyluk kemiği','Kırık kemiğe IO yapılmaz; sıvı kırıktan dışarı kaçar.'),
+    N('Sternum (göğüs kemiği)','IO giriş yeridir.'),
+    N('Humerus (pazu kemiği)','IO giriş yeridir.'),
+    N('Tibia (kaval kemiği)','IO giriş yeridir.')]}
 ],
 scen:[{title:'Değerlendirme turu', phase:'tfc', drain:0.3,
   story:'Siperdesiniz, ateş baskılandı. <b>Er Kemal</b> sol kolundan şarapnel yarası almış; turnike arkadaşı tarafından takılmış. Senden yaralının durumunu değerlendirmen isteniyor. Paneldeki bulgulara bak.',
@@ -620,7 +660,7 @@ scen:[{title:'Değerlendirme turu', phase:'tfc', drain:0.3,
       N('Ağızdan','Şoktaki yaralı yutamayabilir ve mideden emilim zayıftır.'),
       N('Burundan sıvı','Sıvı resüsitasyonu burundan yapılamaz.'),
       N('Hiçbir yol, bekle','Şok beklemeye dayanamaz.')],
-      {learn:'Şokta, şok riski varsa veya ağızdan ilaç alamıyorsa IV/IO yol açılır. 18G IV tercih edilir; olmazsa IO.', fx:{life:5}}),
+      {learn:'Şokta, şok riski varsa veya ağızdan ilaç alamıyorsa IV/IO yol açılır. Kılavuz 18G (yeşil) der; sahada kanamalı yaralıda çoğunlukla 16G (gri) takılır. IV açılamazsa, aşırı soğuk veya dehidrasyonda IO.', fx:{life:5}}),
     S('Yerde soğuk taş var, rüzgâr esiyor. Kemal titremeye başladı. Ne yaparsın?', [
       Y('Altına yalıtım koy, ıslak giysileri değiştir, üstünü ört','Doğru. Isı kaybı pıhtılaşmayı bozar; erken önlem şart.'),
       N('Gömleğini çıkarıp serinlemesini sağla','Isı kaybını artırır.'),
@@ -845,7 +885,7 @@ lessons:[
   L('Sıhhiye çantası','Cankurtaran çantasına ek olarak:<ul><li><b>M:</b> kavşak turnikesi, XStat, yara kapatma cihazı (iTClamp)</li><li><b>A:</b> supraglottik hava yolu (örn. i-gel), krikotiroidotomi kiti, aspiratör</li><li><b>R:</b> BVM, valfli göğüs mühürleri, iğne dekompresyon kateterleri</li><li><b>C:</b> pelvis kemeri, damar yolu (IV) ve kemik içi (IO) setleri, kan grubu kartı, TXA, kan ürünleri, kalsiyum, sıvı ısıtıcı</li><li><b>P/A:</b> ağrı kesiciler, antibiyotikler, ek CWMP</li><li><b>W/S:</b> şekil verilebilir ve sert ateller, kravatlar, elastik sargılar</li><li>Göreve özel ekipman, yaralı ve tahliye kartları</li></ul>'),
   L('M: kanama malzemeleri','<ul><li><b>Turnike:</b> kol veya bacağın ağır kanamasını durdurur.</li><li><b>Hemostatik gazlı bez:</b> kanla temas edince pıhtılaşmayı hızlandıran maddeyle kaplı; yaraya doldurulur, en az <b>3 dakika</b> bastırılır.</li><li><b>Basınçlı bandaj:</b> elastik sargı; doldurulan yarayı sabitler ve bası yapar.</li><li><b>Kavşak turnikesi</b> (SAM-JT, JETT, CRoC gibi): kasık veya koltuk altında, uzuv turnikesinin sığmadığı yerde basınç uygular.</li><li><b>XStat:</b> derin, dar yara yoluna enjektörle sıkılan küçük süngerler. Sahada <b>çıkarılmaz</b>.</li><li><b>Yara kapatma cihazı (iTClamp):</b> yara kenarlarını birbirine kapatır. Kafa derisi, boyun ve uzuvlarda; <b>göze yakın kullanılmaz</b>; iğneleri keskindir.</li></ul>'),
   L('A ve R: hava yolu ve solunum malzemeleri','<ul><li><b>NPA:</b> burundan takılan yumuşak tüp. Kayganlaştır, yüze <b>dik (90°)</b> it, bantla. Burun veya kulaktan berrak sıvı geliyorsa, yüzde/burunda ağır travma ya da soluma yanığı varsa <b>takılmaz</b>.</li><li><b>Supraglottik hava yolu:</b> gırtlağın üstünde sızdırmazlık yapar. Bilinci tam kapalı olmayan yaralı tolere etmez.</li><li><b>Krikotiroidotomi kiti:</b> diğer yöntemler başarısız olunca cerrahi hava yolu.</li><li><b>Aspiratör:</b> ağızdaki kan ve kusmuğu çeker. Sadece gördüğün kadar derine; en fazla <b>10 saniye</b>; çekme işlemi geri çıkarırken.</li><li><b>BVM:</b> nefes almayan veya yetersiz soluyan yaralıya <b>5–6 saniyede bir</b> nefes; her sıkış 1–2 saniye, yavaş.</li><li><b>Valfli göğüs mührü</b> ve <b>iğne dekompresyon kateteri</b> (10–14 G, 8,25 cm).</li></ul>'),
-  L('C: dolaşım malzemeleri','<ul><li><b>Pelvis kemeri:</b> kırık leğen kemiğini sıkıştırıp iç kanamayı azaltır. Yoksa çarşaf veya ceketle doğaçlama yapılır.</li><li><b>Serum kilidi (IV):</b> 18 G kateter, kan için bile yeterli. Torba ve hat olmadan taşıması kolay, yerinden az çıkar. Takıldıktan sonra ve <b>2 saatte bir yıkanır</b>; hat mutlaka sabitlenir.</li><li><b>IO (kemik içi):</b> iki başarısız IV denemesinde veya damar bulunamayınca. Yerler: <b>sternum, humerus (kol), tibia (bacak)</b>. Sternum en hızlı akar; 24 saatten fazla kalmaz. O kemikte kırık, enfeksiyon veya damar yaralanması varsa kullanılmaz.</li><li><b>Kan grubu kartı:</b> birkaç damla kanla ABO ve Rh grubunu gösterir (taze tam kan için).</li><li>TXA, kan ürünleri, kalsiyum, <b>sıvı ısıtıcı</b> (38 °C).</li></ul>'),
+  L('C: dolaşım malzemeleri','<ul><li><b>Pelvis kemeri:</b> kırık leğen kemiğini sıkıştırıp iç kanamayı azaltır. Yoksa çarşaf veya ceketle doğaçlama yapılır.</li><li><b>Serum kilidi (IV):</b> kılavuzda 18 G (yeşil) kateter, kan için bile yeterli; sahada kanamalı yaralıda çoğunlukla 16 G (gri) takılır. Torba ve hat olmadan taşıması kolay, yerinden az çıkar. Takıldıktan sonra ve <b>2 saatte bir yıkanır</b>; hat mutlaka sabitlenir.</li><li><b>IO (kemik içi):</b> iki başarısız IV denemesinde, damar bulunamayınca, aşırı soğukta veya dehidrasyonda (damarlar çöker). Yerler: <b>sternum, humerus (kol), tibia (bacak)</b>. Sternum en hızlı akar; 24 saatten fazla kalmaz. O kemikte kırık, enfeksiyon veya damar yaralanması varsa kullanılmaz.</li><li><b>Kan grubu kartı:</b> birkaç damla kanla ABO ve Rh grubunu gösterir (taze tam kan için).</li><li>TXA, kan ürünleri, kalsiyum, <b>sıvı ısıtıcı</b> (38 °C).</li></ul>'),
   L('H ve izleme malzemeleri','<ul><li><b>Aktif hipotermi kiti:</b> ısı yayan battaniye + geçirimsiz örtü. <b>Pasif:</b> battaniye, uyku tulumu, yalıtım.</li><li><b>MACE 2:</b> beyin sarsıntısı değerlendirme formu. <b>Kırmızı bayrak</b> bulgusu varsa (bilinç kötüleşmesi, tekrarlayan kusma, nöbet, tek taraflı güçsüzlük gibi) test ertelenir, acil tahliye düşünülür.</li><li><b>Nabız oksimetresi:</b> SpO₂ ve nabız. Şok, soğuk, kirli parmak ve harekette yanıltır.</li><li><b>Kolorimetrik EtCO₂ dedektörü:</b> tüpün yerini doğrular. Tüpe ve BVM’ye takılır, <b>6 nefes</b> sonra renge bakılır; kan ve salgı bozar; standart olan 2 saatte bir değiştirilir.</li><li><b>Yaralı monitörü:</b> nabız, tansiyon, SpO₂ eğilimini kaydeder.</li></ul>'),
   L('P, A, W, S malzemeleri','<ul><li><b>Ağrı ve antibiyotik:</b> CWMP (parasetamol, meloksikam), ketamin, ondansetron, sefaleksin, seftriakson.</li><li><b>Gazlı bez rulosu ve elastik bandaj:</b> küçük kanamalar ve örtme.</li><li><b>Sert göz kalkanı:</b> göze bası yapmadan korur. Yoksa <b>strafor veya plastik bardakla</b> doğaçlama yapılır.</li><li><b>Şekil verilebilir atel:</b> sağlam uzuvda şekillendirilip yaralı tarafa uygulanır.</li><li><b>Sert atel, kravat, askı.</b></li></ul>'),
   L('Ek ekipman','Sıhhiye ve üst seviyede, eğitim ve yetkiye bağlı olarak:<ul><li>Göğüs tüpü seti</li><li>Taşınabilir ventilatör ve oksijen cihazı</li><li>Kan saklama kutusu</li><li>Yaralı monitörü</li><li>Aspiratör</li><li>İdrar sondası seti</li></ul>Bu cihazlar uzun tahliyede ve uzatılmış saha bakımında önem kazanır.'),
@@ -1320,7 +1360,7 @@ CH.push({id:'dolasim', title:'C – Dolaşım, sıvılar ve kan', sub:'Şok, dam
 lessons:[
   L('C adımı neden?','Kanamalar durduruldu, hava yolu ve solunum düzeldi. Şimdi soru: <b>yaralının dolaşımı organları beslemeye yetiyor mu?</b><br><br>Önce tüm kanama kontrol önlemlerinin hâlâ etkili olduğunu kontrol et; turnikeleri açıkta bırakıp saatlerini işaretle.'),
   L('Pelvis kemeri','Leğen kemiği kırığı iç kanamaya yol açar. Şiddetli künt travma veya patlama yaralanmasıyla birlikte şunlardan biri varsa <b>pelvis kemeri</b> takılır:<ul><li>Pelvik ağrı</li><li>Büyük alt ekstremite ampütasyonu veya ampütasyona yakın yaralanma</li><li>Pelvik kırığı düşündüren bulgular</li><li>Bilinç kaybı</li><li>Şok</li></ul>'),
-  L('Şok var mı?','Şok değerlendirmesi: beyin hasarı yokken <b>bilinç değişikliği</b> ve/veya <b>zayıf ya da alınamayan radyal nabız</b>.<br><br>Şok varsa veya şok riski yüksekse ya da yaralı ilaçları ağızdan alamıyorsa <b>damar yolu</b> açılır: 18 gauge (yeşil) IV tercih edilir; hızla açılamazsa <b>IO</b>.'),
+  L('Şok var mı?','Şok değerlendirmesi: beyin hasarı yokken <b>bilinç değişikliği</b> ve/veya <b>zayıf ya da alınamayan radyal nabız</b>.<br><br>Şok varsa veya şok riski yüksekse ya da yaralı ilaçları ağızdan alamıyorsa <b>damar yolu</b> açılır. Kılavuz 18 gauge (yeşil) IV önerir; sahada kanamalı yaralıda çoğunlukla <b>16 gauge (gri)</b> takılır, çünkü kan ve sıvı daha hızlı gider. IV açılamazsa, aşırı soğuk veya dehidrasyon varsa <b>IO</b>.'),
   L('Tam kan','Kaybedilen kanın tüm parçalarını birlikte geri verir: oksijen taşıyan <b>alyuvarlar</b>, pıhtılaşma proteinlerini taşıyan <b>plazma</b> ve pıhtı tıkacını yapan <b>trombositler</b>. Bu yüzden hemorajik şokta ilk tercihtir.', 'info'),
   L('Kan ürünlerinin tercih sırası','En çok tercih edilenden en aza:<ol><li>Soğukta saklanmış düşük titreli O grubu <b>tam kan</b></li><li>Önceden taranmış düşük titreli O grubu <b>taze tam kan</b></li><li><b>1:1:1</b> plazma : eritrosit : trombosit</li><li><b>1:1</b> plazma : eritrosit</li><li>Tek başına plazma veya eritrosit</li></ol>Rh negatif kan hemen yoksa Rh pozitif kullanılır. Taranmamış veya tipe özel taze tam kanı yalnızca eğitimli personel tıbbi yönlendirmeyle verir.'),
   L('Plazma, eritrosit, trombosit','Tam kan yoksa parçalar ayrı verilir:<ul><li><b>Eritrosit</b> oksijen taşır.</li><li><b>Plazma</b> pıhtılaşma proteinlerini ve damar içi hacmi sağlar.</li><li><b>Trombosit</b> kanayan damarda tıkacı kurar.</li></ul>1:1:1 oranı, tam kana en yakın karışımdır.', 'info'),
@@ -1336,8 +1376,8 @@ lessons:[
   L('Transfüzyon reaksiyonu','Kan verirken yaralıyı izle:<ul><li><b>Alerjik/anafilaksi:</b> kurdeşen, kaşıntı, hırıltılı nefes (stridor), tansiyon düşmesi</li><li><b>Hemoliz:</b> kol, göğüs, sırt veya yan ağrısı, ateş, bulantı</li></ul>Şüphede: <b>transfüzyonu hemen durdur</b>, hattı serum fizyolojikle açık tut, torbayı atma, yaralıyla birlikte devret, yetkiliye bildir.<br>Anafilakside: <b>epinefrin 0,3 mg kas içi</b> (oto-enjektör; uyluk dış yanı), gerekirse 5–10 dakikada bir tekrar. Yetkili personel ek olarak <b>difenhidramin 25 mg</b> IM/IV verebilir.', 'warn')
 ],
 quiz:[
-  {q:'Şoktaki yaralıya damar yolu için tercih edilen kateter?', o:[
-    Y('18 gauge (yeşil) IV; hızla açılamazsa IO','Kılavuzun tercihi.'),
+  {q:'Şoktaki yaralıya damar yolu için kılavuzun önerdiği kateter?', o:[
+    Y('18 gauge (yeşil) IV; hızla açılamazsa IO','Kılavuzun önerisi. Sahada kanamalı yaralıda daha kalın 16 G (gri) de sık kullanılır.'),
     N('24 gauge (sarı) IV','Çok ince; kan ürünü için yavaş.'),
     N('Sadece IM','Sıvı resüsitasyonu IM yapılamaz.'),
     N('Ağızdan','Şoktaki yaralı yutamaz, kan ağızdan verilmez.')]},
@@ -1403,15 +1443,15 @@ scen:[{title:'Patlama', phase:'tfc', drain:1.1,
       N('Şok yok, nabız var','Zayıf nabız + bilinç değişikliği şoktur.'),
       N('Sadece hipotermi','Üşüyor ama asıl sorun kan kaybı.')], {learn:'Beyin hasarı yokken bilinç değişikliği + zayıf radyal nabız = hemorajik şok.'}),
     S('Damar yolu açman gerekiyor. İlk denemen?', [
-      Y('18 gauge (yeşil) IV kateter','Doğru. Kılavuzun tercihi.'),
-      N('24 gauge (sarı) IV kateter','Kan ürünü için çok ince.'),
+      Y('16 G (gri) veya 18 G (yeşil) IV kateter','Doğru. Kılavuz 18 G der; sahada kanamalı yaralıda çoğunlukla 16 G gri takılır, kan daha hızlı gider.'),
+      N('22 G (mavi) IV kateter','İnce; kan çok yavaş gider.'),
       N('Ağızdan sıvı','Şokta ağızdan değil.'),
-      N('IM enjeksiyon','Sıvı IM verilmez.')], {learn:'Şokta 18G IV tercih edilir.'}),
+      N('IM enjeksiyon','Sıvı IM verilmez.')], {learn:'Şokta kalın kateter: kılavuz 18G (yeşil), sahada kanamalı yaralıda çoğunlukla 16G (gri). Amaç acil kan/sıvıyla hemorajik şoku önlemek.'}),
     S('Damarlar çökmüş, IV iki denemede açılamadı. Ne yaparsın?', [
       Y('IO (kemik içi) yol açarım','Doğru. IV hızla sağlanamazsa IO.'),
       N('Üçüncü, dördüncü IV denemesine devam','Zaman kaybı; IO hızlıdır.'),
       N('Sıvıyı ağızdan veririm','Yutamaz, şokta.'),
-      N('Vazgeçerim','Şokta damar yolu hayatidir.')], {learn:'Damar yolu gerekiyor ama IV hızla açılamıyorsa IO.', lim:20}),
+      N('Vazgeçerim','Şokta damar yolu hayatidir.')], {learn:'Damar yolu gerekiyor ama IV hızla açılamıyorsa IO. Aşırı soğuk ve dehidrasyonda da damarlar çöker; IO düşün.', lim:20}),
     D('Kanama durdurulmaz ise ölecek, şokta, yaralanmanın üzerinden 30 dakika geçti. Pıhtıyı korumak için ilk ilaç?', [
       G('İlaç', 'Büyük ampütasyon + hemorajik şok: transfüzyon gerekecek yaralı. Pıhtının erken çözülmesini engelleyen ilaç TXA’dır.', [
         Y('TXA (traneksamik asit)','Doğru. Pıhtının erken çözülmesini engeller.'),
